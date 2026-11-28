@@ -62,14 +62,21 @@ const pager =
     <div class="min-w-0">
       {image && (
         <figure class="mb-6">
-          <Image
-            src={image.src}
-            alt={image.alt}
-            widths={[640, 960, 1200]}
-            sizes="(min-width: 1024px) 60vw, 92vw"
-            loading="eager"
-            class="aspect-[16/9] w-full rounded-panel border border-line object-cover shadow-glass"
-          />
+          <div
+            data-skeleton
+            class="skeleton aspect-[16/9] overflow-hidden rounded-panel border border-line shadow-glass"
+          >
+            <Image
+              src={image.src}
+              alt={image.alt}
+              widths={[640, 960, 1200]}
+              quality={75}
+              sizes="(min-width: 1024px) 60vw, 92vw"
+              loading="eager"
+              fetchpriority="high"
+              class="size-full object-cover"
+            />
+          </div>
           <figcaption class="mt-2 text-[0.75rem] text-ink-muted">
             Foto: {image.credit.author} · {image.credit.license} ·{' '}
             <a

@@ -27,6 +27,9 @@ interface Props {
 }
 
 const { title = 'Clima ahora', class: className, ...rest } = Astro.props;
+
+/** Mientras llegan los datos (data-state="loading"), los valores se ven como barras skeleton. */
+const SKELETON = 'group-data-[state=loading]/weather:skeleton-text';
 ---
 
 <GlassPanel
@@ -34,14 +37,15 @@ const { title = 'Clima ahora', class: className, ...rest } = Astro.props;
   id="clima"
   aria-labelledby="clima-titulo"
   data-weather
-  class:list={['space-y-4', className]}
+  data-state="loading"
+  class:list={['group/weather space-y-4', className]}
   {...rest}
 >
   <PanelHeader id="clima-titulo" title={title} as="h2" size="sm" />
   <div class="flex items-center justify-between gap-4">
     <!-- prettier-ignore -->
-    <p class="text-[3.25rem] leading-none font-light tracking-tight text-ink"><span data-field="temperature">—</span><span class="align-top text-[1.75rem] text-ink-soft">°C</span></p>
-    <span class="text-accent">
+    <p class="text-[3.25rem] leading-none font-light tracking-tight text-ink"><span data-field="temperature" class:list={[SKELETON, 'inline-block min-w-[2ch]']}>—</span><span class="align-top text-[1.75rem] text-ink-soft">°C</span></p>
+    <span class="text-accent transition-opacity group-data-[state=loading]/weather:opacity-30">
       {WEATHER_ICONS.map((icon) => (
         <span data-weather-icon={icon} hidden={icon !== 'cloud-sun'}>
           <Icon name={icon} size={44} strokeWidth={1.25} />
@@ -53,7 +57,7 @@ const { title = 'Clima ahora', class: className, ...rest } = Astro.props;
     <p role="status" aria-live="polite" data-field="condition">
       Cargando clima…
     </p>
-    <p data-field="high-low" class="shrink-0 text-ink-soft">
+    <p data-field="high-low" class:list={[SKELETON, 'shrink-0 text-ink-soft']}>
       — / —
     </p>
   </div>
@@ -65,7 +69,10 @@ const { title = 'Clima ahora', class: className, ...rest } = Astro.props;
         </span>
         <div class="min-w-0">
           <dt class="text-[0.6875rem] text-ink-muted">{stat.label}</dt>
-          <dd class="font-medium text-ink" data-field={stat.field}>
+          <dd
+            class:list={[SKELETON, 'w-fit min-w-16 font-medium text-ink']}
+            data-field={stat.field}
+          >
             —
           </dd>
         </div>
@@ -81,17 +88,20 @@ const { title = 'Clima ahora', class: className, ...rest } = Astro.props;
           data-hour
           class="flex flex-col items-center gap-1.5 rounded-[0.75rem] bg-glass-light px-1 py-2.5 text-meta"
         >
-          <span data-hour-time class="text-[0.6875rem] text-ink-muted">
+          <span
+            data-hour-time
+            class:list={[SKELETON, 'min-w-8 text-center text-[0.6875rem] text-ink-muted']}
+          >
             —
           </span>
-          <span class="text-accent">
+          <span class="text-accent transition-opacity group-data-[state=loading]/weather:opacity-30">
             {WEATHER_ICONS.map((icon) => (
               <span data-hour-icon={icon} hidden={icon !== 'cloud-sun'}>
                 <Icon name={icon} size={20} strokeWidth={1.5} />
               </span>
             ))}
           </span>
-          <span data-hour-temp class="font-medium text-ink">
+          <span data-hour-temp class:list={[SKELETON, 'min-w-8 text-center font-medium text-ink']}>
             —
           </span>
         </li>

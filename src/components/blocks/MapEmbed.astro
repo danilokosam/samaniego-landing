@@ -25,12 +25,20 @@ const src = placeEmbedUrl({ point, zoom, apiKey: GOOGLE_MAPS_API_KEY });
 ---
 
 <div
+  data-skeleton
   class:list={[
     'relative overflow-hidden rounded-card border border-line-subtle bg-slate',
     className,
   ]}
 >
   <MapIllustration class="absolute inset-0" />
+  <div
+    data-skeleton-label
+    aria-hidden="true"
+    class="skeleton pointer-events-none absolute inset-0 flex items-center justify-center opacity-80 transition-opacity duration-300 [--skeleton-bg:transparent]"
+  >
+    <span class="glass rounded-full px-3.5 py-1.5 text-meta text-ink-soft">Cargando mapa…</span>
+  </div>
   <iframe
     src={src}
     title={title}

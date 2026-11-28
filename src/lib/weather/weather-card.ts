@@ -25,6 +25,7 @@ export async function initWeather(root: HTMLElement, deps: WeatherDeps = {}): Pr
     weather = await load();
   } catch (error) {
     setField(root, 'condition', 'Clima no disponible por ahora.');
+    root.dataset.state = 'error';
     console.warn('[clima] Open-Meteo no disponible.', error);
     return;
   }
@@ -60,4 +61,6 @@ export async function initWeather(root: HTMLElement, deps: WeatherDeps = {}): Pr
       icon.hidden = icon.dataset.hourIcon !== hour.icon;
     }
   });
+
+  root.dataset.state = 'ready';
 }

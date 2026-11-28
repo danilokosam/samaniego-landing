@@ -98,7 +98,9 @@ Definidos en `tsconfig.json`:
 - **Trabajo diferido:** `whenNearViewport(el, cb)` (`src/lib/dom/when-visible.ts`, IntersectionObserver) ejecuta
   peticiones o widgets solo cuando el elemento se acerca a la pantalla (p. ej. el clima de Open-Meteo).
   El carrusel también se activa así (autoplay y precarga de las fotos vecinas ±2 de la activa).
-- **JS:** GSAP se carga bajo demanda y no se descarga con movimiento reducido (ver `docs/ANIMATIONS.md`).
+- **JS:** las entradas `data-animate` son CSS + IntersectionObserver (las de carga, CSS puro); GSAP solo se
+  descarga tras `load` para el parallax, y nunca con movimiento reducido (ver `docs/ANIMATIONS.md`).
+- **Skeletons:** fotos, mapas y clima muestran un skeleton mientras cargan (ver `docs/DESIGN_SYSTEM.md` §9).
 - **Fuentes:** Playfair e Inter (latin) se precargan en `BaseLayout` (mejora el LCP ~1 s en 4G lenta).
 - **Navegación:** `prefetch` de Astro (`prefetchAll`, estrategia `hover`) precarga las páginas internas.
 - Los mapas de Google (`MapEmbed`) son `loading="lazy"` salvo en `/mapa`, donde son el contenido principal.

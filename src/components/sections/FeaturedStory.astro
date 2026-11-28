@@ -50,14 +50,19 @@ const image = newsImages[item.slug];
 
     {image && (
       <figure data-animate="fade-in" data-animate-delay="0.1">
-        <Image
-          src={image.src}
-          alt={image.alt}
-          widths={[640, 960, 1200]}
-          quality={70}
-          sizes="(min-width: 1024px) 50vw, 92vw"
-          class="aspect-[16/10] w-full rounded-[0.375rem] object-cover shadow-[0_24px_60px_-20px_rgb(27_34_48/0.45)]"
-        />
+        <div
+          data-skeleton
+          class="skeleton aspect-[16/10] overflow-hidden rounded-[0.375rem] shadow-[0_24px_60px_-20px_rgb(27_34_48/0.45)] [--skeleton-bg:color-mix(in_oklab,var(--color-ink-dark)_12%,transparent)]"
+        >
+          <Image
+            src={image.src}
+            alt={image.alt}
+            widths={[640, 960, 1200]}
+            quality={70}
+            sizes="(min-width: 1024px) 50vw, 92vw"
+            class="size-full object-cover"
+          />
+        </div>
         <figcaption class="mt-2 text-[0.6875rem] text-ink-dark-muted">
           Foto: {image.credit.author} · {image.credit.license} · Imagen ilustrativa
         </figcaption>

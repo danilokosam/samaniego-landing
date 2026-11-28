@@ -1,20 +1,31 @@
-# Animaciones (GSAP)
+# Animaciones
 
-Todo vive en `src/lib/animations/`. Importa siempre desde `@lib/animations`, nunca desde `gsap` directamente,
-para que los plugins se registren una sola vez y se apliquen los valores por defecto.
+Todo vive en `src/lib/animations/`. Las **animaciones de entrada** (`data-animate`) son **CSS + IntersectionObserver**
+(sin GSAP), para que el contenido nunca espere a descargar una librería. **GSAP** solo se usa para el **parallax** y
+animaciones imperativas; impórtalo siempre desde `@lib/animations`, nunca desde `gsap` directamente.
 
 ```
 src/lib/animations/
-├── gsap.ts          # Registro de plugins (ScrollTrigger), defaults, MOTION_QUERIES, prefersReducedMotion()
-├── presets.ts       # Presets de entrada (fade-up, blur-in…)
-├── declarative.ts   # Motor data-animate / data-parallax
+├── motion.ts        # MOTION_QUERIES, prefersReducedMotion() (sin dependencias)
+├── reveal.ts        # Entradas data-animate: CSS + IntersectionObserver (sin GSAP)
+├── presets.ts       # Nombres de presets (los estados CSS están en src/styles/base.css)
+├── gsap.ts          # Registro de plugins (ScrollTrigger) y defaults
+├── declarative.ts   # Parallax data-parallax (GSAP)
+├── loader.ts        # loadAnimations(): descarga GSAP solo si hay parallax y movimiento permitido
 └── index.ts         # Barrel
 ```
 
-El componente `src/components/layout/Animations.astro` (incluido en el `<head>` del layout base) inicializa todo.
-Lo hace con `loadAnimations()` (`src/lib/animations/loader.ts`): GSAP va en su **propio chunk** y se importa bajo
-demanda; con `prefers-reduced-motion: reduce` **no se descarga**. Las constantes `MOTION_QUERIES` /
-`prefersReducedMotion` viven en `motion.ts` (sin dependencias), para usarlas sin arrastrar GSAP.
+El componente `src/components/layout/Animations.astro` (incluido en el `<head>` del layout base) inicializa todo:
+
+1. `initReveal()` (≈2 KB): revela al entrar en pantalla (top 88%).
+2. `initSkeletons()` (ver `DESIGN_SYSTEM.md` → Skeletons).
+3. Tras el evento `load`, `loadAnimations()` descarga GSAP en su **propio chunk** para el parallax. No se descarga
+   con `prefers-reduced-motion: reduce` ni en páginas sin `data-parallax`.
+
+Las de **carga** (`data-animate-trigger="load"`) son **CSS puro**: arrancan en el primer pintado, sin esperar al JS.
+Su retraso y cascada salen de los atributos mediante reglas generadas en `base.css` (`--reveal-base`,
+`--reveal-step`, `--reveal-i`). Valores soportados en CSS: `delay` en pasos de 0.05 s hasta 1 s, `stagger` de 0.01
+a 0.15 s y hasta 12 hijos. Para las de scroll, `reveal.ts` además fija `--reveal-delay` exacto en línea.
 
 ## Uso declarativo (recomendado)
 
@@ -36,7 +47,7 @@ demanda; con `prefers-reduced-motion: reduce` **no se descarga**. Las constantes
 | `data-animate`          | nombre de preset                | —                     |
 | `data-animate-trigger`  | `scroll` · `load`               | `scroll` (top 88%)    |
 | `data-animate-delay`    | segundos                        | `0`                   |
-| `data-animate-duration` | segundos                        | `0.8` (defaults GSAP) |
+| `data-animate-duration` | segundos                        | `0.8` (`blur-in` 1.1) |
 | `data-animate-stagger`  | segundos (anima hijos directos) | —                     |
 | `data-parallax`         | intensidad 0–1                  | `0.15`                |
 | `data-parallax-trigger` | selector CSS del disparador     | el propio elemento    |
@@ -53,7 +64,8 @@ demanda; con `prefers-reduced-motion: reduce` **no se descarga**. Las constantes
 | `scale-in`    | opacidad 0, escala 0.96        |
 | `blur-in`     | opacidad 0, blur 12px, y +12px |
 
-Para añadir uno: nueva clave en `presets.ts` → disponible en `data-animate` y tipado en `PresetName`.
+Para añadir uno: nueva clave en `presets.ts` (tipado en `PresetName`) **y** su regla
+`[data-animate='<clave>'] { --reveal-from: …; }` en `src/styles/base.css`.
 
 ## Uso imperativo
 
@@ -74,13 +86,12 @@ Envuelve **siempre** el movimiento en `MOTION_QUERIES.ok` (o comprueba `prefersR
 
 ## Anti-parpadeo y accesibilidad
 
-- Un script inline añade `motion-pending` a `<html>` → `[data-animate]` queda con `visibility: hidden`
-  hasta que GSAP lo anima (sin flash de contenido).
-- Con `prefers-reduced-motion: reduce` no se oculta nada, no hay parallax y todo aparece al instante.
+- Un script inline añade `motion-pending` a `<html>` → `[data-animate]` parte de su estado inicial
+  (opacidad 0 + desplazamiento) y `data-revealed="in"` lo lleva al final con una transición.
+- Al terminar, `data-revealed="done"` retira los estilos de entrada para que los hovers CSS sigan funcionando.
+- Con `prefers-reduced-motion: reduce` no se oculta nada, no hay parallax ni se descarga GSAP.
 - Si el JS falla, una animación CSS de respaldo muestra el contenido a los 3s (`base.css`).
-- Las transiciones de hover son CSS (`glass-interactive`, 180–320ms), no GSAP.
-- Al terminar, cada tween limpia `transform`, `filter` y `opacity` inline (`clearProps`) para que los hovers
-  CSS sigan funcionando. `visibility` se conserva.
+- Las transiciones de hover son CSS (`glass-interactive`, 180–320ms).
 
 ## View Transitions entre páginas
 

@@ -1,17 +1,22 @@
 /**
- * Carga diferida del motor de animaciones: GSAP (~110 KB) va en su propio chunk y
- * solo se descarga si el usuario no prefiere movimiento reducido.
+ * Carga diferida de GSAP: solo hace falta para el parallax (data-parallax). Va en su propio chunk
+ * y no se descarga si el usuario prefiere movimiento reducido o si la página no tiene parallax.
  */
-import { MOTION_QUERIES } from './motion';
+import { prefersReducedMotion } from './motion';
 
-type Engine = { initDeclarativeAnimations: () => unknown };
+type Engine = { initParallax: () => unknown };
 
 export async function loadAnimations({
-  reducedMotion = typeof window !== 'undefined' && window.matchMedia(MOTION_QUERIES.reduce).matches,
+  reducedMotion = prefersReducedMotion(),
+  hasParallax = typeof document !== 'undefined' && !!document.querySelector('[data-parallax]'),
   importer = () => import('./declarative') as Promise<Engine>,
-}: { reducedMotion?: boolean; importer?: () => Promise<Engine> } = {}): Promise<boolean> {
-  if (reducedMotion) return false;
+}: {
+  reducedMotion?: boolean;
+  hasParallax?: boolean;
+  importer?: () => Promise<Engine>;
+} = {}): Promise<boolean> {
+  if (reducedMotion || !hasParallax) return false;
   const engine = await importer();
-  engine.initDeclarativeAnimations();
+  engine.initParallax();
   return true;
 }

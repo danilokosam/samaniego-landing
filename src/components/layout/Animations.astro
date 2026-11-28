@@ -1,26 +1,34 @@
 ---
 /**
- * Inicializa GSAP y las animaciones declarativas (data-animate / data-parallax).
+ * Inicializa las animaciones de entrada (data-animate), los skeletons y el parallax.
  * Se incluye una sola vez dentro del <head> del layout base.
  *
- * 1. Script inline (bloqueante y diminuto): marca <html> con `motion-pending` para ocultar
- *    los elementos animables antes del primer pintado y evitar el parpadeo.
- *    No se añade si el usuario prefiere movimiento reducido.
- * 2. Script módulo (diferido): carga GSAP bajo demanda en su propio chunk (loadAnimations) y
- *    ejecuta las animaciones. Con movimiento reducido no se descarga GSAP.
+ * 1. Script inline (bloqueante y diminuto): añade `js` (skeletons) y `motion-pending` (oculta los
+ *    elementos animables antes del primer pintado). Sin `motion-pending` con movimiento reducido.
+ * 2. Script módulo (diferido, ~2 KB): revela con CSS + IntersectionObserver (reveal.ts) y activa los
+ *    skeletons (skeleton.ts). GSAP solo se descarga para el parallax, tras el evento `load`.
  *
- * Si el JS falla, una animación CSS de respaldo muestra el contenido a los 3s (ver base.css).
+ * Si el JS falla, animaciones CSS de respaldo muestran el contenido (ver base.css).
  */
 ---
 
 <script is:inline>
+  document.documentElement.classList.add('js');
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     document.documentElement.classList.add('motion-pending');
   }
 </script>
 
 <script>
+  import { initReveal } from '@lib/animations/reveal';
   import { loadAnimations } from '@lib/animations/loader';
+  import { initSkeletons } from '@lib/dom/skeleton';
 
-  void loadAnimations();
+  initReveal();
+  initSkeletons();
+
+  // GSAP (parallax) no es necesario para ver la página: se carga cuando todo lo demás ha llegado.
+  const loadParallax = () => void loadAnimations();
+  if (document.readyState === 'complete') loadParallax();
+  else window.addEventListener('load', loadParallax, { once: true });
 </script>

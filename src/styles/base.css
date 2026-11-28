@@ -80,18 +80,267 @@
 }
 
 /*
- * Elementos animados por GSAP: ocultos hasta que se inicializan (evita parpadeo).
- * `motion-pending` lo añade un script inline (src/components/layout/Animations.astro).
- * Respaldo: si el JS no llega a ejecutarse, se muestran a los 3s.
+ * Animaciones de entrada (data-animate) con transiciones CSS: ver src/lib/animations/reveal.ts.
+ * `motion-pending` lo añade un script inline (Animations.astro) salvo con movimiento reducido.
+ * Estado inicial por preset con variables; data-revealed="in" → estado final; "done" → sin estilos.
+ * Respaldo: si el JS no llega a ejecutarse (sin `motion-ready`), todo se muestra a los 3s.
  */
-html.motion-pending [data-animate] {
-  visibility: hidden;
+[data-animate='fade-in'] {
+  --reveal-from: none;
+}
+[data-animate='fade-up'] {
+  --reveal-from: translate3d(0, 24px, 0);
+}
+[data-animate='fade-down'] {
+  --reveal-from: translate3d(0, -24px, 0);
+}
+[data-animate='slide-left'] {
+  --reveal-from: translate3d(36px, 0, 0);
+}
+[data-animate='slide-right'] {
+  --reveal-from: translate3d(-36px, 0, 0);
+}
+[data-animate='scale-in'] {
+  --reveal-from: scale(0.96);
+  --reveal-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+[data-animate='blur-in'] {
+  --reveal-from: translate3d(0, 12px, 0);
+  --reveal-filter: blur(12px);
+  --reveal-duration: 1.1s;
+}
+
+html.motion-pending [data-animate]:not([data-animate-stagger], [data-revealed='done']),
+html.motion-pending [data-animate][data-animate-stagger]:not([data-revealed='done']) > * {
+  opacity: 0;
+  transform: var(--reveal-from, translate3d(0, 24px, 0));
+  filter: var(--reveal-filter, none);
+  transition-property: opacity, transform, filter;
+  transition-duration: var(--reveal-duration, 0.8s);
+  transition-timing-function: var(--reveal-ease, cubic-bezier(0.215, 0.61, 0.355, 1));
+  transition-delay: var(--reveal-delay, var(--reveal-auto-delay));
+}
+
+html.motion-pending [data-animate][data-revealed='in']:not([data-animate-stagger]),
+html.motion-pending [data-animate][data-animate-stagger][data-revealed='in'] > * {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+/*
+ * Las de carga (data-animate-trigger="load") son CSS puro: arrancan en el primer pintado, sin
+ * esperar al JS. Retraso y cascada salen de los atributos (reglas generadas más abajo).
+ */
+html.motion-pending
+  [data-animate][data-animate-trigger='load']:not([data-animate-stagger], [data-revealed='done']),
+html.motion-pending
+  [data-animate][data-animate-trigger='load'][data-animate-stagger]:not([data-revealed='done'])
+  > * {
+  animation: reveal-in var(--reveal-duration, 0.8s)
+    var(--reveal-ease, cubic-bezier(0.215, 0.61, 0.355, 1))
+    var(--reveal-delay, var(--reveal-auto-delay)) both;
+}
+
+@keyframes reveal-in {
+  from {
+    opacity: 0;
+    transform: var(--reveal-from, translate3d(0, 24px, 0));
+    filter: var(--reveal-filter, none);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+html.motion-pending:not(.motion-ready)
+  [data-animate]:not([data-animate-stagger], [data-animate-trigger='load']),
+html.motion-pending:not(.motion-ready)
+  [data-animate][data-animate-stagger]:not([data-animate-trigger='load'])
+  > * {
   animation: motion-fallback 0s 3s forwards;
+}
+
+/* Retraso y cascada desde los atributos: delay = data-animate-delay + índice × data-animate-stagger. */
+[data-animate] {
+  --reveal-base: 0;
+  --reveal-step: 0;
+}
+[data-animate],
+[data-animate-stagger] > * {
+  --reveal-auto-delay: calc((var(--reveal-base) + var(--reveal-i, 0) * var(--reveal-step)) * 1s);
+}
+[data-animate-delay='0.05'] {
+  --reveal-base: 0.05;
+}
+[data-animate-delay='0.1'] {
+  --reveal-base: 0.1;
+}
+[data-animate-delay='0.15'] {
+  --reveal-base: 0.15;
+}
+[data-animate-delay='0.2'] {
+  --reveal-base: 0.2;
+}
+[data-animate-delay='0.25'] {
+  --reveal-base: 0.25;
+}
+[data-animate-delay='0.3'] {
+  --reveal-base: 0.3;
+}
+[data-animate-delay='0.35'] {
+  --reveal-base: 0.35;
+}
+[data-animate-delay='0.4'] {
+  --reveal-base: 0.4;
+}
+[data-animate-delay='0.45'] {
+  --reveal-base: 0.45;
+}
+[data-animate-delay='0.5'] {
+  --reveal-base: 0.5;
+}
+[data-animate-delay='0.55'] {
+  --reveal-base: 0.55;
+}
+[data-animate-delay='0.6'] {
+  --reveal-base: 0.6;
+}
+[data-animate-delay='0.65'] {
+  --reveal-base: 0.65;
+}
+[data-animate-delay='0.7'] {
+  --reveal-base: 0.7;
+}
+[data-animate-delay='0.75'] {
+  --reveal-base: 0.75;
+}
+[data-animate-delay='0.8'] {
+  --reveal-base: 0.8;
+}
+[data-animate-delay='0.85'] {
+  --reveal-base: 0.85;
+}
+[data-animate-delay='0.9'] {
+  --reveal-base: 0.9;
+}
+[data-animate-delay='0.95'] {
+  --reveal-base: 0.95;
+}
+[data-animate-delay='1'] {
+  --reveal-base: 1;
+}
+[data-animate-stagger='0.01'] {
+  --reveal-step: 0.01;
+}
+[data-animate-stagger='0.02'] {
+  --reveal-step: 0.02;
+}
+[data-animate-stagger='0.03'] {
+  --reveal-step: 0.03;
+}
+[data-animate-stagger='0.04'] {
+  --reveal-step: 0.04;
+}
+[data-animate-stagger='0.05'] {
+  --reveal-step: 0.05;
+}
+[data-animate-stagger='0.06'] {
+  --reveal-step: 0.06;
+}
+[data-animate-stagger='0.07'] {
+  --reveal-step: 0.07;
+}
+[data-animate-stagger='0.08'] {
+  --reveal-step: 0.08;
+}
+[data-animate-stagger='0.09'] {
+  --reveal-step: 0.09;
+}
+[data-animate-stagger='0.1'] {
+  --reveal-step: 0.1;
+}
+[data-animate-stagger='0.11'] {
+  --reveal-step: 0.11;
+}
+[data-animate-stagger='0.12'] {
+  --reveal-step: 0.12;
+}
+[data-animate-stagger='0.13'] {
+  --reveal-step: 0.13;
+}
+[data-animate-stagger='0.14'] {
+  --reveal-step: 0.14;
+}
+[data-animate-stagger='0.15'] {
+  --reveal-step: 0.15;
+}
+[data-animate-stagger] > :nth-child(2) {
+  --reveal-i: 1;
+}
+[data-animate-stagger] > :nth-child(3) {
+  --reveal-i: 2;
+}
+[data-animate-stagger] > :nth-child(4) {
+  --reveal-i: 3;
+}
+[data-animate-stagger] > :nth-child(5) {
+  --reveal-i: 4;
+}
+[data-animate-stagger] > :nth-child(6) {
+  --reveal-i: 5;
+}
+[data-animate-stagger] > :nth-child(7) {
+  --reveal-i: 6;
+}
+[data-animate-stagger] > :nth-child(8) {
+  --reveal-i: 7;
+}
+[data-animate-stagger] > :nth-child(9) {
+  --reveal-i: 8;
+}
+[data-animate-stagger] > :nth-child(10) {
+  --reveal-i: 9;
+}
+[data-animate-stagger] > :nth-child(11) {
+  --reveal-i: 10;
+}
+[data-animate-stagger] > :nth-child(12) {
+  --reveal-i: 11;
 }
 
 @keyframes motion-fallback {
   to {
-    visibility: visible;
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+/*
+ * Skeletons (src/lib/dom/skeleton.ts): la foto/iframe aparece con un fundido al cargar y el
+ * brillo se detiene. Solo con JS (clase `js`); respaldo: se muestra a los 4s pase lo que pase.
+ */
+html.js [data-skeleton]:not([data-loaded]) > :is(img, iframe, picture) {
+  opacity: 0;
+  animation: skeleton-fallback 0s 4s forwards;
+}
+[data-skeleton] > :is(img, iframe, picture) {
+  transition: opacity var(--motion-slow) var(--ease-out-soft);
+}
+[data-skeleton][data-loaded] {
+  animation: none;
+}
+[data-skeleton][data-loaded] [data-skeleton-label] {
+  opacity: 0;
+  animation: none;
+}
+
+@keyframes skeleton-fallback {
+  to {
+    opacity: 1;
   }
 }
 
@@ -110,5 +359,14 @@ html.motion-pending [data-animate] {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+@keyframes skeleton-shimmer {
+  from {
+    background-position: 130% 0;
+  }
+  to {
+    background-position: -30% 0;
   }
 }

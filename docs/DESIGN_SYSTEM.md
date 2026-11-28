@@ -175,6 +175,24 @@ Todas: `backdrop-filter: blur(24px) saturate(150%)`, borde `1px white/25`, sombr
 - **Mapa:** superficie oscura, etiquetas discretas, rutas brillantes y pins luminosos.
 - Overlays de oscurecimiento solo donde haya texto.
 
+### Skeletons de carga
+
+Lo que tarda en llegar (fotos, mapas, datos del clima) muestra un **skeleton** con brillo en vez de un hueco:
+
+| Utilidad        | Uso                                                                                       |
+| --------------- | ----------------------------------------------------------------------------------------- |
+| `skeleton`      | Bloque con brillo (`--color-slate`; cámbialo con `[--skeleton-bg:…]`, p. ej. sobre papel) |
+| `skeleton-text` | Valor de texto como barra redondeada (texto transparente)                                 |
+
+- Fotos e iframes: contenedor con `data-skeleton class="skeleton"` y la imagen como **hijo directo**.
+  `src/lib/dom/skeleton.ts` añade `data-loaded` al cargar (o fallar): el brillo se detiene y la foto entra con
+  fundido (`--motion-slow`). Respaldo: se muestra a los 4 s aunque no haya JS. Ya lo usan `CardImage`,
+  `FeaturedStory`, `Carousel`, la foto del artículo y `MapEmbed` (con aviso "Cargando mapa…").
+- Datos en cliente: estado `data-state="loading" | "ready" | "error"` en la raíz y clases
+  `group-data-[state=loading]/<grupo>:skeleton-text` en los valores (ver `WeatherCard`).
+- La foto del hero **no** lleva skeleton ni fundido: es el LCP y debe pintarse cuanto antes.
+- Con `prefers-reduced-motion` el brillo es estático.
+
 ## 10. Motion
 
 | Aspecto           | Regla                                                           |

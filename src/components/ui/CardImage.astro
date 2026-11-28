@@ -27,7 +27,10 @@ const {
 } = Astro.props;
 ---
 
-<div class:list={['relative overflow-hidden rounded-t-[inherit]', aspect, bleed, className]}>
+<div
+  data-skeleton
+  class:list={['skeleton relative overflow-hidden rounded-t-[inherit]', aspect, bleed, className]}
+>
   <Image
     src={image.src}
     alt={image.alt}

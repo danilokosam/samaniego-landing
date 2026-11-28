@@ -1,4 +1,5 @@
 export { gsap, ScrollTrigger, MOTION_QUERIES, prefersReducedMotion } from './gsap';
 export { presets, isPresetName, type PresetName, type AnimationPreset } from './presets';
-export { initDeclarativeAnimations } from './declarative';
+export { initParallax } from './declarative';
+export { initReveal } from './reveal';
 export { loadAnimations } from './loader';

@@ -52,18 +52,25 @@ describe('whenNearViewport', () => {
   });
 });
 
-describe('loadAnimations', () => {
+describe('loadAnimations (GSAP solo para parallax)', () => {
   it('con movimiento reducido no descarga GSAP', async () => {
     const importer = vi.fn();
-    const loaded = await loadAnimations({ reducedMotion: true, importer });
+    const loaded = await loadAnimations({ reducedMotion: true, hasParallax: true, importer });
     expect(loaded).toBe(false);
     expect(importer).not.toHaveBeenCalled();
   });
 
-  it('si hay movimiento, importa el motor bajo demanda y lo inicializa', async () => {
+  it('sin elementos con parallax tampoco lo descarga', async () => {
+    const importer = vi.fn();
+    const loaded = await loadAnimations({ reducedMotion: false, hasParallax: false, importer });
+    expect(loaded).toBe(false);
+    expect(importer).not.toHaveBeenCalled();
+  });
+
+  it('con parallax, importa GSAP bajo demanda y lo inicializa', async () => {
     const init = vi.fn();
-    const importer = vi.fn(async () => ({ initDeclarativeAnimations: init }));
-    const loaded = await loadAnimations({ reducedMotion: false, importer });
+    const importer = vi.fn(async () => ({ initParallax: init }));
+    const loaded = await loadAnimations({ reducedMotion: false, hasParallax: true, importer });
     expect(loaded).toBe(true);
     expect(importer).toHaveBeenCalledTimes(1);
     expect(init).toHaveBeenCalledTimes(1);
