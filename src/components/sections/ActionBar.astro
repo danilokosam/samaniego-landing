@@ -1,6 +1,6 @@
 ---
 /**
- * Barra de acciones inferior: atajos (hoteles, restaurantes), acción principal destacada y guardados.
+ * Barra de acciones inferior: atajos (noticias, restaurantes) y acción principal destacada (cómo llegar).
  * Desktop (lg): fila horizontal · Mobile/tablet: rejilla de 2 columnas con la acción principal a ancho completo.
  */
 import ActionCard from '@components/blocks/ActionCard.astro';
@@ -10,18 +10,17 @@ import type { ActionItem, Link } from '@/types';
 interface Props {
   actions: ActionItem[];
   primary: Link & { description: string };
-  saved: ActionItem;
   class?: string;
 }
 
-const { actions, primary, saved, class: className } = Astro.props;
+const { actions, primary, class: className } = Astro.props;
 ---
 
 <nav
   id="acciones"
   aria-label="Acciones rápidas"
   class:list={[
-    'grid grid-cols-[repeat(2,minmax(0,1fr))] gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-4',
+    'grid grid-cols-[repeat(2,minmax(0,1fr))] gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.35fr)] lg:gap-4',
     className,
   ]}
   data-animate="fade-up"
@@ -30,12 +29,11 @@ const { actions, primary, saved, class: className } = Astro.props;
   data-animate-stagger="0.07"
 >
   {actions.map((action) => (
-    <ActionCard {...action} id={action.href.slice(1)} stacked />
+    <ActionCard {...action} stacked />
   ))}
 
   <a
     href={primary.href}
-    id={primary.href.slice(1)}
     class="group col-span-2 flex min-h-16 items-center justify-between gap-4 rounded-card border border-line bg-primary-gradient px-5 py-3 text-white shadow-blue transition-[transform,box-shadow,filter] duration-(--motion-base) ease-out-soft hover:-translate-y-0.5 hover:shadow-blue-hover hover:brightness-110 lg:col-span-1"
   >
     <span>
@@ -46,6 +44,4 @@ const { actions, primary, saved, class: className } = Astro.props;
       <Icon name="arrow-right" size={20} />
     </span>
   </a>
-
-  <ActionCard {...saved} id={saved.href.slice(1)} class="col-span-2 lg:col-span-1" />
 </nav>

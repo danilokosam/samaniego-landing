@@ -15,7 +15,7 @@ import ActionBar from '@components/sections/ActionBar.astro';
 import DestinationSidebar from '@components/sections/DestinationSidebar.astro';
 import ExperiencesPanel from '@components/sections/ExperiencesPanel.astro';
 import HeroIntro from '@components/sections/HeroIntro.astro';
-import { actions, experiences, hero, mapPreview, planTrip, savedPlaces, weather } from '@data/home';
+import { actions, directions, experiences, hero, mapPreview, weather } from '@data/home';
 ---
 
 <BaseLayout>
@@ -45,20 +45,15 @@ import { actions, experiences, hero, mapPreview, planTrip, savedPlaces, weather 
           class="lg:col-span-4 lg:col-start-9 lg:row-span-2 lg:row-start-1 lg:self-start xl:col-span-3 xl:col-start-10"
         />
 
-        <ActionBar
-          actions={actions}
-          primary={planTrip}
-          saved={savedPlaces}
-          class="lg:col-span-12 lg:row-start-3"
-        />
+        <ActionBar actions={actions} primary={directions} class="lg:col-span-12 lg:row-start-3" />
       </main>
     </div>
   </div>
   <SiteFooter />
   <MobileCta
-    label={planTrip.label}
-    href={planTrip.href}
-    description={planTrip.description}
+    label={directions.label}
+    href={directions.href}
+    description={directions.description}
     watch="#hero-actions"
     hideWhen="#acciones"
   />

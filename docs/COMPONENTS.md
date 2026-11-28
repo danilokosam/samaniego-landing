@@ -34,7 +34,7 @@ Los iconos se registran en `src/lib/icons.ts` (Lucide). Para usar uno nuevo:
 | `Animations`      | Inicializa GSAP + anti-parpadeo. Va una vez en el `<head>` (BaseLayout).                                                                                                         |
 | `Seo`             | `title`, `description`, `image`, `noindex`. Defaults en `src/config/site.ts`. Canonical/OG absolutos si `site` está en `astro.config.mjs`.                                       |
 | `BrandMark`       | Logo (símbolo dorado + nombre en serif). `href`.                                                                                                                                 |
-| `SiteHeader`      | Marca + nav por iconos + búsqueda + menú/perfil (popover nativo). `activeHref`. En mobile la nav pasa a 2ª fila con scroll.                                                      |
+| `SiteHeader`      | Marca + nav por iconos + menú (popover nativo). `activeHref` marca la sección actual. Por debajo de `lg` la nav pasa a 2ª fila con scroll.                                       |
 | `NavItem`         | `label`, `href`, `icon`, `active`. Estado activo vía `data-active` (fondo azul, borde, glow).                                                                                    |
 | `SceneBackground` | `image?`, `alt`, `parallax` (0.08). Imagen hero optimizada o, sin imagen, `DuskScene`. Incluye scrims de legibilidad.                                                            |
 | `SiteFooter`      | Marca, `footerLinks`, copyright.                                                                                                                                                 |
@@ -53,12 +53,12 @@ Piezas compuestas que reciben un objeto de datos tipado (ver `src/types`).
 
 ## Secciones — `src/components/sections/`
 
-| Sección              | Props                                    | Descripción                                                  |
-| -------------------- | ---------------------------------------- | ------------------------------------------------------------ |
-| `HeroIntro`          | `Hero`                                   | Eyebrow, título display, ubicación, descripción y 2 botones. |
-| `ExperiencesPanel`   | `items`, `limit`, `title`, `viewAllHref` | Panel glass con la lista de experiencias (`#experiencias`).  |
-| `DestinationSidebar` | `weather`, `map`                         | Clima + mapa apilados (2 columnas en tablet).                |
-| `ActionBar`          | `actions`, `primary`, `saved`            | Atajos + acción principal destacada + guardados.             |
+| Sección              | Props                                    | Descripción                                                       |
+| -------------------- | ---------------------------------------- | ----------------------------------------------------------------- |
+| `HeroIntro`          | `Hero`                                   | Eyebrow, título display, ubicación, descripción y 2 botones.      |
+| `ExperiencesPanel`   | `items`, `limit`, `title`, `viewAllHref` | Panel glass con la lista de experiencias (`#experiencias`).       |
+| `DestinationSidebar` | `weather`, `map`                         | Clima + mapa apilados (2 columnas en tablet).                     |
+| `ActionBar`          | `actions`, `primary`                     | Atajos (noticias, restaurantes) + acción principal (cómo llegar). |
 
 La página (`src/pages/index.astro`) solo compone secciones y les pasa datos de `src/data/home.ts`.
 

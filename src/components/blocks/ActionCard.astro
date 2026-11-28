@@ -15,12 +15,15 @@ type Props = ActionItem & {
 };
 
 const { label, description, icon, href, id, stacked = false, class: className } = Astro.props;
+const isExternal = /^https?:\/\//.test(href);
 ---
 
 <GlassPanel
   as="a"
   href={href}
   id={id}
+  target={isExternal ? '_blank' : undefined}
+  rel={isExternal ? 'noopener noreferrer' : undefined}
   radius="card"
   padding="none"
   interactive

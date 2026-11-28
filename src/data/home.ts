@@ -8,13 +8,13 @@
 import type { ActionItem, Experience, Hero, Link, MapPreview, Weather } from '@/types';
 
 export const hero: Hero = {
-  eyebrow: 'Destino destacado',
+  eyebrow: 'Portal del municipio',
   title: 'Samaniego',
   location: 'Nariño, Colombia',
   description:
-    'Montañas, tradición y cielos abiertos en los Andes de Nariño. Encuentra experiencias, rutas y lugares para planear tu próxima escapada.',
-  primaryAction: { label: 'Planear viaje', href: '#planear' },
-  secondaryAction: { label: 'Explorar experiencias', href: '#experiencias' },
+    'Lo que pasa en el pueblo, los lugares mejor valorados y cómo llegar, en un solo lugar. Montañas, música y tradición en los Andes de Nariño.',
+  primaryAction: { label: 'Ver noticias', href: '/noticias' },
+  secondaryAction: { label: 'Cómo llegar', href: '/mapa' },
 };
 
 export const experiences: Experience[] = [
@@ -80,25 +80,20 @@ export const mapPreview: MapPreview = {
   href: '#mapa',
 };
 
+/** Atajos de la barra inferior. */
 export const actions: ActionItem[] = [
-  { label: 'Hoteles', description: 'Alojamientos cerca', icon: 'bed', href: '#hoteles' },
+  { label: 'Noticias', description: 'Lo último del pueblo', icon: 'newspaper', href: '/noticias' },
   {
     label: 'Restaurantes',
-    description: 'Sabores locales',
+    description: 'Ver en Google Maps',
     icon: 'utensils',
-    href: '#restaurantes',
+    href: 'https://www.google.com/maps/search/?api=1&query=restaurantes%20en%20Samaniego%2C%20Nari%C3%B1o',
   },
 ];
 
-export const savedPlaces: ActionItem = {
-  label: 'Guardados',
-  description: '3 lugares',
-  icon: 'bookmark',
-  href: '#guardados',
-};
-
-export const planTrip: Link & { description: string } = {
-  label: 'Planear viaje',
-  description: 'Itinerario a tu medida',
-  href: '#planear',
+/** Acción principal: llegar a Samaniego (navegación con Google Maps). */
+export const directions: Link & { description: string } = {
+  label: 'Cómo llegar',
+  description: 'Ruta desde tu ubicación',
+  href: '/mapa',
 };

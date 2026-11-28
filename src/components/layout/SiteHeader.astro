@@ -1,18 +1,16 @@
 ---
 /**
- * Cabecera: marca a la izquierda, navegación por iconos al centro, búsqueda + menú/perfil a la derecha.
+ * Cabecera: marca a la izquierda, navegación por iconos al centro y menú a la derecha.
  * Por debajo de lg la navegación pasa a una segunda fila con scroll horizontal.
  * El menú usa la API nativa `popover` (sin JS, cierre con Esc o clic fuera).
  */
-import Avatar from '@components/ui/Avatar.astro';
 import Icon from '@components/ui/Icon.astro';
-import IconButton from '@components/ui/IconButton.astro';
 import { mainNav, menuLinks } from '@config/site';
 import BrandMark from './BrandMark.astro';
 import NavItem from './NavItem.astro';
 
 interface Props {
-  /** href del ítem activo. Por defecto, el primero. */
+  /** href del ítem activo (p. ej. '/noticias'). Por defecto, el primero. */
   activeHref?: string;
   class?: string;
 }
@@ -40,15 +38,13 @@ const { activeHref = mainNav[0]?.href, class: className } = Astro.props;
   </nav>
 
   <div class="flex items-center gap-2 justify-self-end">
-    <IconButton icon="search" label="Buscar" variant="ghost" class="hidden sm:inline-flex" />
     <button
       type="button"
       popovertarget="site-menu"
       data-menu-anchor
-      class="glass-subtle flex h-11 items-center gap-2 rounded-full py-1 pr-3 pl-1 text-ink-soft transition-colors duration-(--motion-base) hover:border-line-bright hover:text-ink"
+      class="glass-subtle flex size-11 items-center justify-center rounded-nav text-ink-soft transition-colors duration-(--motion-base) hover:border-line-bright hover:text-ink"
       aria-label="Abrir menú"
     >
-      <Avatar name="Invitado" size={36} />
       <Icon name="menu" size={20} />
     </button>
   </div>

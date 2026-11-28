@@ -6,9 +6,9 @@ import type { Link, NavItem } from '@/types';
 
 export const site = {
   name: 'Samaniego',
-  title: 'Samaniego — Explora el destino',
+  title: 'Samaniego — Noticias y guía del municipio',
   description:
-    'Descubre experiencias, rutas y lugares para planear tu viaje. Una guía inmersiva para explorar el destino a tu ritmo.',
+    'Noticias de Samaniego (Nariño), lugares destacados y cómo llegar. El portal del pueblo en un solo lugar.',
   lang: 'es',
   locale: 'es_CO',
   themeColor: '#182332',
@@ -18,22 +18,22 @@ export const site = {
 
 /** Navegación principal (iconos de src/lib/icons.ts). */
 export const mainNav: NavItem[] = [
-  { label: 'Inicio', href: '#inicio', icon: 'home' },
-  { label: 'Explorar', href: '#experiencias', icon: 'compass' },
-  { label: 'Mapa', href: '#mapa', icon: 'map' },
-  { label: 'Guardados', href: '#guardados', icon: 'heart' },
+  { label: 'Inicio', href: '/', icon: 'home' },
+  { label: 'Noticias', href: '/noticias', icon: 'newspaper' },
+  { label: 'Explorar', href: '/#experiencias', icon: 'compass' },
+  { label: 'Mapa', href: '/mapa', icon: 'map' },
 ];
 
 /** Enlaces secundarios del menú desplegable. */
 export const menuLinks: Link[] = [
-  { label: 'Planear viaje', href: '#planear' },
-  { label: 'Sobre el destino', href: '#inicio' },
+  { label: 'Noticias', href: '/noticias' },
+  { label: 'Cómo llegar', href: '/mapa' },
   { label: 'Contacto', href: '#contacto' },
 ];
 
 /** Enlaces del pie de página. */
 export const footerLinks: Link[] = [
-  { label: 'Experiencias', href: '#experiencias' },
-  { label: 'Mapa', href: '#mapa' },
-  { label: 'Contacto', href: '#contacto' },
+  { label: 'Noticias', href: '/noticias' },
+  { label: 'Experiencias', href: '/#experiencias' },
+  { label: 'Mapa', href: '/mapa' },
 ];

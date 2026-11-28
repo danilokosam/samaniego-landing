@@ -14,7 +14,7 @@ Estado: ✅ hecho · 🚧 en progreso · ⏳ pendiente
 | M6  | Responsive + a11y + animación | ✅     | Ajustes mobile/tablet, foco, contraste, animaciones de entrada y hover          |
 | M7  | Pulido y producción           | ✅     | SEO/OG, robots/sitemap, rendimiento de imágenes, README final                   |
 | M8  | Testing                       | ✅     | Vitest + Container API + happy-dom + Testing Library; TDD desde aquí            |
-| M9  | Portal del pueblo             | ⏳     | Sin reservas: fuera Planear viaje, Hoteles, Guardados y perfil; nav y hero      |
+| M9  | Portal del pueblo             | ✅     | Sin reservas: fuera Planear viaje, Hoteles, Guardados y perfil; nav y hero      |
 | M10 | Noticias                      | ⏳     | 20 noticias en array, NewsCard, `/noticias` paginado, últimas en el inicio      |
 | M11 | Google Maps                   | ⏳     | Mapa de Samaniego, página `/mapa`, navegación desde la ubicación del usuario    |
 | M12 | Experiencias (Google Places)  | ⏳     | Ranking por reseñas con Places API; respaldo con lugares de OpenStreetMap       |
@@ -95,6 +95,13 @@ Estado: ✅ hecho · 🚧 en progreso · ⏳ pendiente
 - Vitest con `getViteConfig` de Astro; `renderAstro()` (Container API → happy-dom → Testing Library).
 - `bun run test` (Vitest corre con Node; Astro sigue en Bun). Los tests se ejecutan dentro de `bun run build`.
 - `docs/TESTING.md`.
+
+### M9 — Portal del pueblo ✅
+
+- Tests primero (`tests/dom/home.test.ts`): sin reservas, sin perfil, nueva navegación y acciones.
+- Fuera: Planear viaje, Hoteles, Guardados, avatar/perfil y búsqueda sin función.
+- Nav: Inicio `/`, Noticias `/noticias`, Explorar `/#experiencias`, Mapa `/mapa`. Menú: Noticias, Cómo llegar, Contacto.
+- Hero: "Ver noticias" + "Cómo llegar". Barra: Noticias, Restaurantes (Google Maps), Cómo llegar.
 
 ## Próximos pasos sugeridos
 
