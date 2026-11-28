@@ -59,6 +59,20 @@ describe('Carousel — comportamiento', () => {
     expect(slides()[1]).toHaveAttribute('aria-hidden', 'true');
   });
 
+  it('precarga solo las fotos cercanas a la activa (el resto sigue en diferido)', async () => {
+    const { slides, controller } = await setup();
+    const loading = () => slides().map((s) => s.querySelector('img')!.getAttribute('loading'));
+    const total = slides().length;
+    expect(loading()[0]).toBe('eager');
+    expect(loading()[1]).toBe('eager');
+    expect(loading()[total - 1]).toBe('eager');
+    expect(loading()[3]).toBe('lazy');
+    controller.next();
+    controller.next();
+    expect(loading()[3]).toBe('eager');
+    controller.destroy();
+  });
+
   it('avanza solo cada 5 segundos', async () => {
     const { active } = await setup();
     vi.advanceTimersByTime(5000);

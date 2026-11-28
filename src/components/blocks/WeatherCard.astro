@@ -113,8 +113,10 @@ const { title = 'Clima ahora', class: className, ...rest } = Astro.props;
 </GlassPanel>
 
 <script>
+  import { whenNearViewport } from '@lib/dom/when-visible';
   import { initWeather } from '@lib/weather/weather-card';
 
+  // La petición a Open-Meteo se hace solo cuando la tarjeta se acerca a la pantalla.
   const root = document.querySelector<HTMLElement>('[data-weather]');
-  if (root) void initWeather(root);
+  if (root) whenNearViewport(root, () => void initWeather(root), { rootMargin: '400px' });
 </script>

@@ -6,7 +6,8 @@
  * 1. Script inline (bloqueante y diminuto): marca <html> con `motion-pending` para ocultar
  *    los elementos animables antes del primer pintado y evitar el parpadeo.
  *    No se añade si el usuario prefiere movimiento reducido.
- * 2. Script módulo (diferido, empaquetado por Vite): ejecuta las animaciones.
+ * 2. Script módulo (diferido): carga GSAP bajo demanda en su propio chunk (loadAnimations) y
+ *    ejecuta las animaciones. Con movimiento reducido no se descarga GSAP.
  *
  * Si el JS falla, una animación CSS de respaldo muestra el contenido a los 3s (ver base.css).
  */
@@ -19,7 +20,7 @@
 </script>
 
 <script>
-  import { initDeclarativeAnimations } from '@lib/animations';
+  import { loadAnimations } from '@lib/animations/loader';
 
-  initDeclarativeAnimations();
+  void loadAnimations();
 </script>

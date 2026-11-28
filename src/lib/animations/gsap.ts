@@ -13,15 +13,5 @@ gsap.defaults({
   ease: 'power3.out',
 });
 
-/** Media queries reutilizables con gsap.matchMedia(). */
-export const MOTION_QUERIES = {
-  ok: '(prefers-reduced-motion: no-preference)',
-  reduce: '(prefers-reduced-motion: reduce)',
-} as const;
-
-/** true si el usuario prefiere movimiento reducido. */
-export function prefersReducedMotion(): boolean {
-  return typeof window !== 'undefined' && window.matchMedia(MOTION_QUERIES.reduce).matches;
-}
-
+export { MOTION_QUERIES, prefersReducedMotion } from './motion';
 export { gsap, ScrollTrigger };

@@ -12,6 +12,8 @@ const site = SITE_URL || undefined;
 export default defineConfig({
   site,
   integrations: site ? [sitemap()] : [],
+  // Precarga las páginas internas al pasar el ratón o tocar un enlace: navegación casi instantánea.
+  prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
   vite: {
     plugins: [tailwindcss()],
   },

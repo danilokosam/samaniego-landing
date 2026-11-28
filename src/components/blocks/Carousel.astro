@@ -55,8 +55,9 @@ const control =
               src={item.src}
               alt={item.alt}
               widths={[640, 960, 1280, 1600]}
+              quality={70}
               sizes="(min-width: 1024px) 58rem, 86vw"
-              loading={Math.abs(relativeOffset(index, 0, total)) <= 1 ? 'eager' : 'lazy'}
+              loading="lazy"
               draggable="false"
               class="pointer-events-none size-full object-cover"
             />
@@ -219,7 +220,11 @@ const control =
 </style>
 
 <script>
+  import { whenNearViewport } from '@lib/dom/when-visible';
   import { initCarousel } from '@lib/carousel';
 
-  document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((root) => initCarousel(root));
+  // Se activa (autoplay + precarga de fotos vecinas) solo cuando el carrusel se acerca a la pantalla.
+  document
+    .querySelectorAll<HTMLElement>('[data-carousel]')
+    .forEach((root) => whenNearViewport(root, () => initCarousel(root), { rootMargin: '300px' }));
 </script>

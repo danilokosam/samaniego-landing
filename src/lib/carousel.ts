@@ -67,8 +67,12 @@ export function initCarousel(root: HTMLElement, options: CarouselOptions = {}): 
 
   function render(): void {
     slides.forEach((slide, index) => {
-      const pos = positionFor(relativeOffset(index, active, total));
+      const offset = relativeOffset(index, active, total);
+      const pos = positionFor(offset);
       slide.dataset.pos = pos;
+      // Precarga la activa y sus vecinas (±2) para que no aparezcan vacías al rotar.
+      const img = slide.querySelector('img');
+      if (img && Math.abs(offset) <= 2) img.loading = 'eager';
       const isActive = pos === '0';
       slide.toggleAttribute('inert', !isActive);
       if (isActive) slide.removeAttribute('aria-hidden');

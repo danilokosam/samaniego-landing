@@ -10,6 +10,8 @@ import '@styles/global.css';
 import Animations from '@components/layout/Animations.astro';
 import Seo from '@components/layout/Seo.astro';
 import { site } from '@config/site';
+import interFont from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import playfairFont from '@fontsource-variable/playfair-display/files/playfair-display-latin-wght-normal.woff2?url';
 import type { SeoProps } from '@/types';
 
 type Props = SeoProps & {
@@ -27,6 +29,8 @@ const { class: className, ...seo } = Astro.props;
     <meta name="theme-color" content={site.themeColor} />
     <meta name="generator" content={Astro.generator} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href={playfairFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={interFont} as="font" type="font/woff2" crossorigin />
     <Seo {...seo} />
     <Animations />
     <slot name="head" />

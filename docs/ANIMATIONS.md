@@ -12,6 +12,9 @@ src/lib/animations/
 ```
 
 El componente `src/components/layout/Animations.astro` (incluido en el `<head>` del layout base) inicializa todo.
+Lo hace con `loadAnimations()` (`src/lib/animations/loader.ts`): GSAP va en su **propio chunk** y se importa bajo
+demanda; con `prefers-reduced-motion: reduce` **no se descarga**. Las constantes `MOTION_QUERIES` /
+`prefersReducedMotion` viven en `motion.ts` (sin dependencias), para usarlas sin arrastrar GSAP.
 
 ## Uso declarativo (recomendado)
 
