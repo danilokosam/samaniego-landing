@@ -17,7 +17,8 @@ const modules = import.meta.glob<ImageMetadata>(
 export const heroImage = pickHeroImage(modules);
 
 /** Texto alternativo de la foto (descríbela cuando la añadas). */
-export const heroAlt = 'Vista panorámica del casco urbano de Samaniego con la iglesia de dos torres y las montañas';
+export const heroAlt =
+  'Vista panorámica del casco urbano de Samaniego con la iglesia de dos torres y las montañas';
 
 /**
  * Crédito de la foto (obligatorio si la licencia lo exige, p. ej. CC BY).
