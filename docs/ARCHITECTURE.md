@@ -44,6 +44,7 @@ Gestor de dependencias y runtime: **Bun** (los scripts ejecutan Astro con `bunx 
     │   ├── nav/             # Comportamiento de navegación en cliente (estado activo)
     │   ├── maps/            # URLs de Google Maps y controlador de "Cómo llegar"
     │   ├── geolocation.ts   # Geolocalización del navegador como Promise
+    │   ├── places/          # Google Places: ranking por reseñas y controlador de experiencias
     │   ├── news.ts          # Orden, categorías y formato de fecha de noticias
     │   ├── pagination.ts    # Paginación genérica
     │   ├── utils/           # Helpers puros (formatters…)

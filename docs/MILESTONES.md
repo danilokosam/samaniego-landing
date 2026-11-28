@@ -17,7 +17,7 @@ Estado: ✅ hecho · 🚧 en progreso · ⏳ pendiente
 | M9  | Portal del pueblo             | ✅     | Sin reservas: fuera Planear viaje, Hoteles, Guardados y perfil; nav y hero      |
 | M10 | Noticias                      | ✅     | 20 noticias en array, NewsCard, `/noticias` paginado, últimas en el inicio      |
 | M11 | Google Maps                   | ✅     | Mapa de Samaniego, página `/mapa`, navegación desde la ubicación del usuario    |
-| M12 | Experiencias (Google Places)  | ⏳     | Ranking por reseñas con Places API; respaldo con lugares de OpenStreetMap       |
+| M12 | Experiencias (Google Places)  | ✅     | Ranking por reseñas con Places API; respaldo con lugares de OpenStreetMap       |
 | M13 | Foto hero + clima real        | ⏳     | Pipeline de imagen (upscale + filtro oscuro), clima en vivo (Open-Meteo)        |
 
 ## Registro
@@ -120,6 +120,15 @@ Estado: ✅ hecho · 🚧 en progreso · ⏳ pendiente
 - `src/lib/geolocation.ts` + `src/lib/maps/directions.ts`: pedir ubicación, trazar ruta, abrir navegación.
 - `/mapa` con destino, modo (carro/a pie), "Usar mi ubicación" e "Iniciar navegación en Google Maps".
 - Tarjeta del inicio con Google Maps real; utilidad `map-dark`. Verificado en Chrome con geolocalización emulada.
+
+### M12 — Experiencias (Google Places) ✅
+
+- Tests primero: `tests/unit/places.test.ts` (ranking, reseñas, mapeo, búsqueda, carga del script) y
+  `tests/dom/experiences.test.ts` (respaldo, sustitución en cliente, errores, sin key).
+- `src/lib/places/`: `ranking.ts` (media bayesiana, mejor reseña positiva), `google.ts` (Maps JS + Places),
+  `experiences.ts` (controlador que sustituye la lista clonando `<template>`).
+- Consulta **en vivo** (una por carga): las políticas de Google no permiten guardar valoraciones/reseñas.
+- Atribución "Google Maps" y autor de cada reseña. Sin key: lugares reales de OpenStreetMap sin notas.
 
 ## Próximos pasos sugeridos
 

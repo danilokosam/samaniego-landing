@@ -19,18 +19,19 @@ export interface NavItem extends Link {
 /** Tonos de los thumbnails de respaldo (cuando no hay imagen). */
 export type ThumbnailTone = 'gold' | 'blue' | 'dusk';
 
-export interface Experience {
-  title: string;
+/** Lugar destacado (Google Places en vivo o respaldo de OpenStreetMap). */
+export interface PlaceSummary {
+  id: string;
+  name: string;
+  /** Tipo legible: "Parque", "Iglesia"… */
   category: string;
-  /** Dato corto: duración, distancia, zona… */
-  detail: string;
-  rating: number;
-  reviews: number;
-  href: string;
-  image?: ImageMetadata;
-  /** Icono y tono del thumbnail de respaldo. */
   icon: IconName;
-  tone: ThumbnailTone;
+  /** Enlace a la ficha del lugar en Google Maps. */
+  href: string;
+  /** Solo con datos reales de Google: nunca se inventan valoraciones. */
+  rating?: number;
+  reviews?: number;
+  review?: { text: string; author: string };
 }
 
 export interface Weather {

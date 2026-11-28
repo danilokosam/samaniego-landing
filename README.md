@@ -51,6 +51,7 @@ y **restríngela por referrer HTTP** a tu dominio. Sin clave, el mapa y la naveg
 | Textos, experiencias, clima, acciones | `src/data/home.ts`                                            |
 | Noticias                              | `src/data/news.ts`                                            |
 | Ubicación y destinos del mapa         | `src/config/location.ts`                                      |
+| Lugares de respaldo (sin API key)     | `src/data/places.ts`                                          |
 | Nombre del sitio, SEO, navegación     | `src/config/site.ts`                                          |
 | Colores, tipografía, radios, sombras  | `src/styles/tokens.css`                                       |
 | Imagen hero                           | `SceneBackground` → prop `image` (en `src/pages/index.astro`) |

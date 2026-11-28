@@ -1,28 +1,37 @@
 ---
 /**
- * Panel flotante con la lista de experiencias destacadas.
+ * Panel "Experiencias destacadas".
+ * - Servidor: lugares de respaldo (sin valoraciones).
+ * - Cliente con API key: los mejor valorados en Google Maps, con nota, reseña y atribución
+ *   (src/lib/places/experiences.ts).
  */
 import ExperienceItem from '@components/blocks/ExperienceItem.astro';
 import GlassPanel from '@components/ui/GlassPanel.astro';
 import PanelHeader from '@components/ui/PanelHeader.astro';
-import type { Experience } from '@/types';
+import { GOOGLE_MAPS_API_KEY } from '@config/env';
+import type { IconName } from '@lib/icons';
+import { searchUrl } from '@lib/maps/urls';
+import type { PlaceSummary } from '@/types';
 
 interface Props {
   title?: string;
-  items: Experience[];
-  /** Máximo de ítems visibles (el resto, en "Ver todo"). */
+  /** Lugares de respaldo renderizados en el servidor. */
+  items: PlaceSummary[];
   limit?: number;
-  viewAllHref?: string;
   class?: string;
 }
 
-const {
-  title = 'Experiencias destacadas',
-  items,
-  limit,
-  viewAllHref = '#experiencias',
-  class: className,
-} = Astro.props;
+const { title = 'Experiencias destacadas', items, limit = 3, class: className } = Astro.props;
+
+/** Una plantilla por icono posible de Google Places (ver ICON_BY_TYPE en ranking.ts). */
+const TEMPLATE_ICONS: IconName[] = [
+  'landmark',
+  'trees',
+  'utensils',
+  'camera',
+  'compass',
+  'map-pin',
+];
 ---
 
 <GlassPanel
@@ -30,6 +39,8 @@ const {
   id="experiencias"
   aria-labelledby="experiencias-titulo"
   class:list={['scroll-mt-6 space-y-3', className]}
+  data-experiences
+  data-maps-key={GOOGLE_MAPS_API_KEY}
   data-animate="slide-right"
   data-animate-trigger="load"
   data-animate-delay="0.55"
@@ -38,12 +49,35 @@ const {
     id="experiencias-titulo"
     title={title}
     size="sm"
-    actionLabel="Ver todo"
-    actionHref={viewAllHref}
+    actionLabel="Ver más en Google Maps"
+    actionHref={searchUrl('lugares turísticos en Samaniego, Nariño')}
+    actionIcon
   />
-  <ul class="space-y-1.5">
+
+  <ul class="space-y-1.5" data-experiences-list>
     {items.slice(0, limit).map((item) => (
       <ExperienceItem {...item} />
     ))}
   </ul>
+
+  <p
+    data-places-attribution
+    hidden
+    class="border-t border-line-subtle pt-3 text-meta text-ink-muted"
+  >
+    Valoraciones y reseñas de <span translate="no">Google Maps</span>
+  </p>
+
+  {TEMPLATE_ICONS.map((icon) => (
+    <template data-experience-template={icon}>
+      <ExperienceItem id="" name="" category="" icon={icon} href="#" template />
+    </template>
+  ))}
 </GlassPanel>
+
+<script>
+  import { initExperiences } from '@lib/places/experiences';
+
+  const root = document.querySelector<HTMLElement>('[data-experiences]');
+  if (root) void initExperiences(root, { apiKey: root.dataset.mapsKey || undefined });
+</script>

@@ -3,10 +3,9 @@
  *
  * ⚠️ CONTENIDO DE EJEMPLO: textos, valoraciones y clima son placeholders realistas.
  * Sustitúyelos por datos reales (o conéctalos a una API / Content Collection) sin tocar los componentes.
- * Para usar fotos en las experiencias: añade la imagen en src/assets/images/ e impórtala en `image`.
  */
 import { searchUrl } from '@lib/maps/urls';
-import type { ActionItem, Experience, Hero, Link, MapPreview, Weather } from '@/types';
+import type { ActionItem, Hero, Link, MapPreview, Weather } from '@/types';
 
 export const hero: Hero = {
   eyebrow: 'Portal del municipio',
@@ -17,49 +16,6 @@ export const hero: Hero = {
   primaryAction: { label: 'Ver noticias', href: '/noticias' },
   secondaryAction: { label: 'Cómo llegar', href: '/mapa' },
 };
-
-export const experiences: Experience[] = [
-  {
-    title: 'Senderismo por la cordillera',
-    category: 'Naturaleza',
-    detail: '3 h',
-    rating: 4.9,
-    reviews: 312,
-    href: '#experiencias',
-    icon: 'mountain',
-    tone: 'blue',
-  },
-  {
-    title: 'Plaza principal al atardecer',
-    category: 'Cultura',
-    detail: 'Centro',
-    rating: 4.7,
-    reviews: 198,
-    href: '#experiencias',
-    icon: 'sparkles',
-    tone: 'dusk',
-  },
-  {
-    title: 'Ruta gastronómica local',
-    category: 'Gastronomía',
-    detail: '2 h',
-    rating: 4.8,
-    reviews: 154,
-    href: '#experiencias',
-    icon: 'utensils',
-    tone: 'gold',
-  },
-  {
-    title: 'Miradores y fotografía',
-    category: 'Paisajes',
-    detail: '1,5 h',
-    rating: 4.6,
-    reviews: 121,
-    href: '#experiencias',
-    icon: 'camera',
-    tone: 'blue',
-  },
-];
 
 export const weather: Weather = {
   title: 'Clima ahora',

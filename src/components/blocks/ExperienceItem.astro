@@ -1,35 +1,65 @@
 ---
 /**
- * Ítem de la lista de experiencias: thumbnail a la izquierda, título + metadata + rating a la derecha.
+ * Ítem de "Experiencias destacadas": thumbnail + categoría + nombre + (valoración y reseña de Google).
+ * Con `template` renderiza todos los campos (con marcadores) para clonarlo en cliente;
+ * los atributos data-field los rellena src/lib/places/experiences.ts.
  */
 import Rating from '@components/ui/Rating.astro';
 import Thumbnail from '@components/ui/Thumbnail.astro';
-import type { Experience } from '@/types';
+import type { IconName } from '@lib/icons';
+import type { PlaceSummary, ThumbnailTone } from '@/types';
 
-type Props = Experience;
+type Props = PlaceSummary & {
+  /** Modo plantilla: incluye valoración y reseña aunque falten datos. */
+  template?: boolean;
+};
 
-const { title, category, detail, rating, reviews, href, image, icon, tone } = Astro.props;
+const { name, category, icon, href, rating, reviews, review, template = false } = Astro.props;
+
+const TONE_BY_ICON: Partial<Record<IconName, ThumbnailTone>> = {
+  trees: 'blue',
+  camera: 'blue',
+  utensils: 'gold',
+};
+const tone = TONE_BY_ICON[icon] ?? 'dusk';
+const showRating = template || (rating !== undefined && reviews !== undefined);
+const showReview = template || review !== undefined;
 ---
 
 <li>
   <a
     href={href}
-    class="group -mx-2 flex items-center gap-4 rounded-card p-2 transition-colors duration-(--motion-base) hover:bg-glass-light"
+    target="_blank"
+    rel="noopener noreferrer"
+    data-field="link"
+    class="group -mx-2 flex items-start gap-4 rounded-card p-2 transition-colors duration-(--motion-base) hover:bg-glass-light"
   >
     <Thumbnail
-      image={image}
-      alt={title}
       icon={icon}
       tone={tone}
-      size={72}
+      size={64}
       class="transition-transform duration-(--motion-slow) ease-out-soft group-hover:scale-[1.03]"
     />
     <div class="min-w-0 space-y-1">
-      <p class="text-meta text-ink-muted">
-        {category} · {detail}
+      <p class="text-meta text-ink-muted" data-field="category">
+        {category}
       </p>
-      <h3 class="truncate text-[0.9375rem] font-medium text-ink">{title}</h3>
-      <Rating value={rating} count={reviews} />
+      <h3 class="truncate text-[0.9375rem] font-medium text-ink" data-field="title">
+        {name}
+      </h3>
+      {showRating && (
+        <div data-field="rating">
+          <Rating value={rating ?? 0} count={reviews ?? 0} />
+        </div>
+      )}
+      {showReview && (
+        <p data-field="review" class="line-clamp-2 text-meta text-ink-soft italic">
+          <span data-field="review-text">{review ? `“${review.text}”` : ''}</span>
+          <span data-field="review-author" class="text-ink-muted not-italic">
+            {review ? `— ${review.author}` : ''}
+          </span>
+        </p>
+      )}
     </div>
   </a>
 </li>

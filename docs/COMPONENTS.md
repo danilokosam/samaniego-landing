@@ -45,22 +45,22 @@ Los iconos se registran en `src/lib/icons.ts` (Lucide). Para usar uno nuevo:
 
 Piezas compuestas que reciben un objeto de datos tipado (ver `src/types`).
 
-| Componente       | Props (tipo)                   | Descripción                                                                |
-| ---------------- | ------------------------------ | -------------------------------------------------------------------------- |
-| `ExperienceItem` | `Experience`                   | Thumbnail + categoría · detalle + título + rating.                         |
-| `WeatherCard`    | `Weather` + `data-*`           | Temperatura grande ligera, icono dorado, máx/mín, humedad/viento.          |
-| `MapCard`        | `MapPreview` + `data-*`        | Vista previa de mapa oscura con ruta y pins (`MapIllustration`).           |
-| `NewsCard`       | `NewsItem` + `headingLevel`    | Categoría con icono, fecha (`<time>`), título y descripción. Solo lectura. |
-| `ActionCard`     | `ActionItem` + `id`, `stacked` | Tarjeta glass interactiva. `stacked` apila icono/texto en mobile.          |
+| Componente       | Props (tipo)                   | Descripción                                                                                                                                               |
+| ---------------- | ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ExperienceItem` | `PlaceSummary` + `template`    | Thumbnail por icono, categoría, nombre y —solo con datos de Google— valoración y reseña. `template` genera la plantilla con `data-field` para el cliente. |
+| `WeatherCard`    | `Weather` + `data-*`           | Temperatura grande ligera, icono dorado, máx/mín, humedad/viento.                                                                                         |
+| `MapCard`        | `MapPreview` + `data-*`        | Vista previa de mapa oscura con ruta y pins (`MapIllustration`).                                                                                          |
+| `NewsCard`       | `NewsItem` + `headingLevel`    | Categoría con icono, fecha (`<time>`), título y descripción. Solo lectura.                                                                                |
+| `ActionCard`     | `ActionItem` + `id`, `stacked` | Tarjeta glass interactiva. `stacked` apila icono/texto en mobile.                                                                                         |
 
 ## Secciones — `src/components/sections/`
 
-| Sección              | Props                                    | Descripción                                                       |
-| -------------------- | ---------------------------------------- | ----------------------------------------------------------------- |
-| `HeroIntro`          | `Hero`                                   | Eyebrow, título display, ubicación, descripción y 2 botones.      |
-| `ExperiencesPanel`   | `items`, `limit`, `title`, `viewAllHref` | Panel glass con la lista de experiencias (`#experiencias`).       |
-| `DestinationSidebar` | `weather`, `map`                         | Clima + mapa apilados (2 columnas en tablet).                     |
-| `ActionBar`          | `actions`, `primary`                     | Atajos (noticias, restaurantes) + acción principal (cómo llegar). |
+| Sección              | Props                                | Descripción                                                                                             |
+| -------------------- | ------------------------------------ | ------------------------------------------------------------------------------------------------------- |
+| `HeroIntro`          | `Hero`                               | Eyebrow, título display, ubicación, descripción y 2 botones.                                            |
+| `ExperiencesPanel`   | `items` (respaldo), `limit`, `title` | Respaldo de OpenStreetMap en servidor; con API key, ranking de Google Places en cliente con atribución. |
+| `DestinationSidebar` | `weather`, `map`                     | Clima + mapa apilados (2 columnas en tablet).                                                           |
+| `ActionBar`          | `actions`, `primary`                 | Atajos (noticias, restaurantes) + acción principal (cómo llegar).                                       |
 
 La página (`src/pages/index.astro`) solo compone secciones y les pasa datos de `src/data/home.ts`.
 

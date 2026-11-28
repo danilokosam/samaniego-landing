@@ -14,6 +14,13 @@ import { Window } from 'happy-dom';
 type ContainerRenderOptions = Parameters<AstroContainer['renderToString']>[1];
 type AstroComponent = Parameters<AstroContainer['renderToString']>[0];
 
+/** Sin cargar ni ejecutar scripts/CSS externos: el HTML se prueba de forma aislada. */
+const WINDOW_SETTINGS = {
+  disableJavaScriptFileLoading: true,
+  disableJavaScriptEvaluation: true,
+  disableCSSFileLoading: true,
+};
+
 let containerPromise: Promise<AstroContainer> | undefined;
 
 function getContainer(): Promise<AstroContainer> {
@@ -23,7 +30,7 @@ function getContainer(): Promise<AstroContainer> {
 
 /** Parsea HTML (fragmento o documento completo) en un Document de happy-dom. */
 export function parseHTML(html: string): Document {
-  const window = new Window({ url: 'http://localhost/' });
+  const window = new Window({ url: 'http://localhost/', settings: WINDOW_SETTINGS });
   const parser = new window.DOMParser();
   return parser.parseFromString(html, 'text/html') as unknown as Document;
 }
@@ -45,7 +52,7 @@ export async function renderAstro(Component: AstroComponent, options: ContainerR
 export async function mountAstro(Component: AstroComponent, options: ContainerRenderOptions = {}) {
   const container = await getContainer();
   const html = await container.renderToString(Component, options);
-  const window = new Window({ url: 'http://localhost/' });
+  const window = new Window({ url: 'http://localhost/', settings: WINDOW_SETTINGS });
   const document = window.document as unknown as Document;
   document.body.innerHTML = parseHTML(html).body.innerHTML;
   const { default: userEvent } = await import('@testing-library/user-event');
