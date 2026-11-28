@@ -1,0 +1,83 @@
+---
+/**
+ * Sección editorial clara (papel) con la noticia destacada: texto a la izquierda, foto grande
+ * al centro e índice vertical a la derecha. Inspirada en la maquetación de revistas de viaje.
+ */
+import { Image } from 'astro:assets';
+import Button from '@components/ui/Button.astro';
+import Icon from '@components/ui/Icon.astro';
+import { newsImages } from '@data/news-images';
+import { formatNewsDate, newsHref } from '@lib/news';
+import type { NewsItem } from '@/types';
+
+interface Props {
+  item: NewsItem;
+  /** Número de sección en el índice ("02"). */
+  index?: string;
+  class?: string;
+}
+
+const { item, index = '02', class: className } = Astro.props;
+const image = newsImages[item.slug];
+---
+
+<section
+  id="destacada"
+  aria-labelledby="destacada-eyebrow"
+  class:list={['bg-paper text-ink-dark', className]}
+>
+  <div class="mx-auto grid max-w-[110rem] items-center gap-10 px-gutter py-16 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)_auto] lg:gap-14 lg:py-24">
+    <div data-animate="fade-up">
+      <p
+        id="destacada-eyebrow"
+        class="text-[0.6875rem] font-medium tracking-[0.42em] text-ink-dark-muted uppercase"
+      >
+        Noticia destacada
+      </p>
+      <span class="mt-4 mb-7 block h-px w-12 bg-ink-dark/30"></span>
+      <h2 class="font-display text-[clamp(2.25rem,4vw,3.5rem)] leading-[1.02] tracking-[-0.01em]">
+        {item.title}
+      </h2>
+      <p class="mt-3 text-meta text-ink-dark-muted">
+        {item.category} · <time datetime={item.date}>{formatNewsDate(item.date)}</time>
+      </p>
+      <p class="mt-5 max-w-md text-body text-ink-dark-muted">{item.description}</p>
+      <Button href={newsHref(item.slug)} variant="outline-dark" class="mt-8">
+        Leer noticia
+        <Icon slot="icon-end" name="arrow-right" size={17} />
+      </Button>
+    </div>
+
+    {image && (
+      <figure data-animate="fade-in" data-animate-delay="0.1">
+        <Image
+          src={image.src}
+          alt={image.alt}
+          widths={[640, 960, 1200]}
+          sizes="(min-width: 1024px) 50vw, 92vw"
+          class="aspect-[16/10] w-full rounded-[0.375rem] object-cover shadow-[0_24px_60px_-20px_rgb(27_34_48/0.45)]"
+        />
+        <figcaption class="mt-2 text-[0.6875rem] text-ink-dark-muted">
+          Foto: {image.credit.author} · {image.credit.license} · Imagen ilustrativa
+        </figcaption>
+      </figure>
+    )}
+
+    <aside
+      aria-hidden="true"
+      class="hidden flex-col items-center gap-5 self-stretch py-4 text-[0.6875rem] tracking-[0.3em] text-ink-dark uppercase lg:flex"
+    >
+      <span>{index}</span>
+      <span class="h-20 w-px bg-ink-dark/40"></span>
+      <span class="text-center leading-loose text-ink-dark-muted">
+        Comunidad
+        <br />
+        Cultura
+        <br />
+        Obras
+        <br />
+        Deportes
+      </span>
+    </aside>
+  </div>
+</section>

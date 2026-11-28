@@ -16,6 +16,9 @@ import ExperiencesPanel from '@components/sections/ExperiencesPanel.astro';
 import HeroIntro from '@components/sections/HeroIntro.astro';
 import LatestNews from '@components/sections/LatestNews.astro';
 import FestivitiesTeaser from '@components/sections/FestivitiesTeaser.astro';
+import FeaturedStory from '@components/sections/FeaturedStory.astro';
+import FluidBackdrop from '@components/art/FluidBackdrop.astro';
+import Eyebrow from '@components/ui/Eyebrow.astro';
 import { festivities } from '@data/festivities';
 import { getSortedNews } from '@lib/news';
 import { actions, directions, hero, mapPreview } from '@data/home';
@@ -50,17 +53,34 @@ import { fallbackPlaces } from '@data/places';
       </div>
     </section>
 
-    <section
-      aria-label="Información del municipio"
-      class="mx-auto grid max-w-[110rem] grid-cols-[minmax(0,1fr)] gap-6 px-gutter pt-16 lg:grid-cols-12 lg:gap-8"
-    >
-      <ExperiencesPanel items={fallbackPlaces} limit={3} class="lg:col-span-5 xl:col-span-4" />
-      <DestinationSidebar map={mapPreview} class="lg:col-span-7 xl:col-span-8" />
-      <ActionBar actions={actions} primary={directions} class="lg:col-span-12" />
-    </section>
+    <FeaturedStory item={getSortedNews()[0]!} />
 
-    <LatestNews items={getSortedNews().slice(0, 3)} />
+    <LatestNews items={getSortedNews().slice(1, 4)} />
     <FestivitiesTeaser items={festivities} />
+
+    <section
+      id="vive-samaniego"
+      aria-labelledby="vive-titulo"
+      class="relative isolate mx-auto max-w-[110rem] scroll-mt-28 px-gutter pt-20 pb-6 lg:pt-28"
+    >
+      <FluidBackdrop variant="b" class="top-24" />
+      <div class="mb-10 flex flex-wrap items-end justify-between gap-6">
+        <div class="space-y-3">
+          <Eyebrow icon="compass">04 · Información útil</Eyebrow>
+          <h2 id="vive-titulo" class="font-display text-[clamp(2.25rem,4vw,3.25rem)] leading-none">
+            Vive Samaniego
+          </h2>
+        </div>
+        <p class="max-w-md text-body text-ink-soft">
+          El clima de hoy, el mapa para llegar y los lugares que más valora la gente del pueblo.
+        </p>
+      </div>
+      <div class="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-12 lg:gap-8">
+        <ExperiencesPanel items={fallbackPlaces} limit={3} class="lg:col-span-5 xl:col-span-4" />
+        <DestinationSidebar map={mapPreview} class="lg:col-span-7 xl:col-span-8" />
+        <ActionBar actions={actions} primary={directions} class="lg:col-span-12" />
+      </div>
+    </section>
   </main>
   <SiteFooter />
   <MobileCta

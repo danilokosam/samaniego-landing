@@ -3,33 +3,34 @@
 Cada milestone se entrega en uno o más commits con el prefijo `[Mx]`.
 Estado: ✅ hecho · 🚧 en progreso · ⏳ pendiente
 
-| #   | Milestone                     | Estado | Alcance                                                                         |
-| --- | ----------------------------- | ------ | ------------------------------------------------------------------------------- |
-| M0  | Setup del proyecto            | ✅     | Astro + TS strict + Bun, alias, Prettier, editorconfig, docs de arquitectura    |
-| M1  | Design tokens + Tailwind      | ✅     | Tailwind v4, tokens del JSON, fuentes, estilos base, `DESIGN_SYSTEM.md`         |
-| M2  | Base de animaciones (GSAP)    | ✅     | GSAP + ScrollTrigger, presets, `data-animate`, soporte `prefers-reduced-motion` |
-| M3  | Componentes UI base           | ✅     | GlassPanel, Button, IconButton, Icon (Lucide), Rating, Eyebrow, PanelHeader     |
-| M4  | Layout y navegación           | ✅     | BaseLayout (SEO/head), SiteHeader, NavItem, fondo inmersivo                     |
-| M5  | Secciones de la landing       | ✅     | Hero, panel de experiencias, clima, mapa, barra de acciones, datos tipados      |
-| M6  | Responsive + a11y + animación | ✅     | Ajustes mobile/tablet, foco, contraste, animaciones de entrada y hover          |
-| M7  | Pulido y producción           | ✅     | SEO/OG, robots/sitemap, rendimiento de imágenes, README final                   |
-| M8  | Testing                       | ✅     | Vitest + Container API + happy-dom + Testing Library; TDD desde aquí            |
-| M9  | Portal del pueblo             | ✅     | Sin reservas: fuera Planear viaje, Hoteles, Guardados y perfil; nav y hero      |
-| M10 | Noticias                      | ✅     | 20 noticias en array, NewsCard, `/noticias` paginado, últimas en el inicio      |
-| M11 | Google Maps                   | ✅     | Mapa de Samaniego, página `/mapa`, navegación desde la ubicación del usuario    |
-| M12 | Experiencias (Google Places)  | ✅     | Ranking por reseñas con Places API; respaldo con lugares de OpenStreetMap       |
-| M13 | Foto hero + clima real        | ✅     | Pipeline de imagen (upscale + filtro oscuro), clima en vivo (Open-Meteo)        |
-| M14 | Artículos de noticias         | ✅     | `/noticias/<slug>`, cards enlazadas, anterior/siguiente, test de enlaces rotos  |
-| M15 | Menú fijo                     | ✅     | La navegación se queda fija arriba al hacer scroll (barra glass compacta)       |
-| M16 | Experiencias sin API key      | ✅     | Reseñas de ejemplo (marcadas) ordenadas por ranking; Google queda opcional      |
-| M17 | Ilustración animada           | ✅     | Escena original de Samaniego (parroquia, parque, estadio…) con animación sutil  |
-| M18 | Documentación de desarrollo   | ✅     | `DEVELOPER.md`: fuentes de datos, mapas, reseñas, noticias en tiempo real       |
-| M19 | Fiestas + UX de navegación    | ✅     | `/fiestas`, menú solo en móvil, View Transitions entre páginas                  |
-| M20 | Navegación móvil + volver     | ✅     | Menú hamburguesa completo en móvil, imagen reencuadrada, flechas "Volver a…"    |
-| M21 | Carrusel de fiestas           | ✅     | Coverflow 3D con autoplay, pausa al clic, arrastre; fotos CC con créditos       |
-| M22 | Tipografía                    | ✅     | Titulares en Playfair Display (antes Cormorant), texto en Inter                 |
-| M23 | Botones Liquid Glass          | ✅     | CTAs estilo iOS Liquid Glass con utilidades Tailwind v4 `@utility`              |
-| M24 | Cards de vidrio esmerilado    | ✅     | Frosted glass + fondo de degradado fluido animado detrás de las cards           |
+| #   | Milestone                     | Estado | Alcance                                                                          |
+| --- | ----------------------------- | ------ | -------------------------------------------------------------------------------- |
+| M0  | Setup del proyecto            | ✅     | Astro + TS strict + Bun, alias, Prettier, editorconfig, docs de arquitectura     |
+| M1  | Design tokens + Tailwind      | ✅     | Tailwind v4, tokens del JSON, fuentes, estilos base, `DESIGN_SYSTEM.md`          |
+| M2  | Base de animaciones (GSAP)    | ✅     | GSAP + ScrollTrigger, presets, `data-animate`, soporte `prefers-reduced-motion`  |
+| M3  | Componentes UI base           | ✅     | GlassPanel, Button, IconButton, Icon (Lucide), Rating, Eyebrow, PanelHeader      |
+| M4  | Layout y navegación           | ✅     | BaseLayout (SEO/head), SiteHeader, NavItem, fondo inmersivo                      |
+| M5  | Secciones de la landing       | ✅     | Hero, panel de experiencias, clima, mapa, barra de acciones, datos tipados       |
+| M6  | Responsive + a11y + animación | ✅     | Ajustes mobile/tablet, foco, contraste, animaciones de entrada y hover           |
+| M7  | Pulido y producción           | ✅     | SEO/OG, robots/sitemap, rendimiento de imágenes, README final                    |
+| M8  | Testing                       | ✅     | Vitest + Container API + happy-dom + Testing Library; TDD desde aquí             |
+| M9  | Portal del pueblo             | ✅     | Sin reservas: fuera Planear viaje, Hoteles, Guardados y perfil; nav y hero       |
+| M10 | Noticias                      | ✅     | 20 noticias en array, NewsCard, `/noticias` paginado, últimas en el inicio       |
+| M11 | Google Maps                   | ✅     | Mapa de Samaniego, página `/mapa`, navegación desde la ubicación del usuario     |
+| M12 | Experiencias (Google Places)  | ✅     | Ranking por reseñas con Places API; respaldo con lugares de OpenStreetMap        |
+| M13 | Foto hero + clima real        | ✅     | Pipeline de imagen (upscale + filtro oscuro), clima en vivo (Open-Meteo)         |
+| M14 | Artículos de noticias         | ✅     | `/noticias/<slug>`, cards enlazadas, anterior/siguiente, test de enlaces rotos   |
+| M15 | Menú fijo                     | ✅     | La navegación se queda fija arriba al hacer scroll (barra glass compacta)        |
+| M16 | Experiencias sin API key      | ✅     | Reseñas de ejemplo (marcadas) ordenadas por ranking; Google queda opcional       |
+| M17 | Ilustración animada           | ✅     | Escena original de Samaniego (parroquia, parque, estadio…) con animación sutil   |
+| M18 | Documentación de desarrollo   | ✅     | `DEVELOPER.md`: fuentes de datos, mapas, reseñas, noticias en tiempo real        |
+| M19 | Fiestas + UX de navegación    | ✅     | `/fiestas`, menú solo en móvil, View Transitions entre páginas                   |
+| M20 | Navegación móvil + volver     | ✅     | Menú hamburguesa completo en móvil, imagen reencuadrada, flechas "Volver a…"     |
+| M21 | Carrusel de fiestas           | ✅     | Coverflow 3D con autoplay, pausa al clic, arrastre; fotos CC con créditos        |
+| M22 | Tipografía                    | ✅     | Titulares en Playfair Display (antes Cormorant), texto en Inter                  |
+| M23 | Botones Liquid Glass          | ✅     | CTAs estilo iOS Liquid Glass con utilidades Tailwind v4 `@utility`               |
+| M24 | Cards de vidrio esmerilado    | ✅     | Frosted glass + fondo de degradado fluido animado detrás de las cards            |
+| M25 | Rediseño editorial            | ✅     | Paleta crepúsculo/papel/coral, hero con foto, fotos en cards, secciones alternas |
 
 ## Registro
 
@@ -234,6 +235,18 @@ Estado: ✅ hecho · 🚧 en progreso · ⏳ pendiente
 - Test primero: `tests/dom/frosted-glass.test.ts`.
 - `glass` / `glass-strong` rediseñadas como vidrio esmerilado (token `--blur-frost: 28px`): todas las cards lo heredan.
 - `FluidBackdrop` detrás de "Últimas noticias", "Fiestas y tradiciones" y del contenido de las páginas internas.
+
+### M25 — Rediseño editorial (inspirado en una web de viajes) ✅
+
+Commits separados, cada uno probado y subido:
+
+1. **Paginación móvil:** `‹ Página X de Y ›` en móvil; números desde `sm` (sin desborde).
+2. **Carrusel solo en el inicio** (fuera de `/fiestas`).
+3. **Paleta:** azul noche/crepúsculo, papel `#ecebe7` con texto `ink-dark`, coral `#e8836b` (token `gold` → `accent`).
+4. **Hero editorial a pantalla completa** con foto de Samaniego (provisional, solo local / `.gitignore`), cabecera
+   superpuesta con CTA contorneado, índice `01 / 04` y lema; sin la animación (respaldo: ilustración estática).
+5. **Fotos en cards** de noticias y fiestas (Openverse, licencias comerciales, crédito visible).
+6. **Inicio en secciones:** hero → noticia destacada (papel) → últimas noticias → fiestas → "Vive Samaniego".
 
 ## Próximos pasos sugeridos
 

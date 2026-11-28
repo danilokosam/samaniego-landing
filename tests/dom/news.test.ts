@@ -93,13 +93,13 @@ describe('/noticias', () => {
 });
 
 describe('Inicio — últimas noticias', () => {
-  it('muestra las 3 más recientes y enlaza a todas', async () => {
+  it('muestra las 3 siguientes a la destacada y enlaza a todas', async () => {
     const { screen } = await renderAstro(Home);
     const section = within(screen.getByRole('region', { name: 'Últimas noticias' }));
     const titles = section
       .getAllByRole('article')
       .map((a) => within(a).getByRole('heading').textContent?.trim());
-    expect(titles).toEqual(sorted.slice(0, 3).map((n) => n.title));
+    expect(titles).toEqual(sorted.slice(1, 4).map((n) => n.title));
     expect(section.getByRole('link', { name: /ver todas las noticias/i })).toHaveAttribute(
       'href',
       '/noticias',
