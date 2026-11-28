@@ -1,0 +1,31 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import SceneBackground from '@components/layout/SceneBackground.astro';
+import Button from '@components/ui/Button.astro';
+import Eyebrow from '@components/ui/Eyebrow.astro';
+import Icon from '@components/ui/Icon.astro';
+---
+
+<BaseLayout title="Página no encontrada" noindex>
+  <div class="p-2.5 sm:p-gutter">
+    <main
+      id="contenido"
+      class="relative isolate mx-auto flex min-h-[calc(100svh-2*var(--spacing-gutter))] max-w-[110rem] flex-col justify-end overflow-hidden rounded-[1.75rem] border border-line-subtle bg-deep p-gutter shadow-glass sm:rounded-frame"
+    >
+      <SceneBackground parallax={0} />
+      <div class="relative z-10 max-w-lg space-y-4 pb-6">
+        <Eyebrow icon="compass">Error 404</Eyebrow>
+        <h1 class="font-display text-display" data-animate="blur-in" data-animate-trigger="load">
+          Te saliste del mapa
+        </h1>
+        <p class="text-body text-ink-soft">
+          La página que buscas no existe o cambió de lugar. Volvamos al punto de partida.
+        </p>
+        <Button href="/">
+          Volver al inicio
+          <Icon slot="icon-end" name="arrow-right" size={18} />
+        </Button>
+      </div>
+    </main>
+  </div>
+</BaseLayout>

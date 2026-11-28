@@ -12,7 +12,7 @@ Estado: ✅ hecho · 🚧 en progreso · ⏳ pendiente
 | M4  | Layout y navegación           | ✅     | BaseLayout (SEO/head), SiteHeader, NavItem, fondo inmersivo                     |
 | M5  | Secciones de la landing       | ✅     | Hero, panel de experiencias, clima, mapa, barra de acciones, datos tipados      |
 | M6  | Responsive + a11y + animación | ✅     | Ajustes mobile/tablet, foco, contraste, animaciones de entrada y hover          |
-| M7  | Pulido y producción           | ⏳     | SEO/OG, robots/sitemap, rendimiento de imágenes, README final                   |
+| M7  | Pulido y producción           | ✅     | SEO/OG, robots/sitemap, rendimiento de imágenes, README final                   |
 
 ## Registro
 
@@ -75,3 +75,19 @@ Estado: ✅ hecho · 🚧 en progreso · ⏳ pendiente
 - `MobileCta`: acción principal fija en mobile/tablet tras pasar el hero (oculta e `inert` cuando no aplica).
 - Contraste AA del texto blanco sobre el gradiente primario; scroll suave con `scroll-padding`.
 - Comprobado: con `prefers-reduced-motion` no se oculta nada; sin él, todo termina visible y sin transforms inline.
+
+### M7 — Pulido y producción ✅
+
+- `SITE_URL` (env) → `site` en `astro.config.mjs`: canonical, OG absolutos y `@astrojs/sitemap` (solo si existe).
+- `robots.txt` generado en build (`src/pages/robots.txt.ts`) con la URL del sitemap cuando hay `site`.
+- Página `404` con la misma estética; favicon con el símbolo de la marca; `public/og-image.png` (1200×630).
+- README final con comandos, configuración y "dónde cambiar cada cosa".
+- Peso del build: JS ≈ 45 KB gzip (GSAP + ScrollTrigger), CSS ≈ 8 KB gzip, HTML ≈ 21 KB gzip.
+
+## Próximos pasos sugeridos
+
+- Sustituir el contenido de ejemplo de `src/data/home.ts` por datos reales.
+- Imagen hero real (render 3D/fotografía) en `src/assets/images/` → `SceneBackground image={…}`.
+- Fotos de experiencias (`image` en cada `Experience`).
+- Definir `SITE_URL` y desplegar (Vercel, Netlify, Cloudflare Pages: build `bun run build`, salida `dist/`).
+- Más secciones o páginas siguiendo `docs/ARCHITECTURE.md` → "Cómo crecer".

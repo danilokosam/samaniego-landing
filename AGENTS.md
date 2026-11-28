@@ -22,6 +22,8 @@ Landing page **samaniego-landing**: Astro 7 + TypeScript strict + Tailwind v4 + 
 - Toda animación debe respetar `prefers-reduced-motion` (usa los helpers de `src/lib/animations`).
 - Commits con prefijo del milestone: `[M3] feat: add GlassPanel component`.
 - Antes de commitear: `bun run build` y `bun run format:check`.
+- `SITE_URL` (ver `.env.example`) activa canonical, OG absolutos y sitemap; no lo hardcodees.
+- El contenido de `src/data/home.ts` es de ejemplo hasta que se indique lo contrario.
 
 ## Servidor de desarrollo
 
