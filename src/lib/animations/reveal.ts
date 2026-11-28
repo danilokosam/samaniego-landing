@@ -5,7 +5,7 @@
  *
  *   <div data-animate="fade-up">…</div>
  *   <ul data-animate="fade-up" data-animate-stagger="0.08">…</ul>   ← anima los hijos en cascada
- *   <h1 data-animate="blur-in" data-animate-trigger="load" data-animate-delay="0.2">…</h1>
+ *   <div data-animate="fade-in" data-animate-delay="0.1">…</div>
  *
  * Estados (data-revealed): sin atributo → oculto · "in" → transición al estado final ·
  * "done" → estilos de entrada retirados (para no interferir con hover/transiciones propias).
@@ -13,7 +13,7 @@
 import { prefersReducedMotion } from './motion';
 import { isPresetName } from './presets';
 
-const DEFAULT_DURATION = 0.8;
+const DEFAULT_DURATION = 0.6;
 /** Equivalente a ScrollTrigger `start: 'top 88%'`. */
 const ROOT_MARGIN = '0px 0px -12% 0px';
 

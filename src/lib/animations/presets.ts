@@ -14,7 +14,7 @@ export interface AnimationPreset {
   to?: Vars;
 }
 
-const DISTANCE = 24; // px: desplazamiento sutil
+const DISTANCE = 16; // px: desplazamiento sutil (solo opacity/transform: baratos de animar)
 
 export const presets = {
   'fade-in': {
@@ -36,10 +36,6 @@ export const presets = {
     from: { autoAlpha: 0, scale: 0.96 },
     to: { ease: 'expo.out' },
   },
-  'blur-in': {
-    from: { autoAlpha: 0, filter: 'blur(12px)', y: DISTANCE / 2 },
-    to: { filter: 'blur(0px)', duration: 1.1 },
-  },
 } satisfies Record<string, AnimationPreset>;
 
 export type PresetName = keyof typeof presets;
@@ -59,7 +55,7 @@ export function toVars(preset: AnimationPreset): Vars {
     x: 0,
     y: 0,
     scale: 1,
-    clearProps: 'transform,filter,opacity',
+    clearProps: 'transform,opacity',
     ...preset.to,
   };
 }

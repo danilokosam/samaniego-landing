@@ -60,7 +60,7 @@ const headingClass =
         <header class="max-w-2xl space-y-4">
           {back && <BackLink {...back} class="mb-2" />}
           {eyebrow && (
-            <div data-animate="fade-up" data-animate-trigger="load" data-animate-delay="0.1">
+            <div>
               <Eyebrow icon={eyebrowIcon}>{eyebrow}</Eyebrow>
             </div>
           )}
@@ -70,22 +70,10 @@ const headingClass =
               headingClass,
             ]}
             style={headingTransition ? `view-transition-name: ${headingTransition}` : undefined}
-            data-animate={headingTransition ? undefined : 'blur-in'}
-            data-animate-trigger={headingTransition ? undefined : 'load'}
-            data-animate-delay={headingTransition ? undefined : '0.2'}
           >
             {heading}
           </h1>
-          {intro && (
-            <p
-              class="max-w-xl text-body text-ink-soft"
-              data-animate="fade-up"
-              data-animate-trigger="load"
-              data-animate-delay="0.35"
-            >
-              {intro}
-            </p>
-          )}
+          {intro && <p class="max-w-xl text-body text-ink-soft">{intro}</p>}
         </header>
 
         <div class="relative isolate mt-10 lg:mt-14">

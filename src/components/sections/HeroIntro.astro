@@ -23,42 +23,18 @@ const {
 ---
 
 <div class:list={['max-w-2xl', className]}>
-  <p
-    class="mb-6 text-[0.6875rem] leading-relaxed font-medium tracking-[0.42em] text-ink-soft uppercase"
-    data-animate="fade-up"
-    data-animate-trigger="load"
-    data-animate-delay="0.15"
-  >
+  <p class="mb-6 text-[0.6875rem] leading-relaxed font-medium tracking-[0.42em] text-ink-soft uppercase">
     <span class="block">{eyebrow}</span>
     <span class="block text-ink-muted">{location}</span>
   </p>
 
-  <h1
-    class="font-display text-[clamp(3.25rem,8vw,6.5rem)] leading-[0.95] tracking-[-0.02em] text-ink [text-shadow:0_2px_30px_rgb(0_0_0/0.35)]"
-    data-animate="blur-in"
-    data-animate-trigger="load"
-    data-animate-delay="0.25"
-  >
+  <h1 class="font-display text-[clamp(3.25rem,8vw,6.5rem)] leading-[0.95] tracking-[-0.02em] text-ink [text-shadow:0_2px_30px_rgb(0_0_0/0.35)]">
     {title}
   </h1>
 
-  <p
-    class="mt-6 max-w-md text-body text-ink-soft"
-    data-animate="fade-up"
-    data-animate-trigger="load"
-    data-animate-delay="0.45"
-  >
-    {description}
-  </p>
+  <p class="mt-6 max-w-md text-body text-ink-soft">{description}</p>
 
-  <div
-    id="hero-actions"
-    class="mt-8 flex flex-wrap items-center gap-3"
-    data-animate="fade-up"
-    data-animate-trigger="load"
-    data-animate-delay="0.6"
-    data-animate-stagger="0.08"
-  >
+  <div id="hero-actions" class="mt-8 flex flex-wrap items-center gap-3">
     <Button href={primaryAction.href} variant="outline" size="lg">
       {primaryAction.label}
       <Icon slot="icon-end" name="arrow-right" size={18} />

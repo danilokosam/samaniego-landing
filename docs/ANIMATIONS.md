@@ -22,18 +22,18 @@ El componente `src/components/layout/Animations.astro` (incluido en el `<head>` 
 3. Tras el evento `load`, `loadAnimations()` descarga GSAP en su **propio chunk** para el parallax. No se descarga
    con `prefers-reduced-motion: reduce` ni en páginas sin `data-parallax`.
 
-Las de **carga** (`data-animate-trigger="load"`) son **CSS puro**: arrancan en el primer pintado, sin esperar al JS.
+Las de **carga** (`data-animate-trigger="load"`, hoy sin uso: la primera pantalla no se anima) son **CSS puro**: arrancan en el primer pintado, sin esperar al JS.
 Su retraso y cascada salen de los atributos mediante reglas generadas en `base.css` (`--reveal-base`,
 `--reveal-step`, `--reveal-i`). Valores soportados en CSS: `delay` en pasos de 0.05 s hasta 1 s, `stagger` de 0.01
 a 0.15 s y hasta 12 hijos. Para las de scroll, `reveal.ts` además fija `--reveal-delay` exacto en línea.
 
 ## Uso declarativo (recomendado)
 
-```astro
-<h1 data-animate="blur-in" data-animate-trigger="load" data-animate-delay="0.2">
-  Título
-</h1>
+> **Regla:** los **títulos** y el contenido de la **primera pantalla** (hero, cabecera de cada página) **no se
+> animan**: se ven desde el primer pintado. Anima solo bloques que aparecen al hacer scroll, y solo con
+> `opacity` y `transform` (los únicos baratos de animar). Nada de `filter: blur` ni animar tamaños/colores.
 
+```astro
 <ul data-animate="fade-up" data-animate-stagger="0.08">
   <li>Se anima</li>
   <li>en cascada</li>
@@ -42,27 +42,28 @@ a 0.15 s y hasta 12 hijos. Para las de scroll, `reveal.ts` además fija `--revea
 <div data-parallax="0.12">Fondo con parallax</div>
 ```
 
-| Atributo                | Valores                         | Por defecto           |
-| ----------------------- | ------------------------------- | --------------------- |
-| `data-animate`          | nombre de preset                | —                     |
-| `data-animate-trigger`  | `scroll` · `load`               | `scroll` (top 88%)    |
-| `data-animate-delay`    | segundos                        | `0`                   |
-| `data-animate-duration` | segundos                        | `0.8` (`blur-in` 1.1) |
-| `data-animate-stagger`  | segundos (anima hijos directos) | —                     |
-| `data-parallax`         | intensidad 0–1                  | `0.15`                |
-| `data-parallax-trigger` | selector CSS del disparador     | el propio elemento    |
+| Atributo                | Valores                         | Por defecto        |
+| ----------------------- | ------------------------------- | ------------------ |
+| `data-animate`          | nombre de preset                | —                  |
+| `data-animate-trigger`  | `scroll` · `load`               | `scroll` (top 88%) |
+| `data-animate-delay`    | segundos                        | `0`                |
+| `data-animate-duration` | segundos                        | `0.6`              |
+| `data-animate-stagger`  | segundos (anima hijos directos) | —                  |
+| `data-parallax`         | intensidad 0–1                  | `0.15`             |
+| `data-parallax-trigger` | selector CSS del disparador     | el propio elemento |
 
 ## Presets
 
-| Preset        | Estado inicial                 |
-| ------------- | ------------------------------ |
-| `fade-in`     | opacidad 0                     |
-| `fade-up`     | opacidad 0, y +24px            |
-| `fade-down`   | opacidad 0, y −24px            |
-| `slide-left`  | opacidad 0, x +36px            |
-| `slide-right` | opacidad 0, x −36px            |
-| `scale-in`    | opacidad 0, escala 0.96        |
-| `blur-in`     | opacidad 0, blur 12px, y +12px |
+| Preset        | Estado inicial          |
+| ------------- | ----------------------- |
+| `fade-in`     | opacidad 0              |
+| `fade-up`     | opacidad 0, y +16px     |
+| `fade-down`   | opacidad 0, y −16px     |
+| `slide-left`  | opacidad 0, x +24px     |
+| `slide-right` | opacidad 0, x −24px     |
+| `scale-in`    | opacidad 0, escala 0.96 |
+
+(`blur-in` se eliminó: animar `filter: blur` sobre textos grandes repinta cada frame y causaba lag al iniciar.)
 
 Para añadir uno: nueva clave en `presets.ts` (tipado en `PresetName`) **y** su regla
 `[data-animate='<clave>'] { --reveal-from: …; }` en `src/styles/base.css`.

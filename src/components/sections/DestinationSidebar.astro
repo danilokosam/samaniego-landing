@@ -15,11 +15,6 @@ const { map, class: className } = Astro.props;
 ---
 
 <aside aria-label="Información del destino" class:list={['grid gap-4 sm:grid-cols-2', className]}>
-  <WeatherCard data-animate="slide-left" data-animate-trigger="load" data-animate-delay="0.6" />
-  <MapCard
-    {...map}
-    data-animate="slide-left"
-    data-animate-trigger="load"
-    data-animate-delay="0.7"
-  />
+  <WeatherCard data-animate="fade-up" />
+  <MapCard {...map} data-animate="fade-up" />
 </aside>

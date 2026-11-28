@@ -195,14 +195,15 @@ Lo que tarda en llegar (fotos, mapas, datos del clima) muestra un **skeleton** c
 
 ## 10. Motion
 
-| Aspecto           | Regla                                                           |
-| ----------------- | --------------------------------------------------------------- |
-| Transiciones      | 180–320ms ease-out (`--motion-fast/base/slow`, `ease-out-soft`) |
-| Hover de tarjetas | Subir 2–4px (`--hover-lift: -3px`) y aumentar sombra            |
-| Nav activa        | Transición suave del resaltado                                  |
-| Pins del mapa     | Glow o pulso sutil (opcional)                                   |
-| Parallax          | Opcional y sutil                                                |
-| Accesibilidad     | **Siempre** respetar `prefers-reduced-motion`                   |
+| Aspecto           | Regla                                                                                             |
+| ----------------- | ------------------------------------------------------------------------------------------------- |
+| Transiciones      | 180–320ms ease-out (`--motion-fast/base/slow`, `ease-out-soft`)                                   |
+| Hover de tarjetas | Subir 2–4px (`--hover-lift: -3px`) y aumentar sombra                                              |
+| Nav activa        | Transición suave del resaltado                                                                    |
+| Pins del mapa     | Glow o pulso sutil (opcional)                                                                     |
+| Parallax          | Opcional y sutil                                                                                  |
+| Entradas          | Solo al hacer scroll, `opacity` + `transform` (0.6s, 16px). Títulos y primera pantalla sin animar |
+| Accesibilidad     | **Siempre** respetar `prefers-reduced-motion`                                                     |
 
 Animaciones con GSAP: ver [`ANIMATIONS.md`](./ANIMATIONS.md).
 

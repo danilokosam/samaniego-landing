@@ -38,7 +38,7 @@ afterEach(() => {
 describe('initReveal — animaciones de entrada sin GSAP', () => {
   it('las de carga se revelan al instante, sin esperar a ninguna librería', () => {
     fakeIO();
-    const document = setupDom('<h1 data-animate="blur-in" data-animate-trigger="load">Hola</h1>');
+    const document = setupDom('<h1 data-animate="fade-up" data-animate-trigger="load">Hola</h1>');
     initReveal(document, { reducedMotion: false, schedule: now });
     expect(document.querySelector('h1')!.dataset.revealed).toBe('in');
   });
