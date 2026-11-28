@@ -15,9 +15,11 @@
 interface Props {
   class?: string;
   seed?: number;
+  /** false = ilustración estática (sin animaciones ni tráfico). */
+  animated?: boolean;
 }
 
-const { class: className, seed = 11 } = Astro.props;
+const { class: className, seed = 11, animated = true } = Astro.props;
 
 /* ── Utilidades ─────────────────────────────────────────────────────── */
 function rng(a: number) {
@@ -167,7 +169,7 @@ const fireflies = Array.from({ length: 16 }, () => ({
 <svg
   viewBox={`0 0 ${W} ${H}`}
   preserveAspectRatio="xMidYMid slice"
-  class:list={['samaniego-scene size-full', className]}
+  class:list={['samaniego-scene size-full', !animated && 'is-static', className]}
   aria-hidden="true"
   focusable="false"
 >
@@ -500,29 +502,33 @@ const fireflies = Array.from({ length: 16 }, () => ({
       stroke-width="1.5"
       stroke-dasharray="10 12"
     ></path>
-    <g class="scene-car">
-      <circle r="3.4" fill="#fff4d6"></circle>
-      <circle r="10" fill="#fff4d6" opacity="0.22" filter="url(#sc-glow)"></circle>
-      <animateMotion
-        dur="16s"
-        repeatCount="indefinite"
-        path={roadPath}
-        rotate="auto"
-      ></animateMotion>
-    </g>
-    <g class="scene-car">
-      <circle r="3" fill="#ff6a5a"></circle>
-      <circle r="9" fill="#ff6a5a" opacity="0.2" filter="url(#sc-glow)"></circle>
-      <animateMotion
-        dur="21s"
-        begin="-7s"
-        repeatCount="indefinite"
-        path={roadPath}
-        keyPoints="1;0"
-        keyTimes="0;1"
-        calcMode="linear"
-      ></animateMotion>
-    </g>
+    {animated && (
+      <>
+        <g class="scene-car">
+          <circle r="3.4" fill="#fff4d6"></circle>
+          <circle r="10" fill="#fff4d6" opacity="0.22" filter="url(#sc-glow)"></circle>
+          <animateMotion
+            dur="16s"
+            repeatCount="indefinite"
+            path={roadPath}
+            rotate="auto"
+          ></animateMotion>
+        </g>
+        <g class="scene-car">
+          <circle r="3" fill="#ff6a5a"></circle>
+          <circle r="9" fill="#ff6a5a" opacity="0.2" filter="url(#sc-glow)"></circle>
+          <animateMotion
+            dur="21s"
+            begin="-7s"
+            repeatCount="indefinite"
+            path={roadPath}
+            keyPoints="1;0"
+            keyTimes="0;1"
+            calcMode="linear"
+          ></animateMotion>
+        </g>
+      </>
+    )}
   </g>
 
   <!-- Primer plano -->
@@ -622,6 +628,10 @@ const fireflies = Array.from({ length: 16 }, () => ({
     50% {
       opacity: 0.82;
     }
+  }
+
+  .is-static * {
+    animation: none !important;
   }
 
   @media (prefers-reduced-motion: reduce) {

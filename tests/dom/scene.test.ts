@@ -33,9 +33,16 @@ describe('SamaniegoScene — ilustración animada original', () => {
     expect(a.html).toBe(b.html);
   });
 
-  it('es el fondo por defecto cuando no hay foto', async () => {
-    const { document } = await renderAstro(SceneBackground);
-    expect(document.querySelector('[data-landmark="parroquia"]')).not.toBeNull();
+  it('sin foto, el fondo es la ilustración estática (sin animaciones)', async () => {
+    const { document } = await renderAstro(SceneBackground, { props: { image: null } });
+    const svg = document.querySelector('svg.samaniego-scene')!;
+    expect(svg).toHaveClass('is-static');
+    expect(document.querySelector('.scene-car')).toBeNull();
     expect(document.querySelector('img')).toBeNull();
+  });
+
+  it('en modo estático no incluye tráfico animado', async () => {
+    const { document } = await renderAstro(SamaniegoScene, { props: { animated: false } });
+    expect(document.querySelectorAll('animateMotion')).toHaveLength(0);
   });
 });

@@ -12,7 +12,7 @@ export const hero: Hero = {
   title: 'Samaniego',
   location: 'Nariño, Colombia',
   description:
-    'Lo que pasa en el pueblo, los lugares mejor valorados y cómo llegar, en un solo lugar. Montañas, música y tradición en los Andes de Nariño.',
+    'Noticias, fiestas y lugares del pueblo en un solo sitio. Montañas, música y tradición en los Andes de Nariño.',
   primaryAction: { label: 'Ver noticias', href: '/noticias' },
   secondaryAction: { label: 'Cómo llegar', href: '/mapa' },
 };

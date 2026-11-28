@@ -1,10 +1,9 @@
 ---
 /**
- * Contenido principal del hero: eyebrow, gran título serif, ubicación, descripción y acciones.
- * Se sitúa en una zona abierta de la escena; sin panel glass para no tapar la imagen.
+ * Contenido del hero (estilo editorial): eyebrow muy espaciado en dos líneas, gran titular serif,
+ * descripción breve y acciones con botón contorneado. Va sobre la foto a pantalla completa.
  */
 import Button from '@components/ui/Button.astro';
-import Eyebrow from '@components/ui/Eyebrow.astro';
 import Icon from '@components/ui/Icon.astro';
 import type { Hero } from '@/types';
 
@@ -23,13 +22,19 @@ const {
 } = Astro.props;
 ---
 
-<div class:list={['max-w-xl space-y-4', className]}>
-  <div data-animate="fade-up" data-animate-trigger="load" data-animate-delay="0.15">
-    <Eyebrow icon="sparkles">{eyebrow}</Eyebrow>
-  </div>
+<div class:list={['max-w-2xl', className]}>
+  <p
+    class="mb-6 text-[0.6875rem] leading-relaxed font-medium tracking-[0.42em] text-ink-soft uppercase"
+    data-animate="fade-up"
+    data-animate-trigger="load"
+    data-animate-delay="0.15"
+  >
+    <span class="block">{eyebrow}</span>
+    <span class="block text-ink-muted">{location}</span>
+  </p>
 
   <h1
-    class="font-display text-display text-ink [text-shadow:0_2px_24px_rgb(0_0_0/0.35)]"
+    class="font-display text-[clamp(3.25rem,8vw,6.5rem)] leading-[0.95] tracking-[-0.02em] text-ink [text-shadow:0_2px_30px_rgb(0_0_0/0.35)]"
     data-animate="blur-in"
     data-animate-trigger="load"
     data-animate-delay="0.25"
@@ -38,38 +43,29 @@ const {
   </h1>
 
   <p
-    class="inline-flex items-center gap-2 text-body text-ink-soft"
+    class="mt-6 max-w-md text-body text-ink-soft"
     data-animate="fade-up"
     data-animate-trigger="load"
-    data-animate-delay="0.4"
-  >
-    <Icon name="map-pin" size={18} class="text-accent" />
-    {location}
-  </p>
-
-  <p
-    class="max-w-md text-body text-ink-soft"
-    data-animate="fade-up"
-    data-animate-trigger="load"
-    data-animate-delay="0.5"
+    data-animate-delay="0.45"
   >
     {description}
   </p>
 
   <div
     id="hero-actions"
-    class="flex flex-wrap gap-3 pt-2"
+    class="mt-8 flex flex-wrap items-center gap-3"
     data-animate="fade-up"
     data-animate-trigger="load"
     data-animate-delay="0.6"
     data-animate-stagger="0.08"
   >
-    <Button href={primaryAction.href}>
+    <Button href={primaryAction.href} variant="outline" size="lg">
       {primaryAction.label}
       <Icon slot="icon-end" name="arrow-right" size={18} />
     </Button>
-    <Button href={secondaryAction.href} variant="glass">
+    <Button href={secondaryAction.href} variant="ghost" size="lg">
       {secondaryAction.label}
+      <Icon slot="icon-end" name="arrow-right" size={18} />
     </Button>
   </div>
 </div>

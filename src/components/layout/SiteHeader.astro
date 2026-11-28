@@ -7,6 +7,7 @@
  * Al hacer scroll se queda fija arriba como barra glass compacta (src/lib/nav/sticky-header.ts):
  * el sentinel marca el final del header y `data-stuck` activa los estilos `group-data-stuck:`.
  */
+import Button from '@components/ui/Button.astro';
 import Icon from '@components/ui/Icon.astro';
 import { mainNav, menuLinks } from '@config/site';
 import BrandMark from './BrandMark.astro';
@@ -15,16 +16,24 @@ import NavItem from './NavItem.astro';
 interface Props {
   /** href del ítem activo (p. ej. '/noticias'). Por defecto, el primero. */
   activeHref?: string;
+  /** Superpuesta sobre un hero a pantalla completa (posición absoluta). */
+  overlay?: boolean;
   class?: string;
 }
 
-const { activeHref = mainNav[0]?.href, class: className } = Astro.props;
+const { activeHref = mainNav[0]?.href, overlay = false, class: className } = Astro.props;
 ---
 
-<div data-sticky-root class:list={['relative z-30', className]}>
+<div
+  data-sticky-root
+  class:list={[
+    overlay ? 'absolute inset-x-0 top-0 z-30 px-gutter pt-5 md:pt-7' : 'relative z-30',
+    className,
+  ]}
+>
   <header
     data-sticky-header
-    class="group grid grid-cols-[1fr_auto] items-center gap-x-4 md:grid-cols-[auto_1fr] lg:grid-cols-[1fr_auto_1fr] data-stuck:fixed data-stuck:inset-x-2.5 data-stuck:top-2.5 data-stuck:z-50 data-stuck:mx-auto data-stuck:max-w-[106rem] data-stuck:animate-header-in data-stuck:rounded-panel data-stuck:py-2 data-stuck:pr-2 data-stuck:pl-4 data-stuck:glass-strong sm:data-stuck:inset-x-4 lg:data-stuck:pl-5"
+    class="group mx-auto grid max-w-[110rem] grid-cols-[1fr_auto] items-center gap-x-4 md:grid-cols-[auto_1fr] lg:grid-cols-[1fr_auto_1fr] data-stuck:fixed data-stuck:inset-x-2.5 data-stuck:top-2.5 data-stuck:z-50 data-stuck:mx-auto data-stuck:max-w-[106rem] data-stuck:animate-header-in data-stuck:rounded-panel data-stuck:py-2 data-stuck:pr-2 data-stuck:pl-4 data-stuck:glass-strong sm:data-stuck:inset-x-4 lg:data-stuck:pl-5"
   >
     <BrandMark />
 
@@ -38,6 +47,13 @@ const { activeHref = mainNav[0]?.href, class: className } = Astro.props;
         ))}
       </ul>
     </nav>
+
+    <div class="hidden justify-self-end lg:col-start-3 lg:row-start-1 lg:block">
+      <Button href="/mapa" variant="outline" size="sm">
+        Cómo llegar
+        <Icon slot="icon-end" name="arrow-right" size={15} />
+      </Button>
+    </div>
 
     <div class="flex items-center gap-2 justify-self-end md:hidden">
       <button

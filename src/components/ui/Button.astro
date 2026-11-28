@@ -13,7 +13,7 @@
  */
 import type { HTMLAttributes } from 'astro/types';
 
-type Variant = 'primary' | 'glass' | 'ghost';
+type Variant = 'primary' | 'glass' | 'ghost' | 'outline';
 type Size = 'sm' | 'md' | 'lg';
 
 type Props = Omit<HTMLAttributes<'a'> & HTMLAttributes<'button'>, 'type'> & {
@@ -44,6 +44,8 @@ const variantClass: Record<Variant, string> = {
   primary: 'liquid-glass-tint text-white hover:bg-accent/80',
   glass: 'liquid-glass text-ink hover:bg-white/25',
   ghost: 'text-ink-soft hover:bg-white/10 hover:text-ink',
+  /** Contorno fino sobre fotos (estilo editorial). */
+  outline: 'border border-white/60 text-ink backdrop-blur-sm hover:bg-white/10',
 };
 
 const sizeClass: Record<Size, string> = {

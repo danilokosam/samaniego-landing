@@ -26,3 +26,6 @@ pnpm-debug.log*
 # local editor / agent settings
 .claude/settings.local.json
 .vscode/settings.json
+
+# Foto del hero con derechos de terceros: solo local hasta tener la definitiva/permiso (ver docs/HERO_PHOTO.md)
+src/assets/images/hero.*
