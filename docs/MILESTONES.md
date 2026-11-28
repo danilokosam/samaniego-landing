@@ -11,7 +11,7 @@ Estado: ✅ hecho · 🚧 en progreso · ⏳ pendiente
 | M3  | Componentes UI base           | ✅     | GlassPanel, Button, IconButton, Icon (Lucide), Rating, Eyebrow, PanelHeader     |
 | M4  | Layout y navegación           | ✅     | BaseLayout (SEO/head), SiteHeader, NavItem, fondo inmersivo                     |
 | M5  | Secciones de la landing       | ✅     | Hero, panel de experiencias, clima, mapa, barra de acciones, datos tipados      |
-| M6  | Responsive + a11y + animación | ⏳     | Ajustes mobile/tablet, foco, contraste, animaciones de entrada y hover          |
+| M6  | Responsive + a11y + animación | ✅     | Ajustes mobile/tablet, foco, contraste, animaciones de entrada y hover          |
 | M7  | Pulido y producción           | ⏳     | SEO/OG, robots/sitemap, rendimiento de imágenes, README final                   |
 
 ## Registro
@@ -66,3 +66,12 @@ Estado: ✅ hecho · 🚧 en progreso · ⏳ pendiente
 - Secciones: `HeroIntro`, `ExperiencesPanel`, `DestinationSidebar`, `ActionBar`.
 - Composición responsive: rejilla de 12 columnas en desktop (cabe en 1920×1080), apilado en mobile/tablet.
 - Animaciones de entrada con `data-animate`; `clearProps` para no bloquear los hovers CSS.
+
+### M6 — Responsive + a11y + animación ✅
+
+- Verificado en 390, 820, 1024, 1440 y 1920 px (sin overflow horizontal; desktop cabe en 1920×1080).
+- Nav: la fila de iconos pasa a 2ª fila con scroll por debajo de `lg`; estado activo en cliente (`src/lib/nav`).
+- Menú: anclado a su botón con CSS anchor positioning (con respaldo) y transición de entrada/salida.
+- `MobileCta`: acción principal fija en mobile/tablet tras pasar el hero (oculta e `inert` cuando no aplica).
+- Contraste AA del texto blanco sobre el gradiente primario; scroll suave con `scroll-padding`.
+- Comprobado: con `prefers-reduced-motion` no se oculta nada; sin él, todo termina visible y sin transforms inline.

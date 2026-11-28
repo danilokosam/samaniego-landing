@@ -44,6 +44,7 @@ const { activeHref = mainNav[0]?.href, class: className } = Astro.props;
     <button
       type="button"
       popovertarget="site-menu"
+      data-menu-anchor
       class="glass-subtle flex h-11 items-center gap-2 rounded-full py-1 pr-3 pl-1 text-ink-soft transition-colors duration-(--motion-base) hover:border-line-bright hover:text-ink"
       aria-label="Abrir menú"
     >
@@ -55,7 +56,7 @@ const { activeHref = mainNav[0]?.href, class: className } = Astro.props;
   <div
     id="site-menu"
     popover
-    class="glass-strong fixed inset-auto top-24 right-(--spacing-gutter) m-0 w-60 rounded-card p-2 text-ink"
+    class="site-menu glass-strong fixed inset-auto m-0 w-60 -translate-y-1 rounded-card p-2 text-ink opacity-0 transition-[opacity,translate,display,overlay] transition-discrete duration-(--motion-base) ease-out-soft open:translate-y-0 open:opacity-100 starting:open:-translate-y-1 starting:open:opacity-0"
   >
     <ul class="flex flex-col">
       {menuLinks.map((link) => (
@@ -72,3 +73,29 @@ const { activeHref = mainNav[0]?.href, class: className } = Astro.props;
     </ul>
   </div>
 </header>
+
+<style>
+  /* El menú se ancla bajo su botón (CSS anchor positioning) con respaldo para navegadores sin soporte. */
+  [data-menu-anchor] {
+    anchor-name: --site-menu;
+  }
+
+  .site-menu {
+    top: calc(var(--spacing-gutter) * 2 + 3.75rem);
+    right: calc(var(--spacing-gutter) * 2);
+  }
+
+  @supports (anchor-name: --a) {
+    .site-menu {
+      position-anchor: --site-menu;
+      top: calc(anchor(bottom) + 0.5rem);
+      right: anchor(right);
+    }
+  }
+</style>
+
+<script>
+  import { initActiveNav } from '@lib/nav/active-nav';
+
+  initActiveNav();
+</script>

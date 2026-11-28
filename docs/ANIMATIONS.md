@@ -76,3 +76,5 @@ Envuelve **siempre** el movimiento en `MOTION_QUERIES.ok` (o comprueba `prefersR
 - Con `prefers-reduced-motion: reduce` no se oculta nada, no hay parallax y todo aparece al instante.
 - Si el JS falla, una animación CSS de respaldo muestra el contenido a los 3s (`base.css`).
 - Las transiciones de hover son CSS (`glass-interactive`, 180–320ms), no GSAP.
+- Al terminar, cada tween limpia `transform`, `filter` y `opacity` inline (`clearProps`) para que los hovers
+  CSS sigan funcionando. `visibility` se conserva.

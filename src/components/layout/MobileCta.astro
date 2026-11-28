@@ -1,0 +1,68 @@
+---
+/**
+ * Acción principal fija en mobile/tablet (responsive_rules.mobile: "Keep the primary action easy to reach").
+ * Aparece cuando el CTA del hero sale de la vista y se oculta cuando la barra de acciones está visible.
+ * Oculta → `inert` (no enfocable). Oculta siempre en lg+.
+ *
+ *   <MobileCta label="Planear viaje" href="#planear" watch="#hero-actions" hideWhen="#acciones" />
+ */
+import Button from '@components/ui/Button.astro';
+import Icon from '@components/ui/Icon.astro';
+
+interface Props {
+  label: string;
+  href: string;
+  description?: string;
+  /** Selector del elemento cuya salida de la vista muestra el CTA. */
+  watch: string;
+  /** Selector del elemento que, visible, vuelve a ocultarlo. */
+  hideWhen?: string;
+}
+
+const { label, href, description, watch, hideWhen } = Astro.props;
+---
+
+<div
+  data-mobile-cta
+  data-watch={watch}
+  data-hide-when={hideWhen}
+  inert
+  class="glass-strong fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-40 flex translate-y-[140%] items-center justify-between gap-3 rounded-card py-2.5 pr-2.5 pl-4 opacity-0 transition-[translate,opacity] duration-(--motion-slow) ease-out-soft data-visible:translate-y-0 data-visible:opacity-100 lg:hidden"
+>
+  {description && <p class="truncate text-meta text-ink-soft">{description}</p>}
+  <Button href={href} size="sm" class="ml-auto">
+    {label}
+    <Icon slot="icon-end" name="arrow-right" size={16} />
+  </Button>
+</div>
+
+<script>
+  const cta = document.querySelector<HTMLElement>('[data-mobile-cta]');
+
+  if (cta) {
+    const watched = document.querySelector(cta.dataset.watch ?? '');
+    const hideWhen = cta.dataset.hideWhen ? document.querySelector(cta.dataset.hideWhen) : null;
+    let pastWatched = false;
+    let hideVisible = false;
+
+    const update = () => {
+      const show = pastWatched && !hideVisible;
+      cta.toggleAttribute('data-visible', show);
+      cta.toggleAttribute('inert', !show);
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.target === watched) {
+          pastWatched = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+        } else if (entry.target === hideWhen) {
+          hideVisible = entry.isIntersecting;
+        }
+      }
+      update();
+    });
+
+    if (watched) observer.observe(watched);
+    if (hideWhen) observer.observe(hideWhen);
+  }
+</script>

@@ -9,6 +9,7 @@
 import BaseLayout from '@layouts/BaseLayout.astro';
 import SceneBackground from '@components/layout/SceneBackground.astro';
 import SiteFooter from '@components/layout/SiteFooter.astro';
+import MobileCta from '@components/layout/MobileCta.astro';
 import SiteHeader from '@components/layout/SiteHeader.astro';
 import ActionBar from '@components/sections/ActionBar.astro';
 import DestinationSidebar from '@components/sections/DestinationSidebar.astro';
@@ -54,4 +55,11 @@ import { actions, experiences, hero, mapPreview, planTrip, savedPlaces, weather 
     </div>
   </div>
   <SiteFooter />
+  <MobileCta
+    label={planTrip.label}
+    href={planTrip.href}
+    description={planTrip.description}
+    watch="#hero-actions"
+    hideWhen="#acciones"
+  />
 </BaseLayout>

@@ -40,6 +40,7 @@ Gestor de dependencias y runtime: **Bun** (los scripts ejecutan Astro con `bunx 
     ├── layouts/             # Layouts de página (BaseLayout con <head>, fuentes, SEO)
     ├── lib/
     │   ├── animations/      # Setup de GSAP, presets y animaciones declarativas (data-animate)
+    │   ├── nav/             # Comportamiento de navegación en cliente (estado activo)
     │   ├── utils/           # Helpers puros (formatters…)
     │   └── icons.ts         # Registro de iconos Lucide (IconName)
     ├── pages/               # Rutas (file-based routing de Astro)
