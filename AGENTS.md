@@ -9,6 +9,7 @@ Landing page **samaniego-landing**: Astro 7 + TypeScript strict + Tailwind v4 + 
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md): estructura de carpetas, capas, alias y cómo crecer.
 - [`docs/COMPONENTS.md`](docs/COMPONENTS.md): catálogo de componentes y sus props.
 - [`docs/ANIMATIONS.md`](docs/ANIMATIONS.md): cómo animar con GSAP (data-animate, presets, reduced motion).
+- [`docs/TESTING.md`](docs/TESTING.md): cómo escribir y ejecutar tests (TDD: test primero).
 - [`docs/MILESTONES.md`](docs/MILESTONES.md): qué está hecho y qué sigue.
 
 ## Reglas
@@ -21,7 +22,8 @@ Landing page **samaniego-landing**: Astro 7 + TypeScript strict + Tailwind v4 + 
 - Respeta las capas: `ui` → `blocks` → `sections` → `pages`.
 - Toda animación debe respetar `prefers-reduced-motion` (usa los helpers de `src/lib/animations`).
 - Commits con prefijo del milestone: `[M3] feat: add GlassPanel component`.
-- Antes de commitear: `bun run build` y `bun run format:check`.
+- **TDD**: escribe el test antes que la implementación (`tests/unit`, `tests/dom`).
+- Antes de commitear: `bun run build` (incluye check + tests) y `bun run format:check`.
 - `SITE_URL` (ver `.env.example`) activa canonical, OG absolutos y sitemap; no lo hardcodees.
 - El contenido de `src/data/home.ts` es de ejemplo hasta que se indique lo contrario.
 

@@ -9,9 +9,11 @@
   },
   "scripts": {
     "dev": "bunx --bun astro dev",
-    "build": "bunx --bun astro check && bunx --bun astro build",
+    "build": "bunx --bun astro check && bun run test && bunx --bun astro build",
     "preview": "bunx --bun astro preview",
     "check": "bunx --bun astro check",
+    "test": "vitest run",
+    "test:watch": "vitest",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "astro": "bunx --bun astro"
@@ -28,9 +30,14 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/user-event": "^14.6.13",
+    "happy-dom": "^21.0.4",
     "prettier": "^3.10.1",
     "prettier-plugin-astro": "^1.1.2",
     "prettier-plugin-tailwindcss": "^0.8.1",
-    "typescript": "^6"
+    "typescript": "^6",
+    "vitest": "^5.1.2"
   }
 }

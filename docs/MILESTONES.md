@@ -13,6 +13,12 @@ Estado: ✅ hecho · 🚧 en progreso · ⏳ pendiente
 | M5  | Secciones de la landing       | ✅     | Hero, panel de experiencias, clima, mapa, barra de acciones, datos tipados      |
 | M6  | Responsive + a11y + animación | ✅     | Ajustes mobile/tablet, foco, contraste, animaciones de entrada y hover          |
 | M7  | Pulido y producción           | ✅     | SEO/OG, robots/sitemap, rendimiento de imágenes, README final                   |
+| M8  | Testing                       | ✅     | Vitest + Container API + happy-dom + Testing Library; TDD desde aquí            |
+| M9  | Portal del pueblo             | ⏳     | Sin reservas: fuera Planear viaje, Hoteles, Guardados y perfil; nav y hero      |
+| M10 | Noticias                      | ⏳     | 20 noticias en array, NewsCard, `/noticias` paginado, últimas en el inicio      |
+| M11 | Google Maps                   | ⏳     | Mapa de Samaniego, página `/mapa`, navegación desde la ubicación del usuario    |
+| M12 | Experiencias (Google Places)  | ⏳     | Ranking por reseñas con Places API; respaldo con lugares de OpenStreetMap       |
+| M13 | Foto hero + clima real        | ⏳     | Pipeline de imagen (upscale + filtro oscuro), clima en vivo (Open-Meteo)        |
 
 ## Registro
 
@@ -83,6 +89,12 @@ Estado: ✅ hecho · 🚧 en progreso · ⏳ pendiente
 - Página `404` con la misma estética; favicon con el símbolo de la marca; `public/og-image.png` (1200×630).
 - README final con comandos, configuración y "dónde cambiar cada cosa".
 - Peso del build: JS ≈ 45 KB gzip (GSAP + ScrollTrigger), CSS ≈ 8 KB gzip, HTML ≈ 21 KB gzip.
+
+### M8 — Testing ✅
+
+- Vitest con `getViteConfig` de Astro; `renderAstro()` (Container API → happy-dom → Testing Library).
+- `bun run test` (Vitest corre con Node; Astro sigue en Bun). Los tests se ejecutan dentro de `bun run build`.
+- `docs/TESTING.md`.
 
 ## Próximos pasos sugeridos
 

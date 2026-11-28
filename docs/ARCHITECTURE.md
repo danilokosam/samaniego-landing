@@ -26,6 +26,7 @@ Gestor de dependencias y runtime: **Bun** (los scripts ejecutan Astro con `bunx 
 │   ├── ANIMATIONS.md        # Guía de animaciones con GSAP
 │   ├── MILESTONES.md        # Plan de trabajo y estado
 │   └── design-system.json   # Fuente original del sistema de diseño
+├── tests/                   # unit/ (lógica) y dom/ (componentes/páginas) — ver TESTING.md
 ├── public/                  # Archivos servidos tal cual (favicon, robots.txt, og-image…)
 └── src/
     ├── assets/              # Imágenes optimizadas por astro:assets
@@ -89,6 +90,7 @@ Definidos en `tsconfig.json`:
 | `bun run build`        | Type-check (`astro check`) + build a `dist/` |
 | `bun run preview`      | Sirve el build localmente                    |
 | `bun run check`        | Solo type-check                              |
+| `bun run test`         | Tests (Vitest)                               |
 | `bun run format`       | Formatea con Prettier                        |
 | `bun run format:check` | Verifica el formato                          |
 
