@@ -37,6 +37,22 @@
   }
 }
 
+/*
+ * Elementos animados por GSAP: ocultos hasta que se inicializan (evita parpadeo).
+ * `motion-pending` lo añade un script inline (src/components/layout/Animations.astro).
+ * Respaldo: si el JS no llega a ejecutarse, se muestran a los 3s.
+ */
+html.motion-pending [data-animate] {
+  visibility: hidden;
+  animation: motion-fallback 0s 3s forwards;
+}
+
+@keyframes motion-fallback {
+  to {
+    visibility: visible;
+  }
+}
+
 /* Respeta prefers-reduced-motion en transiciones CSS (GSAP lo gestiona en src/lib/animations). */
 @media (prefers-reduced-motion: reduce) {
   *,

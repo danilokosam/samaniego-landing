@@ -1,0 +1,25 @@
+---
+/**
+ * Inicializa GSAP y las animaciones declarativas (data-animate / data-parallax).
+ * Se incluye una sola vez dentro del <head> del layout base.
+ *
+ * 1. Script inline (bloqueante y diminuto): marca <html> con `motion-pending` para ocultar
+ *    los elementos animables antes del primer pintado y evitar el parpadeo.
+ *    No se añade si el usuario prefiere movimiento reducido.
+ * 2. Script módulo (diferido, empaquetado por Vite): ejecuta las animaciones.
+ *
+ * Si el JS falla, una animación CSS de respaldo muestra el contenido a los 3s (ver base.css).
+ */
+---
+
+<script is:inline>
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('motion-pending');
+  }
+</script>
+
+<script>
+  import { initDeclarativeAnimations } from '@lib/animations';
+
+  initDeclarativeAnimations();
+</script>

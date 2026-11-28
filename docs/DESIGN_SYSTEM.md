@@ -149,7 +149,7 @@ Sin soporte de `backdrop-filter` caen a un fondo opaco legible.
 | Parallax          | Opcional y sutil                                                |
 | Accesibilidad     | **Siempre** respetar `prefers-reduced-motion`                   |
 
-Animaciones con GSAP: ver `src/lib/animations` (M2).
+Animaciones con GSAP: ver [`ANIMATIONS.md`](./ANIMATIONS.md).
 
 ## 11. Responsive
 

@@ -22,6 +22,7 @@ Gestor de dependencias y runtime: **Bun** (los scripts ejecutan Astro con `bunx 
 ├── docs/                    # Documentación del proyecto (empieza aquí)
 │   ├── ARCHITECTURE.md      # Este archivo
 │   ├── DESIGN_SYSTEM.md     # Referencia del sistema de diseño (resumen del JSON)
+│   ├── ANIMATIONS.md        # Guía de animaciones con GSAP
 │   ├── MILESTONES.md        # Plan de trabajo y estado
 │   └── design-system.json   # Fuente original del sistema de diseño
 ├── public/                  # Archivos servidos tal cual (favicon, robots.txt, og-image…)

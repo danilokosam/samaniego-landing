@@ -7,7 +7,7 @@ Estado: ✅ hecho · 🚧 en progreso · ⏳ pendiente
 | --- | ----------------------------- | ------ | ------------------------------------------------------------------------------- |
 | M0  | Setup del proyecto            | ✅     | Astro + TS strict + Bun, alias, Prettier, editorconfig, docs de arquitectura    |
 | M1  | Design tokens + Tailwind      | ✅     | Tailwind v4, tokens del JSON, fuentes, estilos base, `DESIGN_SYSTEM.md`         |
-| M2  | Base de animaciones (GSAP)    | ⏳     | GSAP + ScrollTrigger, presets, `data-animate`, soporte `prefers-reduced-motion` |
+| M2  | Base de animaciones (GSAP)    | ✅     | GSAP + ScrollTrigger, presets, `data-animate`, soporte `prefers-reduced-motion` |
 | M3  | Componentes UI base           | ⏳     | GlassPanel, Button, IconButton, Icon (Lucide), Rating, Eyebrow, `cn()`          |
 | M4  | Layout y navegación           | ⏳     | BaseLayout (SEO/head), SiteHeader, NavItem, fondo inmersivo                     |
 | M5  | Secciones de la landing       | ⏳     | Hero, panel de experiencias, clima, mapa, barra de acciones, datos tipados      |
@@ -35,3 +35,11 @@ Estado: ✅ hecho · 🚧 en progreso · ⏳ pendiente
 - Fuentes auto-hospedadas: Cormorant Garamond Variable + Inter Variable (`@fontsource-variable`).
 - `docs/DESIGN_SYSTEM.md` + `docs/design-system.json` (fuente original).
 - Prettier con `prettier-plugin-tailwindcss` (ordena clases).
+
+### M2 — Base de animaciones (GSAP) ✅
+
+- GSAP + ScrollTrigger registrados en `src/lib/animations/gsap.ts` con defaults (0.8s, `power3.out`).
+- Presets tipados (`presets.ts`) y motor declarativo `data-animate` / `data-parallax` (`declarative.ts`).
+- `Animations.astro`: inicialización + anti-parpadeo (`motion-pending`) con respaldo CSS.
+- `prefers-reduced-motion` respetado vía `gsap.matchMedia()`.
+- `docs/ANIMATIONS.md`.

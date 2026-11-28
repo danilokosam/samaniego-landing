@@ -20,4 +20,5 @@ bun run preview  # sirve el build
 
 - [Arquitectura](docs/ARCHITECTURE.md)
 - [Sistema de diseño](docs/DESIGN_SYSTEM.md)
+- [Animaciones](docs/ANIMATIONS.md)
 - [Milestones](docs/MILESTONES.md)
