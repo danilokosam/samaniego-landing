@@ -1,0 +1,25 @@
+# Milestones
+
+Cada milestone se entrega en uno o más commits con el prefijo `[Mx]`.
+Estado: ✅ hecho · 🚧 en progreso · ⏳ pendiente
+
+| #   | Milestone                     | Estado | Alcance                                                                         |
+| --- | ----------------------------- | ------ | ------------------------------------------------------------------------------- |
+| M0  | Setup del proyecto            | ✅     | Astro + TS strict + Bun, alias, Prettier, editorconfig, docs de arquitectura    |
+| M1  | Design tokens + Tailwind      | ⏳     | Tailwind v4, tokens del JSON, fuentes, estilos base, `DESIGN_SYSTEM.md`         |
+| M2  | Base de animaciones (GSAP)    | ⏳     | GSAP + ScrollTrigger, presets, `data-animate`, soporte `prefers-reduced-motion` |
+| M3  | Componentes UI base           | ⏳     | GlassPanel, Button, IconButton, Icon (Lucide), Rating, Eyebrow, `cn()`          |
+| M4  | Layout y navegación           | ⏳     | BaseLayout (SEO/head), SiteHeader, NavItem, fondo inmersivo                     |
+| M5  | Secciones de la landing       | ⏳     | Hero, panel de experiencias, clima, mapa, barra de acciones, datos tipados      |
+| M6  | Responsive + a11y + animación | ⏳     | Ajustes mobile/tablet, foco, contraste, animaciones de entrada y hover          |
+| M7  | Pulido y producción           | ⏳     | SEO/OG, robots/sitemap, rendimiento de imágenes, README final                   |
+
+## Registro
+
+### M0 — Setup del proyecto ✅
+
+- Scaffold de Astro 7 (template minimal) con TypeScript strict.
+- Scripts con `bunx --bun astro …` (Astro 7 exige Node ≥ 22.23.4).
+- TypeScript fijado en v6 (`@astrojs/check` aún no soporta TS 7).
+- Alias de importación, Prettier (+ plugin Astro), `.editorconfig`, `.gitattributes`.
+- `docs/ARCHITECTURE.md`, `docs/MILESTONES.md`, `AGENTS.md` / `CLAUDE.md`.

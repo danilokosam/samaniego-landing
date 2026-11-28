@@ -1,0 +1,31 @@
+# Guía para agentes
+
+Landing page **samaniego-landing**: Astro 7 + TypeScript strict + Tailwind v4 + GSAP, gestionada con **Bun**.
+
+## Lee primero
+
+- [`docs/DESIGN_SYSTEM.md`](docs/DESIGN_SYSTEM.md): colores, tipografía, glass, radios, sombras y motion.
+  Consulta esto en lugar de recorrer los componentes.
+- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md): estructura de carpetas, capas, alias y cómo crecer.
+- [`docs/MILESTONES.md`](docs/MILESTONES.md): qué está hecho y qué sigue.
+
+## Reglas
+
+- Usa siempre **Bun** (`bun install`, `bun add`, `bun run …`); nunca npm/yarn/pnpm.
+- Astro corre sobre el runtime de Bun (`bunx --bun astro …`); no cambies los scripts a `astro` a secas.
+- No hardcodees colores/radios/sombras: usa los tokens de `src/styles/tokens.css`. Si falta uno,
+  añádelo ahí y documéntalo en `docs/DESIGN_SYSTEM.md`.
+- Contenido en `src/data/`, no dentro de los componentes.
+- Respeta las capas: `ui` → `blocks` → `sections` → `pages`.
+- Toda animación debe respetar `prefers-reduced-motion` (usa los helpers de `src/lib/animations`).
+- Commits con prefijo del milestone: `[M3] feat: add GlassPanel component`.
+- Antes de commitear: `bun run build` y `bun run format:check`.
+
+## Servidor de desarrollo
+
+```
+bunx --bun astro dev --background   # arranca en segundo plano
+bunx --bun astro dev status | logs | stop
+```
+
+Documentación de Astro: https://docs.astro.build
