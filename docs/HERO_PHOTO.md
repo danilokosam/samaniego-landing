@@ -1,10 +1,10 @@
 # Foto del hero
 
 > **Estado actual:** el hero del inicio es una foto a pantalla completa (estilo editorial) con tinte azul
-> crepúsculo. La foto provisional de Samaniego (El Tiempo, con derechos de terceros) está **solo en local**:
-> `src/assets/images/hero.*` está en `.gitignore` para no redistribuirla en el repositorio público.
-> Cuando tengas la foto definitiva o el permiso: quita esa línea del `.gitignore`, añade el crédito en
-> `src/config/hero.ts` (`heroCredit`) y haz commit. Sin foto, se muestra la ilustración estática.
+> crepúsculo. La foto actual es **provisional** (El Tiempo, derechos de su autor), publicada por decisión
+> del propietario del proyecto con crédito en el pie de página (`heroCredit` en `src/config/hero.ts`).
+> Sustitúyela por una foto propia o con permiso con `bun run hero:prepare <foto>` y actualiza el crédito.
+> Sin foto, se muestra la ilustración estática.
 
 La página usa automáticamente cualquier foto en `src/assets/images/hero.(avif|webp|jpg|jpeg|png)`.
 Sin foto, se muestra la ilustración original animada `SamaniegoScene` (opción por defecto, sin problemas de derechos). El filtro oscuro se aplica **por CSS**
