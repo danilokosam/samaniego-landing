@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { within } from '@testing-library/dom';
 import Carousel from '@components/blocks/Carousel.astro';
 import FestivitiesPage from '@/pages/fiestas.astro';
+import Home from '@/pages/index.astro';
 import { gallery } from '@data/gallery';
 import { initCarousel } from '@lib/carousel';
 import { mountAstro, renderAstro } from '../utils/render';
@@ -133,9 +134,14 @@ describe('Carousel — comportamiento', () => {
   });
 });
 
-describe('/fiestas — galería', () => {
-  it('incluye el carrusel de fotos de las fiestas', async () => {
+describe('Ubicación del carrusel', () => {
+  it('no aparece en /fiestas', async () => {
     const { screen } = await renderAstro(FestivitiesPage);
+    expect(screen.queryByRole('region', { name: 'Galería de fiestas' })).not.toBeInTheDocument();
+  });
+
+  it('se mantiene en el inicio', async () => {
+    const { screen } = await renderAstro(Home);
     expect(screen.getByRole('region', { name: 'Galería de fiestas' })).toBeInTheDocument();
   });
 });

@@ -7,8 +7,6 @@ import Icon from '@components/ui/Icon.astro';
 import PageLayout from '@layouts/PageLayout.astro';
 import { getParentRoute } from '@lib/nav/back';
 import { festivities } from '@data/festivities';
-import { gallery } from '@data/gallery';
-import Carousel from '@components/blocks/Carousel.astro';
 ---
 
 <PageLayout
@@ -22,15 +20,6 @@ import Carousel from '@components/blocks/Carousel.astro';
   activeHref="/fiestas"
 >
   <div class="space-y-8">
-    <Carousel
-      items={gallery}
-      label="Galería de fiestas"
-      class="-mx-gutter overflow-x-clip px-gutter pb-2"
-    />
-    <p class="-mt-4 text-center text-meta text-ink-muted">
-      Fotos con licencia libre de Wikimedia Commons, tomadas en otros municipios (imágenes
-      ilustrativas).
-    </p>
     {festivities.map((festivity, index) => (
       <GlassPanel
         as="section"
