@@ -4,7 +4,7 @@
   html {
     color-scheme: dark;
     scroll-behavior: smooth;
-    scroll-padding-top: 1.5rem;
+    scroll-padding-top: 6rem; /* deja sitio a la barra de navegación fija */
     background-color: var(--color-deep);
     color: var(--color-ink);
     font-family: var(--font-sans);

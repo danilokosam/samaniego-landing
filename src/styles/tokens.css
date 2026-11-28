@@ -105,6 +105,16 @@
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
   --default-transition-duration: 240ms;
   --default-transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Entrada de la barra de navegación fija (animate-header-in) */
+  --animate-header-in: header-in 320ms cubic-bezier(0.22, 1, 0.36, 1);
+
+  @keyframes header-in {
+    from {
+      opacity: 0;
+      transform: translateY(-110%);
+    }
+  }
 }
 
 /* Tokens que no generan utilidades (los usan utilities.css y las animaciones). */

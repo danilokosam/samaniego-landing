@@ -20,6 +20,7 @@ Estado: ✅ hecho · 🚧 en progreso · ⏳ pendiente
 | M12 | Experiencias (Google Places)  | ✅     | Ranking por reseñas con Places API; respaldo con lugares de OpenStreetMap       |
 | M13 | Foto hero + clima real        | ✅     | Pipeline de imagen (upscale + filtro oscuro), clima en vivo (Open-Meteo)        |
 | M14 | Artículos de noticias         | ✅     | `/noticias/<slug>`, cards enlazadas, anterior/siguiente, test de enlaces rotos  |
+| M15 | Menú fijo                     | ✅     | La navegación se queda fija arriba al hacer scroll (barra glass compacta)       |
 
 ## Registro
 
@@ -147,6 +148,14 @@ Estado: ✅ hecho · 🚧 en progreso · ⏳ pendiente
 - Cada noticia tiene cuerpo (`body`) y página propia `/noticias/<slug>` con fecha, categoría,
   "Volver a noticias", noticia anterior/siguiente y "Más noticias" (misma categoría primero).
 - `NewsCard` es clicable completa (enlace estirado) con "Leer noticia".
+
+### M15 — Menú fijo ✅
+
+- Tests primero: `tests/dom/sticky-header.test.ts` (IntersectionObserver simulado).
+- `src/lib/nav/sticky-header.ts`: un sentinel al final del header activa `data-stuck`; el header pasa a
+  `fixed` como barra glass (estilos `group-data-stuck:`) y el contenedor conserva su altura (sin saltos).
+- En mobile la barra fija muestra solo navegación + menú. Se quitó `isolate` de los marcos para que la
+  barra quede por encima del resto; `scroll-padding-top` ajustado para los anclajes.
 
 ## Próximos pasos sugeridos
 
