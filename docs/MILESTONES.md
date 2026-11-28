@@ -243,10 +243,29 @@ Commits separados, cada uno probado y subido:
 1. **Paginación móvil:** `‹ Página X de Y ›` en móvil; números desde `sm` (sin desborde).
 2. **Carrusel solo en el inicio** (fuera de `/fiestas`).
 3. **Paleta:** azul noche/crepúsculo, papel `#ecebe7` con texto `ink-dark`, coral `#e8836b` (token `gold` → `accent`).
-4. **Hero editorial a pantalla completa** con foto de Samaniego (provisional, solo local / `.gitignore`), cabecera
+4. **Hero editorial a pantalla completa** con foto de Samaniego (provisional, con crédito en el pie), cabecera
    superpuesta con CTA contorneado, índice `01 / 04` y lema; sin la animación (respaldo: ilustración estática).
 5. **Fotos en cards** de noticias y fiestas (Openverse, licencias comerciales, crédito visible).
 6. **Inicio en secciones:** hero → noticia destacada (papel) → últimas noticias → fiestas → "Vive Samaniego".
+
+### M26 — Rendimiento, movimiento y botones ✅
+
+- Carga diferida de imágenes, GSAP solo para parallax, skeletons (fotos, mapas, clima), fuentes precargadas,
+  prefetch al pasar el ratón; entradas `data-animate` con CSS + IntersectionObserver.
+- Sin animación en títulos/primera pantalla; lag tras scroll rápido corregido (carrusel pausado fuera de
+  pantalla, sin `filter` animado, parallax con `will-change`). Tests e2e con Playwright.
+- Botones planos con esquinas de 10px: CTA sólido papel claro, secundario con borde fino.
+
+### M27 — SEO, favicon y tarjetas para compartir ✅
+
+- Tests primero: `tests/dom/seo.test.ts`, `tests/unit/seo.test.ts`, `tests/unit/brand-assets.test.ts`,
+  `tests/dom/sample-news.test.ts`.
+- `Seo.astro`: imagen 1200×630 con tamaño, tipo y alt; `summary_large_image`; `max-image-preview:large`;
+  `article` + foto propia en cada noticia; JSON-LD `WebSite` + `TouristDestination`.
+- URL pública automática en Netlify/Vercel/Cloudflare (`resolveSiteUrl`) y aviso si falta.
+- `bun run og:image` (Playwright) y `bun run icons` (sharp): favicon SVG/ICO, Apple, Android, manifest.
+- Noticias marcadas `sample: true` con nota visible y "Noticia de ejemplo." en la tarjeta al compartir.
+- Capturas en PC, tablet y móvil en `docs/images/` (README y `docs/SEO.md`).
 
 ## Próximos pasos sugeridos
 

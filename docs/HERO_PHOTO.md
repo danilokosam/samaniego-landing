@@ -4,6 +4,7 @@
 > crepúsculo. La foto actual es **provisional** (El Tiempo, derechos de su autor), publicada por decisión
 > del propietario del proyecto con crédito en el pie de página (`heroCredit` en `src/config/hero.ts`).
 > Sustitúyela por una foto propia o con permiso con `bun run hero:prepare <foto>` y actualiza el crédito.
+> Después regenera la imagen para compartir con `bun run og:image` (ver `docs/SEO.md`).
 > Sin foto, se muestra la ilustración estática.
 
 La página usa automáticamente cualquier foto en `src/assets/images/hero.(avif|webp|jpg|jpeg|png)`.
