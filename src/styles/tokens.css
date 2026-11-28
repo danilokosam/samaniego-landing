@@ -31,6 +31,8 @@
   /* ── Acentos ──────────────────────────────────────────────────────── */
   --color-accent: #e8836b; /* coral (nube/neón de la referencia): marca, pins, énfasis cálido */
   --color-accent-soft: #f2a28f;
+  --color-cta: #4f72a8; /* acciones principales (Cómo llegar…): azul crepúsculo, AA con blanco */
+  --color-cta-deep: #34507e;
   --color-blue: #6d8fc0; /* azul periwinkle: nav activa, foco */
   --color-blue-deep: #3f5f8e;
   --color-blue-light: #9db4d8;
@@ -99,8 +101,8 @@
   /* ── Sombras ──────────────────────────────────────────────────────── */
   --shadow-glass: 0 18px 48px rgb(0 0 0 / 0.22), inset 0 1px 0 rgb(255 255 255 / 0.08);
   --shadow-glass-hover: 0 24px 56px rgb(0 0 0 / 0.3), inset 0 1px 0 rgb(255 255 255 / 0.12);
-  --shadow-blue: 0 12px 30px rgb(232 131 107 / 0.25);
-  --shadow-blue-hover: 0 16px 40px rgb(232 131 107 / 0.35);
+  --shadow-blue: 0 12px 30px rgb(52 80 126 / 0.35);
+  --shadow-blue-hover: 0 16px 40px rgb(52 80 126 / 0.5);
   --shadow-glow: 0 0 22px rgb(176 196 228 / 0.22);
 
   /* ── Blur (backdrop) ──────────────────────────────────────────────── */

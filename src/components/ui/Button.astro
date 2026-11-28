@@ -8,7 +8,7 @@
  *   </Button>
  *
  * Estilo Liquid Glass (iOS): píldora translúcida con refracción del fondo, borde especular y
- * feedback táctil (active:scale-[0.97]). Variantes: primary (vidrio tintado coral, acción principal) ·
+ * feedback táctil (active:scale-[0.97]). Variantes: primary (vidrio tintado azul crepúsculo, acción principal) ·
  * glass (vidrio claro, secundaria) · ghost (terciaria).
  */
 import type { HTMLAttributes } from 'astro/types';
@@ -41,7 +41,7 @@ const base =
 
 /** Liquid Glass (utilidades en src/styles/utilities.css). */
 const variantClass: Record<Variant, string> = {
-  primary: 'liquid-glass-tint text-white hover:bg-accent/80',
+  primary: 'liquid-glass-tint text-white hover:bg-cta/85',
   glass: 'liquid-glass text-ink hover:bg-white/25',
   ghost: 'text-ink-soft hover:bg-white/10 hover:text-ink',
   /** Contorno fino sobre fotos (estilo editorial). */
