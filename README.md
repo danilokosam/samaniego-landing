@@ -34,10 +34,15 @@ Copia `.env.example` a `.env` (o define la variable en tu plataforma de desplieg
 
 ```bash
 SITE_URL=https://tu-dominio.com
+PUBLIC_GOOGLE_MAPS_API_KEY=   # opcional
 ```
 
 Con `SITE_URL` se activan la URL canónica, las URLs absolutas de Open Graph, `sitemap-index.xml`
 y la línea `Sitemap:` de `robots.txt`. Sin ella el sitio funciona igual.
+
+`PUBLIC_GOOGLE_MAPS_API_KEY` (opcional) activa la Maps Embed API oficial y las experiencias por reseñas
+(Places API). Créala en Google Cloud, habilita _Maps Embed API_, _Maps JavaScript API_ y _Places API (New)_
+y **restríngela por referrer HTTP** a tu dominio. Sin clave, el mapa y la navegación funcionan igual.
 
 ## Dónde cambiar cada cosa
 
@@ -45,6 +50,7 @@ y la línea `Sitemap:` de `robots.txt`. Sin ella el sitio funciona igual.
 | ------------------------------------- | ------------------------------------------------------------- |
 | Textos, experiencias, clima, acciones | `src/data/home.ts`                                            |
 | Noticias                              | `src/data/news.ts`                                            |
+| Ubicación y destinos del mapa         | `src/config/location.ts`                                      |
 | Nombre del sitio, SEO, navegación     | `src/config/site.ts`                                          |
 | Colores, tipografía, radios, sombras  | `src/styles/tokens.css`                                       |
 | Imagen hero                           | `SceneBackground` → prop `image` (en `src/pages/index.astro`) |

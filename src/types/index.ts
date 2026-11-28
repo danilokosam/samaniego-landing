@@ -84,6 +84,18 @@ export interface NewsItem {
   image?: ImageMetadata;
 }
 
+export interface GeoPoint {
+  lat: number;
+  lng: number;
+}
+
+export interface Destination extends GeoPoint {
+  id: string;
+  name: string;
+}
+
+export type TravelMode = 'driving' | 'walking';
+
 export interface SeoProps {
   title?: string;
   description?: string;

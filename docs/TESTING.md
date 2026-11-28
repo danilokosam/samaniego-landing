@@ -40,9 +40,17 @@ así los tests verifican también la accesibilidad.
 ## Tests de scripts de cliente
 
 Los módulos de cliente (`src/lib/**`) exportan funciones que reciben sus dependencias
-(`navigator.geolocation`, `fetch`, el elemento raíz…), así se prueban con dobles sin navegador real.
-Si necesitan `document`/`window` globales, el archivo declara:
+(`navigator.geolocation`, el elemento raíz…), así se prueban con dobles sin navegador real.
+
+Para probarlos sobre el marcado real de una página usa `mountAstro`: renderiza con la Container API
+y monta el HTML en una `Window` de happy-dom con `user-event` ya configurado:
 
 ```ts
-// @vitest-environment happy-dom
+const { document, screen, user } = await mountAstro(MapPage);
+initDirections(document.querySelector('[data-directions]')!, { geolocation: fakeGeolocation });
+await user.click(screen.getByRole('button', { name: /usar mi ubicación/i }));
 ```
+
+> No uses `// @vitest-environment happy-dom` con componentes `.astro`: en ese entorno Vitest los compila
+> para el navegador y la Container API no puede renderizarlos. `waitFor` necesita
+> `{ container: document.body }` porque no hay `document` global.

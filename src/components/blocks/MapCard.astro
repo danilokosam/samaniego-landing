@@ -1,12 +1,15 @@
 ---
 /**
- * Tarjeta de mapa: cabecera + vista previa oscura recortada con ruta y pins luminosos.
+ * Tarjeta de mapa del inicio: Google Maps incrustado (carga diferida) y acceso a "Cómo llegar".
  */
-import MapIllustration from '@components/art/MapIllustration.astro';
+import { SAMANIEGO } from '@config/location';
+import Button from '@components/ui/Button.astro';
 import GlassPanel from '@components/ui/GlassPanel.astro';
 import Icon from '@components/ui/Icon.astro';
 import PanelHeader from '@components/ui/PanelHeader.astro';
+import { placeUrl } from '@lib/maps/urls';
 import type { MapPreview } from '@/types';
+import MapEmbed from './MapEmbed.astro';
 
 type Props = MapPreview & {
   class?: string;
@@ -16,13 +19,36 @@ type Props = MapPreview & {
 const { title, caption, href, class: className, ...rest } = Astro.props;
 ---
 
-<GlassPanel as="article" id="mapa" class:list={['space-y-4', className]} {...rest}>
-  <PanelHeader title={title} as="h2" size="sm" actionHref={href} actionIcon />
-  <div class="relative aspect-[16/10] overflow-hidden rounded-card border border-line-subtle">
-    <MapIllustration />
-    <p class="glass-strong absolute bottom-2.5 left-2.5 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-meta text-ink-soft">
+<GlassPanel
+  as="section"
+  id="mapa"
+  aria-labelledby="mapa-titulo"
+  class:list={['space-y-4', className]}
+  {...rest}
+>
+  <PanelHeader
+    id="mapa-titulo"
+    title={title}
+    as="h2"
+    size="sm"
+    actionHref={placeUrl(SAMANIEGO)}
+    actionLabel="Abrir en Google Maps"
+    actionIcon
+  />
+  <MapEmbed
+    point={SAMANIEGO}
+    zoom={SAMANIEGO.zoom}
+    title="Mapa de Samaniego en Google Maps"
+    class="aspect-[16/10]"
+  />
+  <div class="flex items-center justify-between gap-3">
+    <p class="inline-flex items-center gap-1.5 text-meta text-ink-muted">
       <Icon name="map-pin" size={14} class="text-gold" />
       {caption}
     </p>
+    <Button href={href} size="sm">
+      Cómo llegar
+      <Icon slot="icon-end" name="navigation" size={15} />
+    </Button>
   </div>
 </GlassPanel>

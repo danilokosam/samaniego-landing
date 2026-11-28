@@ -5,6 +5,7 @@
  * Sustitúyelos por datos reales (o conéctalos a una API / Content Collection) sin tocar los componentes.
  * Para usar fotos en las experiencias: añade la imagen en src/assets/images/ e impórtala en `image`.
  */
+import { searchUrl } from '@lib/maps/urls';
 import type { ActionItem, Experience, Hero, Link, MapPreview, Weather } from '@/types';
 
 export const hero: Hero = {
@@ -75,9 +76,9 @@ export const weather: Weather = {
 };
 
 export const mapPreview: MapPreview = {
-  title: 'Mapa',
-  caption: 'Ruta sugerida · 2,4 km',
-  href: '#mapa',
+  title: 'Mapa de Samaniego',
+  caption: 'Nariño, Colombia',
+  href: '/mapa',
 };
 
 /** Atajos de la barra inferior. */
@@ -87,7 +88,7 @@ export const actions: ActionItem[] = [
     label: 'Restaurantes',
     description: 'Ver en Google Maps',
     icon: 'utensils',
-    href: 'https://www.google.com/maps/search/?api=1&query=restaurantes%20en%20Samaniego%2C%20Nari%C3%B1o',
+    href: searchUrl('restaurantes en Samaniego, Nariño'),
   },
 ];
 

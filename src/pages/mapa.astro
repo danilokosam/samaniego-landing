@@ -1,0 +1,145 @@
+---
+/**
+ * /mapa — Mapa de Samaniego (Google Maps) y navegación desde la ubicación del usuario.
+ * El comportamiento vive en src/lib/maps/directions.ts (probado en tests/dom/directions.test.ts).
+ */
+import MapEmbed from '@components/blocks/MapEmbed.astro';
+import Button from '@components/ui/Button.astro';
+import GlassPanel from '@components/ui/GlassPanel.astro';
+import Icon from '@components/ui/Icon.astro';
+import { GOOGLE_MAPS_API_KEY } from '@config/env';
+import { SAMANIEGO, destinations } from '@config/location';
+import PageLayout from '@layouts/PageLayout.astro';
+import { navigationUrl, placeUrl } from '@lib/maps/urls';
+
+const modes = [
+  { value: 'driving', label: 'En carro', id: 'modo-carro' },
+  { value: 'walking', label: 'A pie', id: 'modo-pie' },
+] as const;
+
+const fieldLabel = 'mb-2 block text-meta font-medium text-ink-soft';
+---
+
+<PageLayout
+  title="Mapa y cómo llegar"
+  description="Mapa de Samaniego, Nariño, en Google Maps. Traza la ruta desde tu ubicación hasta el centro, la parroquia, la terminal y otros lugares."
+  heading="Cómo llegar a Samaniego"
+  eyebrow="Mapa"
+  eyebrowIcon="map"
+  intro="Consulta el mapa del municipio y traza la ruta desde donde estés hasta el lugar que necesites."
+  activeHref="/mapa"
+>
+  <div
+    data-directions
+    data-maps-key={GOOGLE_MAPS_API_KEY}
+    class="grid gap-5 lg:grid-cols-[minmax(0,1fr)_24rem]"
+  >
+    <MapEmbed
+      point={SAMANIEGO}
+      zoom={SAMANIEGO.zoom}
+      title="Mapa de Samaniego en Google Maps"
+      loading="eager"
+      class="min-h-[60svh] lg:min-h-[38rem]"
+      data-directions-map
+    />
+
+    <GlassPanel
+      as="section"
+      variant="strong"
+      padding="lg"
+      aria-labelledby="ruta-titulo"
+      class="space-y-5 self-start"
+    >
+      <h2 id="ruta-titulo" class="text-section text-ink">
+        Tu ruta
+      </h2>
+
+      <div>
+        <label for="destino" class={fieldLabel}>
+          Destino
+        </label>
+        <select
+          id="destino"
+          data-directions-destination
+          class="h-11 w-full rounded-[0.75rem] border border-line bg-glass-light px-3 text-body text-ink focus-visible:border-nav-active-line"
+        >
+          {destinations.map((d) => (
+            <option value={d.id}>{d.name}</option>
+          ))}
+        </select>
+      </div>
+
+      <fieldset>
+        <legend class={fieldLabel}>Modo de viaje</legend>
+        <div class="grid grid-cols-2 gap-2">
+          {modes.map((mode, index) => (
+            <div>
+              <input
+                type="radio"
+                name="modo"
+                id={mode.id}
+                value={mode.value}
+                checked={index === 0}
+                data-directions-mode
+                class="peer sr-only"
+              />
+              <label
+                for={mode.id}
+                class="flex h-11 cursor-pointer items-center justify-center rounded-[0.75rem] border border-line-subtle bg-glass-light text-meta font-medium text-ink-soft transition-colors peer-checked:border-nav-active-line peer-checked:bg-nav-active peer-checked:text-ink peer-focus-visible:outline-2 peer-focus-visible:outline-nav-active-line"
+              >
+                {mode.label}
+              </label>
+            </div>
+          ))}
+        </div>
+      </fieldset>
+
+      <Button type="button" fullWidth data-directions-locate>
+        <Icon slot="icon-start" name="locate" size={18} />
+        Usar mi ubicación
+      </Button>
+
+      <p
+        role="status"
+        aria-live="polite"
+        data-directions-status
+        class="min-h-5 text-meta text-ink-soft"
+      ></p>
+
+      <Button
+        href={navigationUrl({ destination: destinations[0]! })}
+        variant="glass"
+        fullWidth
+        target="_blank"
+        rel="noopener noreferrer"
+        hidden
+        data-directions-navigate
+      >
+        <Icon slot="icon-start" name="navigation" size={18} />
+        Iniciar navegación en Google Maps
+      </Button>
+
+      <a
+        href={placeUrl(destinations[0]!)}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-directions-open
+        class="inline-flex items-center gap-1.5 text-meta text-ink-muted underline-offset-4 hover:text-ink hover:underline"
+      >
+        Abrir en Google Maps
+        <Icon name="external-link" size={14} />
+      </a>
+
+      <p class="border-t border-line-subtle pt-4 text-meta text-ink-muted">
+        Tu ubicación solo se usa en tu navegador para trazar la ruta; no se guarda.
+      </p>
+    </GlassPanel>
+  </div>
+</PageLayout>
+
+<script>
+  import { initDirections } from '@lib/maps/directions';
+
+  const root = document.querySelector<HTMLElement>('[data-directions]');
+  if (root) initDirections(root, { geolocation: navigator.geolocation });
+</script>

@@ -1,0 +1,43 @@
+---
+/**
+ * Mapa de Google Maps incrustado (iframe) con estilo oscuro y respaldo ilustrado mientras carga.
+ *
+ *   <MapEmbed point={SAMANIEGO} title="Mapa de Samaniego en Google Maps" />
+ *
+ * Los atributos data-* se pasan al iframe (p. ej. data-directions-map para /mapa).
+ */
+import MapIllustration from '@components/art/MapIllustration.astro';
+import { GOOGLE_MAPS_API_KEY } from '@config/env';
+import { placeEmbedUrl } from '@lib/maps/urls';
+import type { GeoPoint } from '@/types';
+
+interface Props {
+  point: GeoPoint;
+  title: string;
+  zoom?: number;
+  loading?: 'lazy' | 'eager';
+  class?: string;
+  [key: `data-${string}`]: unknown;
+}
+
+const { point, title, zoom = 15, loading = 'lazy', class: className, ...rest } = Astro.props;
+const src = placeEmbedUrl({ point, zoom, apiKey: GOOGLE_MAPS_API_KEY });
+---
+
+<div
+  class:list={[
+    'relative overflow-hidden rounded-card border border-line-subtle bg-slate',
+    className,
+  ]}
+>
+  <MapIllustration class="absolute inset-0" />
+  <iframe
+    src={src}
+    title={title}
+    loading={loading}
+    referrerpolicy="no-referrer-when-downgrade"
+    allowfullscreen
+    class="map-dark absolute inset-0 size-full border-0"
+    {...rest}
+  ></iframe>
+</div>

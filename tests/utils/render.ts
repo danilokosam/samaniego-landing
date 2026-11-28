@@ -34,3 +34,21 @@ export async function renderAstro(Component: AstroComponent, options: ContainerR
   const document = parseHTML(html);
   return { html, document, screen: within(document.body) };
 }
+
+/**
+ * Renderiza un componente y lo monta en una Window de happy-dom "viva" (con defaultView),
+ * para probar scripts de cliente con user-event sin cambiar el entorno de Vitest
+ * (en entorno happy-dom, Vitest compila .astro para el navegador y la Container API no puede renderizar).
+ *
+ *   const { document, screen, user } = await mountAstro(MapPage);
+ */
+export async function mountAstro(Component: AstroComponent, options: ContainerRenderOptions = {}) {
+  const container = await getContainer();
+  const html = await container.renderToString(Component, options);
+  const window = new Window({ url: 'http://localhost/' });
+  const document = window.document as unknown as Document;
+  document.body.innerHTML = parseHTML(html).body.innerHTML;
+  const { default: userEvent } = await import('@testing-library/user-event');
+  const user = userEvent.setup({ document });
+  return { window, document, screen: within(document.body), user };
+}

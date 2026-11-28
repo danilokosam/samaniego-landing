@@ -34,6 +34,8 @@ const {
   class: className,
 } = Astro.props;
 
+const isExternal = /^https?:/.test(actionHref ?? '');
+
 const titleClass: Record<Size, string> = {
   sm: 'text-[0.9375rem] font-medium text-ink',
   md: 'text-section text-ink',
@@ -48,6 +50,8 @@ const titleClass: Record<Size, string> = {
     (actionIcon ? (
       <a
         href={actionHref}
+        target={isExternal ? '_blank' : undefined}
+        rel={isExternal ? 'noopener noreferrer' : undefined}
         class="inline-flex size-8 items-center justify-center rounded-[0.625rem] text-ink-muted transition-colors hover:bg-glass-light hover:text-ink"
         aria-label={actionLabel ?? `Ver ${title}`}
       >
@@ -56,6 +60,8 @@ const titleClass: Record<Size, string> = {
     ) : (
       <a
         href={actionHref}
+        target={isExternal ? '_blank' : undefined}
+        rel={isExternal ? 'noopener noreferrer' : undefined}
         class="text-meta text-ink-muted underline-offset-4 transition-colors hover:text-ink hover:underline"
       >
         {actionLabel ?? 'Ver todo'}
