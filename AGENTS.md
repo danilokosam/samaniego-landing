@@ -25,7 +25,8 @@ Landing page **samaniego-landing**: Astro 7 + TypeScript strict + Tailwind v4 + 
 - **TDD**: escribe el test antes que la implementación (`tests/unit`, `tests/dom`).
 - Antes de commitear: `bun run build` (incluye check + tests) y `bun run format:check`.
 - `SITE_URL` (ver `.env.example`) activa canonical, OG absolutos y sitemap; no lo hardcodees.
-- El contenido de `src/data/home.ts` es de ejemplo hasta que se indique lo contrario.
+- Las noticias de `src/data/news.ts` son de ejemplo. Nunca inventes valoraciones, clima ni datos presentados como reales.
+- Fotos: solo con licencia que permita uso comercial (ver `docs/HERO_PHOTO.md`).
 
 ## Servidor de desarrollo
 

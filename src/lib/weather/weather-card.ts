@@ -1,0 +1,43 @@
+/**
+ * Controlador en cliente de la tarjeta de clima ([data-weather]).
+ * Rellena [data-field="temperature|condition|high-low|humidity|wind"] y muestra el icono
+ * [data-weather-icon=…] correspondiente. Si falla, lo indica sin inventar datos.
+ */
+import { SAMANIEGO } from '@config/location';
+import { fetchWeather as fetchOpenMeteo, type CurrentWeather } from './open-meteo';
+
+export interface WeatherDeps {
+  fetchWeather?: () => Promise<CurrentWeather>;
+}
+
+function setField(root: HTMLElement, name: string, value: string): HTMLElement | null {
+  const element = root.querySelector<HTMLElement>(`[data-field="${name}"]`);
+  if (element) element.textContent = value;
+  return element;
+}
+
+export async function initWeather(root: HTMLElement, deps: WeatherDeps = {}): Promise<void> {
+  const load = deps.fetchWeather ?? (() => fetchOpenMeteo(SAMANIEGO));
+
+  let weather: CurrentWeather;
+  try {
+    weather = await load();
+  } catch (error) {
+    setField(root, 'condition', 'Clima no disponible por ahora.');
+    console.warn('[clima] Open-Meteo no disponible.', error);
+    return;
+  }
+
+  setField(root, 'temperature', String(weather.temperature));
+  setField(root, 'condition', weather.condition);
+  setField(root, 'humidity', `${weather.humidity}%`);
+  setField(root, 'wind', `${weather.wind} km/h`);
+  setField(root, 'high-low', `${weather.high}° / ${weather.low}°`)?.setAttribute(
+    'aria-label',
+    `Máxima ${weather.high} grados, mínima ${weather.low} grados`,
+  );
+
+  for (const icon of root.querySelectorAll<HTMLElement>('[data-weather-icon]')) {
+    icon.hidden = icon.dataset.weatherIcon !== weather.icon;
+  }
+}

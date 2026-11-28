@@ -14,6 +14,7 @@
     "check": "bunx --bun astro check",
     "test": "vitest run",
     "test:watch": "vitest",
+    "hero:prepare": "bun scripts/prepare-hero.ts",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "astro": "bunx --bun astro"

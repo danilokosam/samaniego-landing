@@ -22,9 +22,11 @@ bun run preview  # sirve el build
 | Comando                | Acción                                    |
 | ---------------------- | ----------------------------------------- |
 | `bun run dev`          | Servidor de desarrollo                    |
-| `bun run build`        | `astro check` + build estático en `dist/` |
+| `bun run build`        | check + tests + build estático en `dist/` |
 | `bun run preview`      | Sirve `dist/` localmente                  |
 | `bun run check`        | Solo type-check                           |
+| `bun run test`         | Tests (Vitest + Testing Library)          |
+| `bun run hero:prepare` | Prepara la foto del hero                  |
 | `bun run format`       | Formatea con Prettier (+ orden de clases) |
 | `bun run format:check` | Verifica el formato                       |
 
@@ -46,20 +48,20 @@ y **restríngela por referrer HTTP** a tu dominio. Sin clave, el mapa y la naveg
 
 ## Dónde cambiar cada cosa
 
-| Quiero cambiar…                       | Archivo                                                       |
-| ------------------------------------- | ------------------------------------------------------------- |
-| Textos, experiencias, clima, acciones | `src/data/home.ts`                                            |
-| Noticias                              | `src/data/news.ts`                                            |
-| Ubicación y destinos del mapa         | `src/config/location.ts`                                      |
-| Lugares de respaldo (sin API key)     | `src/data/places.ts`                                          |
-| Nombre del sitio, SEO, navegación     | `src/config/site.ts`                                          |
-| Colores, tipografía, radios, sombras  | `src/styles/tokens.css`                                       |
-| Imagen hero                           | `SceneBackground` → prop `image` (en `src/pages/index.astro`) |
-| Iconos disponibles                    | `src/lib/icons.ts`                                            |
-| Animaciones                           | atributos `data-animate` / `src/lib/animations/presets.ts`    |
+| Quiero cambiar…                      | Archivo                                                    |
+| ------------------------------------ | ---------------------------------------------------------- |
+| Textos del hero y atajos             | `src/data/home.ts`                                         |
+| Noticias                             | `src/data/news.ts`                                         |
+| Ubicación y destinos del mapa        | `src/config/location.ts`                                   |
+| Lugares de respaldo (sin API key)    | `src/data/places.ts`                                       |
+| Nombre del sitio, SEO, navegación    | `src/config/site.ts`                                       |
+| Colores, tipografía, radios, sombras | `src/styles/tokens.css`                                    |
+| Foto del hero                        | `bun run hero:prepare <foto>` → ver `docs/HERO_PHOTO.md`   |
+| Iconos disponibles                   | `src/lib/icons.ts`                                         |
+| Animaciones                          | atributos `data-animate` / `src/lib/animations/presets.ts` |
 
-> El contenido actual es **de ejemplo** (placeholders realistas). La escena del hero es una
-> ilustración SVG generada en build; sustitúyela por una imagen real pasando `image` a `SceneBackground`.
+> Las **noticias son de ejemplo** (`src/data/news.ts`). El clima es real (Open-Meteo), las experiencias
+> vienen de Google Places si hay API key, y el hero usa una ilustración hasta que añadas una foto.
 
 ## Documentación
 
@@ -67,4 +69,6 @@ y **restríngela por referrer HTTP** a tu dominio. Sin clave, el mapa y la naveg
 - [Sistema de diseño](docs/DESIGN_SYSTEM.md): referencia rápida de tokens y reglas visuales
 - [Componentes](docs/COMPONENTS.md): catálogo y props
 - [Animaciones](docs/ANIMATIONS.md): GSAP, `data-animate`, reduced motion
+- [Testing](docs/TESTING.md): TDD con Vitest + Testing Library
+- [Foto del hero](docs/HERO_PHOTO.md): licencias, preparación y crédito
 - [Milestones](docs/MILESTONES.md): plan de trabajo y registro

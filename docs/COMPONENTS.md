@@ -19,6 +19,7 @@ Importables desde el barrel: `import { GlassPanel, Button, Icon } from '@compone
 | `Avatar`      | `name`, `src` (`ImageMetadata` o URL), `size` (40)                                                                                  | Sin `src` muestra iniciales.                                                                                              |
 | `Thumbnail`   | `image?`, `alt`, `icon`, `tone` `gold·blue·dusk`, `size` (76)                                                                       | ~1:1, `rounded-thumb`, `object-cover`. Sin imagen: degradado + icono.                                                     |
 | `Pagination`  | `currentPage`, `lastPage`, `baseUrl`                                                                                                | Anterior/siguiente + números con elipsis, `aria-current="page"`. No se muestra con 1 página. Usa `src/lib/pagination.ts`. |
+| `PhotoCredit` | `author`, `license`, `url`                                                                                                          | "Foto: autor · licencia" con enlace a la fuente.                                                                          |
 
 ### Iconos
 
@@ -37,7 +38,7 @@ Los iconos se registran en `src/lib/icons.ts` (Lucide). Para usar uno nuevo:
 | `BrandMark`       | Logo (símbolo dorado + nombre en serif). `href`.                                                                                                                                 |
 | `SiteHeader`      | Marca + nav por iconos + menú (popover nativo). `activeHref` marca la sección actual. Por debajo de `lg` la nav pasa a 2ª fila con scroll.                                       |
 | `NavItem`         | `label`, `href`, `icon`, `active`. Estado activo vía `data-active` (fondo azul, borde, glow).                                                                                    |
-| `SceneBackground` | `image?`, `alt`, `parallax` (0.08). Imagen hero optimizada o, sin imagen, `DuskScene`. Incluye scrims de legibilidad.                                                            |
+| `SceneBackground` | `image?` (por defecto la de `src/config/hero.ts`), `alt`, `parallax`. Foto con filtro oscuro o, sin foto, `DuskScene`. Incluye scrims.                                           |
 | `SiteFooter`      | Marca, `footerLinks`, copyright.                                                                                                                                                 |
 | `MobileCta`       | `label`, `href`, `description`, `watch`, `hideWhen` (selectores). CTA fijo < lg que aparece al pasar `watch` y se oculta si `hideWhen` es visible; `inert` mientras está oculto. |
 
@@ -48,7 +49,7 @@ Piezas compuestas que reciben un objeto de datos tipado (ver `src/types`).
 | Componente       | Props (tipo)                   | Descripción                                                                                                                                               |
 | ---------------- | ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `ExperienceItem` | `PlaceSummary` + `template`    | Thumbnail por icono, categoría, nombre y —solo con datos de Google— valoración y reseña. `template` genera la plantilla con `data-field` para el cliente. |
-| `WeatherCard`    | `Weather` + `data-*`           | Temperatura grande ligera, icono dorado, máx/mín, humedad/viento.                                                                                         |
+| `WeatherCard`    | `title`, `data-*`              | Clima real de Samaniego (Open-Meteo, en cliente) con icono WMO; marcadores hasta cargar y aviso si falla. Cita la fuente.                                 |
 | `MapCard`        | `MapPreview` + `data-*`        | Vista previa de mapa oscura con ruta y pins (`MapIllustration`).                                                                                          |
 | `NewsCard`       | `NewsItem` + `headingLevel`    | Categoría con icono, fecha (`<time>`), título y descripción. Solo lectura.                                                                                |
 | `ActionCard`     | `ActionItem` + `id`, `stacked` | Tarjeta glass interactiva. `stacked` apila icono/texto en mobile.                                                                                         |
@@ -59,7 +60,7 @@ Piezas compuestas que reciben un objeto de datos tipado (ver `src/types`).
 | -------------------- | ------------------------------------ | ------------------------------------------------------------------------------------------------------- |
 | `HeroIntro`          | `Hero`                               | Eyebrow, título display, ubicación, descripción y 2 botones.                                            |
 | `ExperiencesPanel`   | `items` (respaldo), `limit`, `title` | Respaldo de OpenStreetMap en servidor; con API key, ranking de Google Places en cliente con atribución. |
-| `DestinationSidebar` | `weather`, `map`                     | Clima + mapa apilados (2 columnas en tablet).                                                           |
+| `DestinationSidebar` | `map`                                | Clima + mapa apilados (2 columnas en tablet).                                                           |
 | `ActionBar`          | `actions`, `primary`                 | Atajos (noticias, restaurantes) + acción principal (cómo llegar).                                       |
 
 La página (`src/pages/index.astro`) solo compone secciones y les pasa datos de `src/data/home.ts`.

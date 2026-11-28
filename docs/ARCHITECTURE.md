@@ -23,9 +23,11 @@ Gestor de dependencias y runtime: **Bun** (los scripts ejecutan Astro con `bunx 
 │   ├── ARCHITECTURE.md      # Este archivo
 │   ├── DESIGN_SYSTEM.md     # Referencia del sistema de diseño (resumen del JSON)
 │   ├── COMPONENTS.md        # Catálogo de componentes y props
+│   ├── HERO_PHOTO.md        # Cómo añadir y preparar la foto del hero
 │   ├── ANIMATIONS.md        # Guía de animaciones con GSAP
 │   ├── MILESTONES.md        # Plan de trabajo y estado
 │   └── design-system.json   # Fuente original del sistema de diseño
+├── scripts/                 # Utilidades de terminal (prepare-hero.ts)
 ├── tests/                   # unit/ (lógica) y dom/ (componentes/páginas) — ver TESTING.md
 ├── public/                  # Archivos servidos tal cual (favicon, robots.txt, og-image…)
 └── src/
@@ -45,6 +47,8 @@ Gestor de dependencias y runtime: **Bun** (los scripts ejecutan Astro con `bunx 
     │   ├── maps/            # URLs de Google Maps y controlador de "Cómo llegar"
     │   ├── geolocation.ts   # Geolocalización del navegador como Promise
     │   ├── places/          # Google Places: ranking por reseñas y controlador de experiencias
+    │   ├── weather/         # Open-Meteo y controlador de la tarjeta de clima
+    │   ├── hero.ts          # Selección de la foto hero y plan de ampliación
     │   ├── news.ts          # Orden, categorías y formato de fecha de noticias
     │   ├── pagination.ts    # Paginación genérica
     │   ├── utils/           # Helpers puros (formatters…)

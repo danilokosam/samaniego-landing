@@ -4,27 +4,21 @@
  */
 import MapCard from '@components/blocks/MapCard.astro';
 import WeatherCard from '@components/blocks/WeatherCard.astro';
-import type { MapPreview, Weather } from '@/types';
+import type { MapPreview } from '@/types';
 
 interface Props {
-  weather: Weather;
   map: MapPreview;
   class?: string;
 }
 
-const { weather, map, class: className } = Astro.props;
+const { map, class: className } = Astro.props;
 ---
 
 <aside
   aria-label="Información del destino"
   class:list={['grid gap-4 sm:grid-cols-2 lg:grid-cols-1', className]}
 >
-  <WeatherCard
-    {...weather}
-    data-animate="slide-left"
-    data-animate-trigger="load"
-    data-animate-delay="0.6"
-  />
+  <WeatherCard data-animate="slide-left" data-animate-trigger="load" data-animate-delay="0.6" />
   <MapCard
     {...map}
     data-animate="slide-left"

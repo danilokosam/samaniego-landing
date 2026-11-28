@@ -17,7 +17,7 @@ import ExperiencesPanel from '@components/sections/ExperiencesPanel.astro';
 import HeroIntro from '@components/sections/HeroIntro.astro';
 import LatestNews from '@components/sections/LatestNews.astro';
 import { getSortedNews } from '@lib/news';
-import { actions, directions, hero, mapPreview, weather } from '@data/home';
+import { actions, directions, hero, mapPreview } from '@data/home';
 import { fallbackPlaces } from '@data/places';
 ---
 
@@ -43,7 +43,6 @@ import { fallbackPlaces } from '@data/places';
         />
 
         <DestinationSidebar
-          weather={weather}
           map={mapPreview}
           class="lg:col-span-4 lg:col-start-9 lg:row-span-2 lg:row-start-1 lg:self-start xl:col-span-3 xl:col-start-10"
         />

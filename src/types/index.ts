@@ -34,17 +34,6 @@ export interface PlaceSummary {
   review?: { text: string; author: string };
 }
 
-export interface Weather {
-  title: string;
-  temperature: number;
-  condition: string;
-  icon: IconName;
-  high: number;
-  low: number;
-  stats: { icon: IconName; label: string; value: string }[];
-  href: string;
-}
-
 export interface MapPreview {
   title: string;
   caption: string;
@@ -96,6 +85,12 @@ export interface Destination extends GeoPoint {
 }
 
 export type TravelMode = 'driving' | 'walking';
+
+export interface PhotoCreditInfo {
+  author: string;
+  license?: string;
+  url?: string;
+}
 
 export interface SeoProps {
   title?: string;

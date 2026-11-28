@@ -1,14 +1,16 @@
 ---
 /**
  * Escena inmersiva de fondo (capa de profundidad 0).
- * - Con `image`: imagen optimizada (astro:assets), carga prioritaria.
- * - Sin `image`: ilustración SVG procedural (DuskScene).
+ * - Foto: la prop `image` o, por defecto, la de src/assets/images/hero.* (src/config/hero.ts),
+ *   con filtro oscuro para que el texto siga siendo legible.
+ * - Sin foto: ilustración SVG procedural (DuskScene).
  * Añade scrims (gradientes oscuros) solo donde va texto, y un parallax sutil.
  *
  *   <SceneBackground image={heroImg} alt="Vista del pueblo al anochecer" />
  */
 import { Image } from 'astro:assets';
 import DuskScene from '@components/art/DuskScene.astro';
+import { heroAlt, heroImage } from '@config/hero';
 
 interface Props {
   image?: ImageMetadata;
@@ -19,7 +21,12 @@ interface Props {
   class?: string;
 }
 
-const { image, alt = '', parallax = 0.08, class: className } = Astro.props;
+const {
+  image = heroImage,
+  alt = image === heroImage ? heroAlt : '',
+  parallax = 0.08,
+  class: className,
+} = Astro.props;
 ---
 
 <div class:list={['pointer-events-none absolute inset-0 overflow-hidden', className]}>
@@ -35,12 +42,14 @@ const { image, alt = '', parallax = 0.08, class: className } = Astro.props;
         sizes="100vw"
         loading="eager"
         fetchpriority="high"
-        class="size-full object-cover"
+        class="size-full object-cover brightness-[0.55] saturate-[0.85]"
       />
     ) : (
       <DuskScene />
     )}
   </div>
+
+  {image && <div class="absolute inset-0 bg-deep/35 mix-blend-multiply" />}
 
   <!-- Scrims: legibilidad del header (arriba), del título (izquierda) y transición al fondo (abajo). -->
   <div class="absolute inset-x-0 top-0 h-40 bg-linear-to-b from-deep/70 to-transparent"></div>

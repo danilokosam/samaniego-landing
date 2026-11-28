@@ -1,0 +1,56 @@
+# Foto del hero
+
+La página usa automáticamente cualquier foto en `src/assets/images/hero.(avif|webp|jpg|jpeg|png)`.
+Sin foto, se muestra la ilustración `DuskScene`. El filtro oscuro se aplica **por CSS**
+(`brightness 55% · saturate 85%` + velo azul `bg-deep/35`), así el archivo original no se modifica
+y la intensidad se ajusta en `src/components/layout/SceneBackground.astro`.
+
+## 1. Conseguir una foto que se pueda usar
+
+Es un sitio con fines comerciales, así que la foto debe tener permiso de uso comercial:
+
+| Fuente                                               | ¿Sirve?                                            |
+| ---------------------------------------------------- | -------------------------------------------------- |
+| Foto propia                                          | ✅                                                 |
+| Alcaldía / fotógrafo local **con permiso escrito**   | ✅ (añade el crédito)                              |
+| Licencia **CC0** o **CC BY / CC BY-SA**              | ✅ (CC BY exige crédito; CC BY-SA, misma licencia) |
+| Licencias **NC** (no comercial)                      | ❌                                                 |
+| Fotos de Google, redes sociales o medios sin permiso | ❌                                                 |
+
+> En noviembre de 2026 no había fotos de paisaje de Samaniego (Nariño) con licencia libre en Wikimedia
+> Commons ni en Openverse. Subir tus propias fotos a Commons (CC BY-SA) también ayuda al municipio.
+
+Recomendado: horizontal, mínimo **2560 px de ancho**, panorámica del pueblo al atardecer o anochecer
+(luces cálidas sobre azul), con una zona despejada a la izquierda para el título.
+
+## 2. Prepararla
+
+```bash
+bun run hero:prepare ruta/a/la/foto.jpg
+```
+
+El script (`scripts/prepare-hero.ts`, con `sharp`/libvips):
+
+1. Corrige la orientación EXIF.
+2. Si mide menos de 2560 px, la amplía con **Lanczos3**, reducción de ruido leve y enfoque.
+   Avisa si hay que ampliar más de 3× (la calidad baja).
+3. La guarda como `src/assets/images/hero.jpg`. En el build, Astro genera tamaños y WebP/AVIF.
+
+### Fotos muy pequeñas: upscale con IA (opcional)
+
+Para ampliar 3× o más, un modelo de super-resolución da mejores resultados que Lanczos:
+
+1. Descarga [Real-ESRGAN ncnn Vulkan](https://github.com/xinntao/Real-ESRGAN/releases) (Windows, sin instalación).
+2. `realesrgan-ncnn-vulkan.exe -i foto.jpg -o foto-x4.png -n realesrgan-x4plus`
+3. `bun run hero:prepare foto-x4.png`
+
+## 3. Crédito y texto alternativo
+
+En `src/config/hero.ts`:
+
+```ts
+export const heroAlt = 'Vista del casco urbano de Samaniego al atardecer';
+export const heroCredit = { author: 'Nombre', license: 'CC BY 4.0', url: 'https://…' };
+```
+
+El crédito aparece en el pie de página (`PhotoCredit`).

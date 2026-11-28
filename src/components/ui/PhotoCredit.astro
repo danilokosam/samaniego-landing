@@ -1,0 +1,26 @@
+---
+/**
+ * Crédito de una fotografía (autor, licencia y enlace a la fuente).
+ *
+ *   <PhotoCredit author="Ana Pérez" license="CC BY 4.0" url="https://…" />
+ */
+interface Props {
+  author: string;
+  license?: string;
+  url?: string;
+  class?: string;
+}
+
+const { author, license, url, class: className } = Astro.props;
+const text = `Foto: ${author}${license ? ` · ${license}` : ''}`;
+---
+
+<p class:list={['text-meta text-ink-muted', className]}>
+  {url ? (
+    <a href={url} target="_blank" rel="noopener noreferrer" class="hover:text-ink hover:underline">
+      {text}
+    </a>
+  ) : (
+    text
+  )}
+</p>

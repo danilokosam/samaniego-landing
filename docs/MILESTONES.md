@@ -18,7 +18,7 @@ Estado: ✅ hecho · 🚧 en progreso · ⏳ pendiente
 | M10 | Noticias                      | ✅     | 20 noticias en array, NewsCard, `/noticias` paginado, últimas en el inicio      |
 | M11 | Google Maps                   | ✅     | Mapa de Samaniego, página `/mapa`, navegación desde la ubicación del usuario    |
 | M12 | Experiencias (Google Places)  | ✅     | Ranking por reseñas con Places API; respaldo con lugares de OpenStreetMap       |
-| M13 | Foto hero + clima real        | ⏳     | Pipeline de imagen (upscale + filtro oscuro), clima en vivo (Open-Meteo)        |
+| M13 | Foto hero + clima real        | ✅     | Pipeline de imagen (upscale + filtro oscuro), clima en vivo (Open-Meteo)        |
 
 ## Registro
 
@@ -129,6 +129,16 @@ Estado: ✅ hecho · 🚧 en progreso · ⏳ pendiente
   `experiences.ts` (controlador que sustituye la lista clonando `<template>`).
 - Consulta **en vivo** (una por carga): las políticas de Google no permiten guardar valoraciones/reseñas.
 - Atribución "Google Maps" y autor de cada reseña. Sin key: lugares reales de OpenStreetMap sin notas.
+
+### M13 — Foto hero + clima real ✅
+
+- Tests primero: `tests/unit/weather.test.ts`, `tests/unit/hero.test.ts`, `tests/dom/weather.test.ts`.
+- Clima en vivo con Open-Meteo (sin key): `src/lib/weather/`; se eliminó el clima inventado.
+- Foto hero: detección automática (`src/config/hero.ts`), filtro oscuro por CSS, crédito en el pie,
+  `bun run hero:prepare <foto>` (sharp: Lanczos3 + enfoque hasta 2560 px). Guía: `docs/HERO_PHOTO.md`.
+- No se incluyó foto: no existe ninguna de Samaniego (Nariño) con licencia libre para uso comercial.
+  Pipeline verificado con una foto CC0 de prueba (no commiteada).
+- Imagen Open Graph regenerada con el contenido nuevo.
 
 ## Próximos pasos sugeridos
 

@@ -3,6 +3,8 @@
  * Pie de página sobrio: marca, enlaces y copyright.
  */
 import { footerLinks, site } from '@config/site';
+import PhotoCredit from '@components/ui/PhotoCredit.astro';
+import { heroCredit } from '@config/hero';
 import BrandMark from './BrandMark.astro';
 
 const year = new Date().getFullYear();
@@ -24,7 +26,10 @@ const year = new Date().getFullYear();
       ))}
     </ul>
   </nav>
-  <p>
-    © {year} {site.name}. Todos los derechos reservados.
-  </p>
+  <div class="space-y-1 md:text-right">
+    <p>
+      © {year} {site.name}. Todos los derechos reservados.
+    </p>
+    {heroCredit && <PhotoCredit {...heroCredit} />}
+  </div>
 </footer>

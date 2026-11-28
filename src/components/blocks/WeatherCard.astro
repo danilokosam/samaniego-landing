@@ -1,51 +1,82 @@
 ---
 /**
- * Tarjeta de clima compacta: temperatura grande en peso ligero, icono fino con acento y datos secundarios.
+ * Clima actual de Samaniego (Open-Meteo, en cliente). Sin datos inventados: hasta que llega la
+ * respuesta muestra marcadores, y si falla lo indica. Lógica: src/lib/weather/weather-card.ts.
  */
 import GlassPanel from '@components/ui/GlassPanel.astro';
 import Icon from '@components/ui/Icon.astro';
 import PanelHeader from '@components/ui/PanelHeader.astro';
-import type { Weather } from '@/types';
+import { WEATHER_ICONS } from '@lib/weather/open-meteo';
 
-type Props = Weather & {
+interface Props {
+  title?: string;
   class?: string;
   [key: `data-${string}`]: unknown;
-};
+}
 
-const {
-  title,
-  temperature,
-  condition,
-  icon,
-  high,
-  low,
-  stats,
-  href,
-  class: className,
-  ...rest
-} = Astro.props;
+const { title = 'Clima ahora', class: className, ...rest } = Astro.props;
 ---
 
-<GlassPanel as="article" id="clima" class:list={['space-y-4', className]} {...rest}>
-  <PanelHeader title={title} as="h2" size="sm" actionHref={href} actionIcon />
+<GlassPanel
+  as="section"
+  id="clima"
+  aria-labelledby="clima-titulo"
+  data-weather
+  class:list={['space-y-4', className]}
+  {...rest}
+>
+  <PanelHeader id="clima-titulo" title={title} as="h2" size="sm" />
   <div class="flex items-center justify-between gap-4">
     <!-- prettier-ignore -->
-    <p class="text-[3.25rem] leading-none font-light tracking-tight text-ink">{temperature}<span class="align-top text-[1.75rem] text-ink-soft">°C</span></p>
-    <Icon name={icon} size={44} strokeWidth={1.25} class="text-gold" />
-  </div>
-  <div class="flex items-center justify-between text-meta text-ink-muted">
-    <span>{condition}</span>
-    <span aria-label={`Máxima ${high} grados, mínima ${low} grados`}>
-      <span class="text-ink-soft">{high}°</span> / {low}°
+    <p class="text-[3.25rem] leading-none font-light tracking-tight text-ink"><span data-field="temperature">—</span><span class="align-top text-[1.75rem] text-ink-soft">°C</span></p>
+    <span class="text-gold">
+      {WEATHER_ICONS.map((icon) => (
+        <span data-weather-icon={icon} hidden={icon !== 'cloud-sun'}>
+          <Icon name={icon} size={44} strokeWidth={1.25} />
+        </span>
+      ))}
     </span>
   </div>
-  <dl class="grid grid-cols-2 gap-2 border-t border-line-subtle pt-4">
-    {stats.map((stat) => (
-      <div class="flex items-center gap-2 text-meta">
-        <Icon name={stat.icon} size={16} class="text-nav-active-line" />
-        <dt class="sr-only">{stat.label}</dt>
-        <dd class="text-ink-soft">{stat.value}</dd>
-      </div>
-    ))}
+  <div class="flex items-center justify-between gap-3 text-meta text-ink-muted">
+    <p role="status" aria-live="polite" data-field="condition">
+      Cargando clima…
+    </p>
+    <p data-field="high-low" class="shrink-0 text-ink-soft">
+      — / —
+    </p>
+  </div>
+  <dl class="grid grid-cols-2 gap-2 border-t border-line-subtle pt-4 text-meta">
+    <div class="flex items-center gap-2">
+      <Icon name="droplets" size={16} class="text-nav-active-line" />
+      <dt class="sr-only">Humedad</dt>
+      <dd class="text-ink-soft" data-field="humidity">
+        —
+      </dd>
+    </div>
+    <div class="flex items-center gap-2">
+      <Icon name="wind" size={16} class="text-nav-active-line" />
+      <dt class="sr-only">Viento</dt>
+      <dd class="text-ink-soft" data-field="wind">
+        —
+      </dd>
+    </div>
   </dl>
+  <p class="text-[0.6875rem] text-ink-muted">
+    Datos:{' '}
+    <a
+      href="https://open-meteo.com/"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="underline-offset-2 hover:text-ink hover:underline"
+    >
+      Open-Meteo
+    </a>
+  </p>
 </GlassPanel>
+
+<script>
+  import { initWeather } from '@lib/weather/weather-card';
+
+  const root = document.querySelector<HTMLElement>('[data-weather]');
+  if (root) void initWeather(root);
+</script>
