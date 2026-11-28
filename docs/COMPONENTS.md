@@ -39,6 +39,7 @@ Los iconos se registran en `src/lib/icons.ts` (Lucide). Para usar uno nuevo:
 | `SiteHeader`      | Marca + nav por iconos + menú (popover nativo). `activeHref` marca la sección actual. Por debajo de `lg` la nav pasa a 2ª fila con scroll.                                       |
 | `NavItem`         | `label`, `href`, `icon`, `active`. Estado activo vía `data-active` (fondo azul, borde, glow).                                                                                    |
 | `SceneBackground` | `image?` (por defecto la de `src/config/hero.ts`), `alt`, `parallax`. Foto con filtro oscuro o, sin foto, `SamaniegoScene`. Incluye scrims.                                      |
+| `BackLink`        | `href`, `label`                                                                                                                                                                  | Flecha "Volver a …" de las subrutas: usa `history.back()` si se llegó desde el sitio; si no, va a `href` (ruta padre). Lógica en `src/lib/nav/back.ts`. |
 | `SiteFooter`      | Marca, `footerLinks`, copyright.                                                                                                                                                 |
 | `MobileCta`       | `label`, `href`, `description`, `watch`, `hideWhen` (selectores). CTA fijo < lg que aparece al pasar `watch` y se oculta si `hideWhen` es visible; `inert` mientras está oculto. |
 
@@ -67,10 +68,10 @@ La página (`src/pages/index.astro`) solo compone secciones y les pasa datos de 
 
 ## Layouts — `src/layouts/`
 
-| Layout       | Props                                                                                     | Notas                                                        |
-| ------------ | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
-| `PageLayout` | SEO + `heading`, `eyebrow`, `eyebrowIcon`, `intro`, `activeHref`; slots default y `after` | Páginas internas: marco con escena corta, cabecera y título. |
-| `BaseLayout` | `title`, `description`, `image`, `noindex`, `class`; slot `head`                          | `<head>` completo, estilos globales, animaciones, skip link. |
+| Layout       | Props                                                                                                                                     | Notas                                                        |
+| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| `PageLayout` | SEO + `back` (flecha de volver), `headingTransition`, `heading`, `eyebrow`, `eyebrowIcon`, `intro`, `activeHref`; slots default y `after` | Páginas internas: marco con escena corta, cabecera y título. |
+| `BaseLayout` | `title`, `description`, `image`, `noindex`, `class`; slot `head`                                                                          | `<head>` completo, estilos globales, animaciones, skip link. |
 
 ## Arte — `src/components/art/`
 

@@ -24,12 +24,8 @@ export const mainNav: NavItem[] = [
   { label: 'Mapa', href: '/mapa', icon: 'map' },
 ];
 
-/** Enlaces del menú desplegable (solo móvil). */
-export const menuLinks: Link[] = [
-  { label: 'Noticias', href: '/noticias' },
-  { label: 'Cómo llegar', href: '/mapa' },
-  { label: 'Contacto', href: '#contacto' },
-];
+/** Enlaces secundarios del menú móvil (además de `mainNav`). */
+export const menuLinks: Link[] = [{ label: 'Contacto', href: '#contacto' }];
 
 /** Enlaces del pie de página. */
 export const footerLinks: Link[] = [

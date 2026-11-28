@@ -13,8 +13,9 @@ import SceneBackground from '@components/layout/SceneBackground.astro';
 import SiteFooter from '@components/layout/SiteFooter.astro';
 import SiteHeader from '@components/layout/SiteHeader.astro';
 import Eyebrow from '@components/ui/Eyebrow.astro';
+import BackLink from '@components/layout/BackLink.astro';
 import type { IconName } from '@lib/icons';
-import type { SeoProps } from '@/types';
+import type { Link, SeoProps } from '@/types';
 import BaseLayout from './BaseLayout.astro';
 
 type Props = SeoProps & {
@@ -26,6 +27,8 @@ type Props = SeoProps & {
   activeHref?: string;
   /** view-transition-name del título (para que "viaje" desde una card). */
   headingTransition?: string;
+  /** Flecha "Volver a ..." (ruta padre; usa el historial si se llegó desde el sitio). */
+  back?: Link;
 };
 
 const {
@@ -35,6 +38,7 @@ const {
   intro,
   activeHref,
   headingTransition,
+  back,
   ...seo
 } = Astro.props;
 ---
@@ -47,6 +51,7 @@ const {
 
       <main id="contenido" class="relative z-10 pt-14 pb-4 lg:pt-20">
         <header class="max-w-2xl space-y-4">
+          {back && <BackLink {...back} class="mb-2" />}
           {eyebrow && (
             <div data-animate="fade-up" data-animate-trigger="load" data-animate-delay="0.1">
               <Eyebrow icon={eyebrowIcon}>{eyebrow}</Eyebrow>

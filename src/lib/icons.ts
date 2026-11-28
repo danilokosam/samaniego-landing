@@ -6,6 +6,7 @@
  * Catálogo: https://lucide.dev/icons
  */
 import {
+  ArrowLeft,
   ArrowRight,
   ArrowUpRight,
   BedDouble,
@@ -48,6 +49,7 @@ import {
 } from '@lucide/astro';
 
 export const icons = {
+  'arrow-left': ArrowLeft,
   'arrow-right': ArrowRight,
   'arrow-up-right': ArrowUpRight,
   bed: BedDouble,

@@ -25,6 +25,7 @@ Estado: ✅ hecho · 🚧 en progreso · ⏳ pendiente
 | M17 | Ilustración animada           | ✅     | Escena original de Samaniego (parroquia, parque, estadio…) con animación sutil  |
 | M18 | Documentación de desarrollo   | ✅     | `DEVELOPER.md`: fuentes de datos, mapas, reseñas, noticias en tiempo real       |
 | M19 | Fiestas + UX de navegación    | ✅     | `/fiestas`, menú solo en móvil, View Transitions entre páginas                  |
+| M20 | Navegación móvil + volver     | ✅     | Menú hamburguesa completo en móvil, imagen reencuadrada, flechas "Volver a…"    |
 
 ## Registro
 
@@ -191,6 +192,15 @@ Estado: ✅ hecho · 🚧 en progreso · ⏳ pendiente
   Fiestas patronales pendientes de confirmar con una fuente fiable.
 - "Explorar" → "Fiestas" en la navegación. Menú hamburguesa solo en móvil.
 - View Transitions nativas entre páginas (cabecera estable, títulos de noticia que se transforman).
+
+### M20 — Navegación móvil y flechas de volver ✅
+
+- Tests primero: `tests/dom/mobile-nav.test.ts`, `tests/unit/back.test.ts`.
+- Móvil: se quitó la fila de navegación con scroll; el menú hamburguesa tiene toda la navegación (iconos,
+  página activa con `aria-current="page"`) y Contacto, y se cierra al elegir un enlace. Desde `md`, nav en línea.
+- Imagen del pueblo reencuadrada en móvil (escena a 60svh con el texto debajo) y sin velo lateral.
+- `BackLink` en subrutas (`/noticias`, `/noticias/2…`, artículos, `/fiestas`, `/mapa`): vuelve con el historial
+  si se llegó desde el sitio; si no, a la ruta padre (`getParentRoute`).
 
 ## Próximos pasos sugeridos
 

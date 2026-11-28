@@ -7,6 +7,7 @@ import NewsCard from '@components/blocks/NewsCard.astro';
 import GlassPanel from '@components/ui/GlassPanel.astro';
 import Icon from '@components/ui/Icon.astro';
 import PageLayout from '@layouts/PageLayout.astro';
+import { getParentRoute } from '@lib/nav/back';
 import { news } from '@data/news';
 import {
   NEWS_CATEGORY_ICONS,
@@ -35,6 +36,7 @@ const pager =
 ---
 
 <PageLayout
+  back={getParentRoute(newsHref(item.slug))}
   title={item.title}
   description={item.description}
   heading={item.title}
@@ -44,14 +46,6 @@ const pager =
   activeHref="/noticias"
   headingTransition={`news-${item.slug}`}
 >
-  <a
-    href="/noticias"
-    class="mb-6 inline-flex items-center gap-1.5 text-meta text-ink-muted transition-colors hover:text-ink"
-  >
-    <Icon name="chevron-left" size={16} />
-    Volver a noticias
-  </a>
-
   <GlassPanel as="article" variant="strong" padding="lg" aria-label={item.title} class="max-w-3xl">
     <p class="mb-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-meta text-ink-muted">
       <Icon name="calendar" size={15} class="text-gold" />

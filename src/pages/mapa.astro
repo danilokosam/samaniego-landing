@@ -10,6 +10,7 @@ import Icon from '@components/ui/Icon.astro';
 import { GOOGLE_MAPS_API_KEY } from '@config/env';
 import { SAMANIEGO, destinations } from '@config/location';
 import PageLayout from '@layouts/PageLayout.astro';
+import { getParentRoute } from '@lib/nav/back';
 import { navigationUrl, placeUrl } from '@lib/maps/urls';
 
 const modes = [
@@ -21,6 +22,7 @@ const fieldLabel = 'mb-2 block text-meta font-medium text-ink-soft';
 ---
 
 <PageLayout
+  back={getParentRoute('/mapa')}
   title="Mapa y cómo llegar"
   description="Mapa de Samaniego, Nariño, en Google Maps. Traza la ruta desde tu ubicación hasta el centro, la parroquia, la terminal y otros lugares."
   heading="Cómo llegar a Samaniego"

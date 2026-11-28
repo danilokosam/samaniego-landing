@@ -1,0 +1,32 @@
+---
+/**
+ * Flecha "Volver a …" para subrutas. Vuelve adonde estaba el usuario (historial) o, si entró
+ * directamente, a la sección padre (`href`). Lógica en src/lib/nav/back.ts.
+ */
+import Icon from '@components/ui/Icon.astro';
+import type { Link } from '@/types';
+
+type Props = Link & { class?: string };
+
+const { href, label, class: className } = Astro.props;
+---
+
+<a
+  href={href}
+  data-back-link
+  class:list={[
+    'group inline-flex min-h-11 items-center gap-2 rounded-full border border-line-subtle bg-glass-light py-1.5 pr-4 pl-1.5 text-meta font-medium text-ink-soft transition-colors duration-(--motion-base) hover:border-line-bright hover:text-ink',
+    className,
+  ]}
+>
+  <span class="flex size-8 items-center justify-center rounded-full bg-glass transition-transform duration-(--motion-base) ease-out-soft group-hover:-translate-x-0.5">
+    <Icon name="arrow-left" size={16} />
+  </span>
+  Volver a {label}
+</a>
+
+<script>
+  import { initBackLinks } from '@lib/nav/back';
+
+  initBackLinks();
+</script>

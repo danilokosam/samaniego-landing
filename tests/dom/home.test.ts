@@ -39,10 +39,10 @@ describe('Navegación principal', () => {
     expect(nav.getByRole('link', { name: 'Inicio' })).toHaveAttribute('aria-current', 'true');
   });
 
-  it('el menú lleva a Noticias, Cómo llegar y Contacto', () => {
+  it('el menú (móvil) lleva a todas las secciones y a Contacto', () => {
     const menu = within(document.getElementById('site-menu') as HTMLElement);
     expect(menu.getByRole('link', { name: 'Noticias' })).toHaveAttribute('href', '/noticias');
-    expect(menu.getByRole('link', { name: 'Cómo llegar' })).toHaveAttribute('href', '/mapa');
+    expect(menu.getByRole('link', { name: 'Mapa' })).toHaveAttribute('href', '/mapa');
     expect(menu.getByRole('link', { name: 'Contacto' })).toBeInTheDocument();
   });
 });

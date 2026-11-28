@@ -6,6 +6,7 @@
 import NewsCard from '@components/blocks/NewsCard.astro';
 import Pagination from '@components/ui/Pagination.astro';
 import PageLayout from '@layouts/PageLayout.astro';
+import { getParentRoute } from '@lib/nav/back';
 import { NEWS_PAGE_SIZE, getSortedNews } from '@lib/news';
 import { paginate } from '@lib/pagination';
 
@@ -27,6 +28,7 @@ const title = page.currentPage > 1 ? `Noticias · Página ${page.currentPage}` :
 ---
 
 <PageLayout
+  back={getParentRoute(page.currentPage > 1 ? `/noticias/${page.currentPage}` : '/noticias')}
   title={title}
   description="Noticias y actualidad de Samaniego, Nariño: comunidad, cultura, obras, deportes y más."
   heading="Noticias de Samaniego"

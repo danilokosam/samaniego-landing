@@ -5,10 +5,12 @@
 import GlassPanel from '@components/ui/GlassPanel.astro';
 import Icon from '@components/ui/Icon.astro';
 import PageLayout from '@layouts/PageLayout.astro';
+import { getParentRoute } from '@lib/nav/back';
 import { festivities } from '@data/festivities';
 ---
 
 <PageLayout
+  back={getParentRoute('/fiestas')}
   title="Fiestas y tradiciones"
   description="Las fiestas más destacadas de Samaniego, Nariño: el Concurso Departamental de Bandas Musicales y el Carnaval de Negros y Blancos."
   heading="Fiestas de Samaniego"
