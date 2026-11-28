@@ -100,6 +100,10 @@ Definidos en `tsconfig.json`:
   El carrusel también se activa así (autoplay y precarga de las fotos vecinas ±2 de la activa).
 - **JS:** las entradas `data-animate` son CSS + IntersectionObserver (las de carga, CSS puro); GSAP solo se
   descarga tras `load` para el parallax, y nunca con movimiento reducido (ver `docs/ANIMATIONS.md`).
+- **Scroll fluido:** nada que se mueva o anime debe usar `filter` (obliga a repintar en el hilo principal);
+  oscurecer/aclarar se hace con una capa de `opacity`. La capa del parallax lleva `will-change-transform` para
+  no repintar la foto al volver arriba. Lo que se anima solo (autoplay del carrusel) se **pausa fuera de
+  pantalla** y con la pestaña oculta (IntersectionObserver + `visibilitychange`).
 - **Skeletons:** fotos, mapas y clima muestran un skeleton mientras cargan (ver `docs/DESIGN_SYSTEM.md` §9).
 - **Fuentes:** Playfair e Inter (latin) se precargan en `BaseLayout` (mejora el LCP ~1 s en 4G lenta).
 - **Navegación:** `prefetch` de Astro (`prefetchAll`, estrategia `hover`) precarga las páginas internas.

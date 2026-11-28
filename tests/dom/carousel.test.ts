@@ -81,6 +81,36 @@ describe('Carousel — comportamiento', () => {
     expect(active()).toBe(2);
   });
 
+  it('fuera de pantalla deja de girar (no gasta CPU) y vuelve al reaparecer', async () => {
+    const { controller, active } = await setup();
+    controller.setVisible(false);
+    vi.advanceTimersByTime(15000);
+    expect(active()).toBe(0);
+    controller.setVisible(true);
+    vi.advanceTimersByTime(5000);
+    expect(active()).toBe(1);
+    controller.destroy();
+  });
+
+  it('si el usuario lo pausó, al reaparecer sigue pausado', async () => {
+    const { controller, active } = await setup();
+    controller.pause();
+    controller.setVisible(false);
+    controller.setVisible(true);
+    vi.advanceTimersByTime(10000);
+    expect(active()).toBe(0);
+    expect(controller.paused).toBe(true);
+    controller.destroy();
+  });
+
+  it('las laterales se oscurecen con una capa de opacidad, no con filter (barato para la GPU)', async () => {
+    const { readFile } = await import('node:fs/promises');
+    const source = await readFile('src/components/blocks/Carousel.astro', 'utf8');
+    const styles = source.slice(source.indexOf('<style>'));
+    expect(styles).not.toMatch(/filter/);
+    expect(styles).toMatch(/\[data-slide-media\]::after/);
+  });
+
   it('al hacer clic en la imagen se pausa, y otro clic la reanuda', async () => {
     const { root, active, screen } = await setup();
     const current = root.querySelector<HTMLElement>(

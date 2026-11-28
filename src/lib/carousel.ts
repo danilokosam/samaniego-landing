@@ -46,6 +46,8 @@ export interface CarouselController {
   prev(): void;
   pause(): void;
   play(): void;
+  /** Visible en pantalla o no: fuera de pantalla (o con la pestaña oculta) el autoplay se detiene. */
+  setVisible(visible: boolean): void;
   destroy(): void;
 }
 
@@ -64,6 +66,9 @@ export function initCarousel(root: HTMLElement, options: CarouselOptions = {}): 
   let active = 0;
   let paused = reducedMotion;
   let timer: ReturnType<typeof setInterval> | undefined;
+  /** El autoplay solo corre si el carrusel está en pantalla y la pestaña visible. */
+  let inView = true;
+  let pageVisible = true;
 
   function render(): void {
     slides.forEach((slide, index) => {
@@ -91,7 +96,8 @@ export function initCarousel(root: HTMLElement, options: CarouselOptions = {}): 
 
   function restartTimer(): void {
     if (timer) globalThis.clearInterval(timer);
-    timer = paused ? undefined : globalThis.setInterval(() => goTo(active + 1), interval);
+    const running = !paused && inView && pageVisible;
+    timer = running ? globalThis.setInterval(() => goTo(active + 1), interval) : undefined;
   }
 
   function goTo(index: number): void {
@@ -126,10 +132,33 @@ export function initCarousel(root: HTMLElement, options: CarouselOptions = {}): 
       restartTimer();
       render();
     },
+    setVisible(visible) {
+      if (inView === visible) return;
+      inView = visible;
+      restartTimer();
+    },
     destroy() {
       if (timer) globalThis.clearInterval(timer);
+      observer?.disconnect();
+      root.ownerDocument.removeEventListener('visibilitychange', onPageVisibility);
     },
   };
+
+  /* ── Pausa automática fuera de pantalla (evita trabajo y lag mientras no se ve) ── */
+  const observer =
+    'IntersectionObserver' in win
+      ? new win.IntersectionObserver((entries) => {
+          const entry = entries[entries.length - 1];
+          if (entry) controller.setVisible(entry.isIntersecting);
+        })
+      : undefined;
+  observer?.observe(root);
+
+  function onPageVisibility(): void {
+    pageVisible = root.ownerDocument.visibilityState !== 'hidden';
+    restartTimer();
+  }
+  root.ownerDocument.addEventListener('visibilitychange', onPageVisibility);
 
   /* ── Controles ─────────────────────────────────────────────────── */
   root.querySelector('[data-carousel-prev]')?.addEventListener('click', () => controller.prev());

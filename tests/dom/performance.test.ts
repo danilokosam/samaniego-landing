@@ -36,6 +36,16 @@ describe('Rendimiento — carga diferida', () => {
     }
   });
 
+  it('la capa con parallax queda en la GPU (will-change) para no repintar la foto al volver arriba', async () => {
+    const { document } = await renderAstro(SceneBackground, { props: { parallax: 0.05 } });
+    expect(document.querySelector('[data-parallax]')!.classList).toContain('will-change-transform');
+  });
+
+  it('sin parallax no se reserva capa extra', async () => {
+    const { document } = await renderAstro(SceneBackground, { props: { parallax: 0 } });
+    expect(document.querySelector('.will-change-transform')).toBeNull();
+  });
+
   it('las fuentes principales se precargan', async () => {
     const { document } = await renderAstro(Home);
     const preloads = Array.from(document.querySelectorAll('link[rel="preload"][as="font"]'));

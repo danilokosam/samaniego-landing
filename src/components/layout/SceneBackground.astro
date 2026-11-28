@@ -31,8 +31,12 @@ const {
 ---
 
 <div class:list={['pointer-events-none absolute inset-0 overflow-hidden', className]}>
+  <!-- Con parallax, will-change mantiene la foto en su propia capa de GPU: moverla no obliga a repintarla. -->
   <div
-    class="absolute -inset-x-0 -top-[4%] -bottom-[10%]"
+    class:list={[
+      'absolute -inset-x-0 -top-[4%] -bottom-[10%]',
+      parallax > 0 && 'will-change-transform',
+    ]}
     data-parallax={parallax > 0 ? parallax : undefined}
   >
     {image ? (

@@ -63,6 +63,9 @@ a 0.15 s y hasta 12 hijos. Para las de scroll, `reveal.ts` además fija `--revea
 | `slide-right` | opacidad 0, x −24px     |
 | `scale-in`    | opacidad 0, escala 0.96 |
 
+Parallax: la capa `data-parallax` lleva `will-change-transform` (en `SceneBackground`) para que GSAP la mueva
+en la GPU sin repintar la foto; sin ello, volver arriba rápido provocaba frames de ~200 ms.
+
 (`blur-in` se eliminó: animar `filter: blur` sobre textos grandes repinta cada frame y causaba lag al iniciar.)
 
 Para añadir uno: nueva clave en `presets.ts` (tipado en `PresetName`) **y** su regla
