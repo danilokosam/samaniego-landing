@@ -38,7 +38,7 @@ Los iconos se registran en `src/lib/icons.ts` (Lucide). Para usar uno nuevo:
 | `BrandMark`       | Logo (símbolo dorado + nombre en serif). `href`.                                                                                                                                 |
 | `SiteHeader`      | Marca + nav por iconos + menú (popover nativo). `activeHref` marca la sección actual. Por debajo de `lg` la nav pasa a 2ª fila con scroll.                                       |
 | `NavItem`         | `label`, `href`, `icon`, `active`. Estado activo vía `data-active` (fondo azul, borde, glow).                                                                                    |
-| `SceneBackground` | `image?` (por defecto la de `src/config/hero.ts`), `alt`, `parallax`. Foto con filtro oscuro o, sin foto, `DuskScene`. Incluye scrims.                                           |
+| `SceneBackground` | `image?` (por defecto la de `src/config/hero.ts`), `alt`, `parallax`. Foto con filtro oscuro o, sin foto, `SamaniegoScene`. Incluye scrims.                                      |
 | `SiteFooter`      | Marca, `footerLinks`, copyright.                                                                                                                                                 |
 | `MobileCta`       | `label`, `href`, `description`, `watch`, `hideWhen` (selectores). CTA fijo < lg que aparece al pasar `watch` y se oculta si `hideWhen` es visible; `inert` mientras está oculto. |
 
@@ -76,9 +76,9 @@ La página (`src/pages/index.astro`) solo compone secciones y les pasa datos de 
 
 Ilustraciones SVG decorativas generadas en build (cero JS).
 
-| Componente  | Descripción                                                                        |
-| ----------- | ---------------------------------------------------------------------------------- |
-| `DuskScene` | Pueblo de montaña al anochecer (respaldo del hero). `seed` cambia la distribución. |
+| Componente       | Descripción                                                                                                                                                            |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `SamaniegoScene` | Ilustración original y animada de Samaniego (parroquia, parque, estadio, montañas, terrazas, carretera con tráfico). Determinista; animaciones off con reduced motion. |
 
 ## Configuración — `src/config/site.ts`
 

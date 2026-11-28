@@ -3,13 +3,13 @@
  * Escena inmersiva de fondo (capa de profundidad 0).
  * - Foto: la prop `image` o, por defecto, la de src/assets/images/hero.* (src/config/hero.ts),
  *   con filtro oscuro para que el texto siga siendo legible.
- * - Sin foto: ilustración SVG procedural (DuskScene).
+ * - Sin foto: ilustración original animada de Samaniego (SamaniegoScene).
  * Añade scrims (gradientes oscuros) solo donde va texto, y un parallax sutil.
  *
  *   <SceneBackground image={heroImg} alt="Vista del pueblo al anochecer" />
  */
 import { Image } from 'astro:assets';
-import DuskScene from '@components/art/DuskScene.astro';
+import SamaniegoScene from '@components/art/SamaniegoScene.astro';
 import { heroAlt, heroImage } from '@config/hero';
 
 interface Props {
@@ -45,7 +45,7 @@ const {
         class="size-full object-cover brightness-[0.55] saturate-[0.85]"
       />
     ) : (
-      <DuskScene />
+      <SamaniegoScene />
     )}
   </div>
 

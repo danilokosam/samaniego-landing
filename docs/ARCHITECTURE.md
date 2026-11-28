@@ -33,7 +33,7 @@ Gestor de dependencias y runtime: **Bun** (los scripts ejecutan Astro con `bunx 
 └── src/
     ├── assets/              # Imágenes optimizadas por astro:assets
     ├── components/
-    │   ├── art/             # Ilustraciones SVG decorativas (DuskScene…)
+    │   ├── art/             # Ilustraciones SVG originales (SamaniegoScene, MapIllustration)
     │   ├── ui/              # Primitivos reutilizables: GlassPanel, Button, Icon, Rating…
     │   ├── blocks/          # Piezas compuestas: ExperienceItem, WeatherCard, MapCard…
     │   ├── layout/          # Estructura global: SiteHeader, NavItem, SiteFooter

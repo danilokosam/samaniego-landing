@@ -22,6 +22,7 @@ Estado: ✅ hecho · 🚧 en progreso · ⏳ pendiente
 | M14 | Artículos de noticias         | ✅     | `/noticias/<slug>`, cards enlazadas, anterior/siguiente, test de enlaces rotos  |
 | M15 | Menú fijo                     | ✅     | La navegación se queda fija arriba al hacer scroll (barra glass compacta)       |
 | M16 | Experiencias sin API key      | ✅     | Reseñas de ejemplo (marcadas) ordenadas por ranking; Google queda opcional      |
+| M17 | Ilustración animada           | ✅     | Escena original de Samaniego (parroquia, parque, estadio…) con animación sutil  |
 
 ## Registro
 
@@ -164,6 +165,15 @@ Estado: ✅ hecho · 🚧 en progreso · ⏳ pendiente
   reales de `src/data/places.ts` llevan **valoraciones y reseñas de ejemplo** (`sample: true`).
 - El panel las ordena con el ranking bayesiano y muestra la nota visible "Valoraciones de ejemplo."
 - Con `PUBLIC_GOOGLE_MAPS_API_KEY` la integración con Places sigue funcionando y oculta la nota.
+
+### M17 — Ilustración animada de Samaniego ✅
+
+- Tests primero: `tests/dom/scene.test.ts` (elementos icónicos, capas animadas, determinismo, fondo por defecto).
+- `SamaniegoScene` sustituye a `DuskScene`: ilustración **original** (no derivada de fotos, sin problemas de
+  derechos) con cordillera, terrazas de cultivo, parroquia de dos torres, parque con faroles, estadio con
+  reflectores y carretera con tráfico.
+- Animaciones CSS/SMIL sutiles (estrellas, nubes, niebla, ventanas, luna, carros); con
+  `prefers-reduced-motion` se detienen y el tráfico se oculta. Imagen Open Graph regenerada.
 
 ## Próximos pasos sugeridos
 

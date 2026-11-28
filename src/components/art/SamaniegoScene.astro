@@ -1,0 +1,642 @@
+---
+/**
+ * Ilustración ORIGINAL y animada de Samaniego al anochecer (no deriva de fotografías).
+ * Elementos icónicos del municipio (ubicaciones de referencia: OpenStreetMap):
+ *   - montañas andinas y laderas con cultivos en terrazas
+ *   - la parroquia (fachada colonial con dos torres, iluminada)
+ *   - el parque principal (árboles y faroles)
+ *   - el estadio municipal (reflectores)
+ *   - la carretera de acceso con tráfico
+ *
+ * Se genera en build con un RNG determinista (mismo resultado siempre, cero JS en cliente).
+ * Animaciones CSS/SMIL sutiles; con prefers-reduced-motion se detienen y el tráfico se oculta.
+ */
+
+interface Props {
+  class?: string;
+  seed?: number;
+}
+
+const { class: className, seed = 11 } = Astro.props;
+
+/* ── Utilidades ─────────────────────────────────────────────────────── */
+function rng(a: number) {
+  return () => {
+    a |= 0;
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+const rand = rng(seed);
+const between = (min: number, max: number) => min + rand() * (max - min);
+const pick = <T,>(items: readonly T[]) => items[Math.floor(rand() * items.length)]!;
+const r1 = (n: number) => Math.round(n * 10) / 10;
+
+const W = 1600;
+const H = 1000;
+
+/** Perfil de cordillera orgánico (suma de senos) como path cerrado hasta el suelo. */
+function ridge(baseY: number, amps: [number, number, number], phase: number, step = 20): string {
+  const points: string[] = [];
+  for (let x = -20; x <= W + 20; x += step) {
+    const y =
+      baseY -
+      amps[0] * Math.sin(x / 260 + phase) -
+      amps[1] * Math.sin(x / 97 + phase * 2.1) -
+      amps[2] * Math.abs(Math.sin(x / 41 + phase * 0.7));
+    points.push(`${x === -20 ? 'M' : 'L'}${x} ${r1(y)}`);
+  }
+  return `${points.join(' ')} L${W + 20} ${H} L-20 ${H}Z`;
+}
+
+/* ── Cielo ──────────────────────────────────────────────────────────── */
+const stars = Array.from({ length: 95 }, (_, i) => ({
+  x: r1(between(0, W)),
+  y: r1(between(0, H * 0.45)),
+  r: r1(between(0.5, 1.5)),
+  o: r1(between(0.2, 0.7)),
+  twinkle: i % 3 === 0,
+  delay: r1(between(0, 6)),
+  duration: r1(between(3, 7)),
+}));
+
+/* ── Colina del pueblo ──────────────────────────────────────────────── */
+const hillY = (x: number) =>
+  655 - 55 * Math.sin((x / W) * Math.PI * 1.05 + 0.25) - 18 * Math.sin(x / 150);
+const hillPath = `M-20 ${H} ${Array.from({ length: 42 }, (_, i) => {
+  const x = -20 + (i * (W + 40)) / 41;
+  return `L${r1(x)} ${r1(hillY(x))}`;
+}).join(' ')} L${W + 20} ${H}Z`;
+
+/* ── Terrazas de cultivo (laderas izquierda y derecha) ──────────────── */
+const terraceLines = (cx: number, top: number, width: number, rows: number) =>
+  Array.from({ length: rows }, (_, i) => {
+    const y = top + i * 16;
+    const half = (width / 2) * (0.45 + (i / rows) * 0.55);
+    return `M${r1(cx - half)} ${r1(y + 10)} Q${cx} ${r1(y - 8)} ${r1(cx + half)} ${r1(y + 10)}`;
+  });
+const terracesLeft = terraceLines(230, 610, 560, 9);
+const terracesRight = terraceLines(1400, 620, 520, 8);
+
+/* ── Casas ──────────────────────────────────────────────────────────── */
+interface House {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  roof: number;
+  wall: string;
+  windows: { x: number; y: number; flicker?: string; delay?: number }[];
+}
+const CHURCH_X = 800;
+const PLAZA = { from: 700, to: 900 };
+const houses: House[] = [];
+for (let x = 250; x < 1360;) {
+  const center = 1 - Math.abs(x - CHURCH_X) / 600;
+  const w = between(30, 58);
+  // Hueco para la plaza y la parroquia.
+  if (x + w > PLAZA.from - 10 && x < PLAZA.to + 10) {
+    x = PLAZA.to + 14;
+    continue;
+  }
+  const h = between(26, 44) + Math.max(0, center) * 28;
+  const base = hillY(x + w / 2) + between(-4, 8);
+  const windows: House['windows'] = [];
+  const cols = Math.max(1, Math.floor(w / 15));
+  const rows = Math.max(1, Math.floor(h / 16));
+  for (let c = 0; c < cols; c++) {
+    for (let r = 0; r < rows; r++) {
+      if (rand() < 0.5 + Math.max(0, center) * 0.2) {
+        const roll = rand();
+        windows.push({
+          x: r1(x + 6 + c * ((w - 10) / cols)),
+          y: r1(base - h + 8 + r * ((h - 12) / rows)),
+          flicker: roll < 0.06 ? 'scene-flicker-a' : roll < 0.12 ? 'scene-flicker-b' : undefined,
+          delay: r1(between(0, 8)),
+        });
+      }
+    }
+  }
+  houses.push({
+    x: r1(x),
+    y: r1(base - h),
+    w: r1(w),
+    h: r1(h),
+    roof: r1(between(9, 15)),
+    wall: pick(['#202f45', '#25354d', '#1c2a3e', '#2a3b55']),
+    windows,
+  });
+  x += w + between(-4, 8) + (1 - Math.max(0, center)) * between(0, 34);
+}
+const windows = houses.flatMap((house) => house.windows);
+
+/* ── Parroquia ──────────────────────────────────────────────────────── */
+const churchBase = r1(hillY(CHURCH_X) - 4);
+const cb = churchBase;
+
+/* ── Parque principal (frente a la parroquia) ───────────────────────── */
+const plazaY = r1(cb + 18);
+const plazaTrees = [712, 742, 858, 888, 774, 826].map((x, i) => ({
+  x,
+  y: plazaY + (i > 3 ? 14 : 4),
+  r: i > 3 ? 13 : 17,
+}));
+const plazaLamps = [726, 762, 838, 874];
+
+/* ── Estadio ────────────────────────────────────────────────────────── */
+const stadium = { x: 1095, y: r1(hillY(1095) + 92) };
+
+/* ── Carretera de acceso ────────────────────────────────────────────── */
+const roadPath = `M-40 ${H - 40} C 180 930, 300 860, 470 836 S 690 770, 760 ${r1(cb + 40)}`;
+
+/* ── Primer plano ───────────────────────────────────────────────────── */
+const foregroundTrees = Array.from({ length: 14 }, () => ({
+  x: r1(pick([between(0, 380), between(1180, W)])),
+  y: r1(between(860, 930)),
+  s: r1(between(0.7, 1.4)),
+}));
+const fireflies = Array.from({ length: 16 }, () => ({
+  x: r1(between(80, W - 80)),
+  y: r1(between(820, 960)),
+  delay: r1(between(0, 5)),
+}));
+---
+
+<svg
+  viewBox={`0 0 ${W} ${H}`}
+  preserveAspectRatio="xMidYMid slice"
+  class:list={['samaniego-scene size-full', className]}
+  aria-hidden="true"
+  focusable="false"
+>
+  <defs>
+    <linearGradient id="sc-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b1523"></stop>
+      <stop offset="0.38" stop-color="#1a2940"></stop>
+      <stop offset="0.6" stop-color="#33435e"></stop>
+      <stop offset="0.74" stop-color="#6f5f6c"></stop>
+      <stop offset="0.86" stop-color="#9b765d"></stop>
+    </linearGradient>
+    <radialGradient id="sc-moon" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#f6e8c8" stop-opacity="0.9"></stop>
+      <stop offset="0.22" stop-color="#e8c06e" stop-opacity="0.22"></stop>
+      <stop offset="1" stop-color="#e8c06e" stop-opacity="0"></stop>
+    </radialGradient>
+    <radialGradient id="sc-town-glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#d6a75e" stop-opacity="0.38"></stop>
+      <stop offset="1" stop-color="#d6a75e" stop-opacity="0"></stop>
+    </radialGradient>
+    <radialGradient id="sc-flood" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#e4eeff" stop-opacity="0.55"></stop>
+      <stop offset="1" stop-color="#e4eeff" stop-opacity="0"></stop>
+    </radialGradient>
+    <linearGradient id="sc-facade" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#e8c06e" stop-opacity="0.38"></stop>
+      <stop offset="0.7" stop-color="#e8c06e" stop-opacity="0.06"></stop>
+    </linearGradient>
+    <linearGradient id="sc-haze" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9aa8bf" stop-opacity="0"></stop>
+      <stop offset="1" stop-color="#9aa8bf" stop-opacity="0.16"></stop>
+    </linearGradient>
+    <filter id="sc-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3"></feGaussianBlur>
+    </filter>
+    <filter id="sc-soft" x="-30%" y="-80%" width="160%" height="260%">
+      <feGaussianBlur stdDeviation="26"></feGaussianBlur>
+    </filter>
+    <clipPath id="sc-left-hill">
+      <path d="M-20 1000 L-20 600 C 120 560, 300 570, 520 640 L 560 1000Z"></path>
+    </clipPath>
+    <clipPath id="sc-right-hill">
+      <path d="M1120 1000 L1150 650 C 1300 590, 1480 580, 1620 610 L1620 1000Z"></path>
+    </clipPath>
+  </defs>
+
+  <!-- Cielo -->
+  <rect width={W} height={H} fill="url(#sc-sky)"></rect>
+  <g fill="#f4f3f0">
+    {stars.map((s) => (
+      <circle
+        cx={s.x}
+        cy={s.y}
+        r={s.r}
+        opacity={s.o}
+        class={s.twinkle ? 'scene-twinkle' : undefined}
+        style={
+          s.twinkle ? `animation-delay:${s.delay}s;animation-duration:${s.duration}s` : undefined
+        }
+      />
+    ))}
+  </g>
+
+  <!-- Luna -->
+  <g class="scene-moon">
+    <circle cx="1270" cy="165" r="130" fill="url(#sc-moon)"></circle>
+    <circle cx="1270" cy="165" r="24" fill="#f6ecd6" opacity="0.94"></circle>
+  </g>
+
+  <!-- Nubes a la deriva -->
+  <g filter="url(#sc-soft)" fill="#c9d3e2">
+    <ellipse class="scene-drift" cx="420" cy="230" rx="260" ry="34" opacity="0.08"></ellipse>
+    <ellipse
+      class="scene-drift scene-drift-slow"
+      cx="1050"
+      cy="300"
+      rx="320"
+      ry="40"
+      opacity="0.07"
+    ></ellipse>
+    <ellipse class="scene-drift" cx="1450" cy="120" rx="220" ry="26" opacity="0.06"></ellipse>
+  </g>
+
+  <!-- Cordillera andina -->
+  <g data-landmark="montanas">
+    <path d={ridge(470, [70, 30, 22], 0.4)} fill="#2e3e58" opacity="0.88"></path>
+    <path d={ridge(520, [55, 26, 14], 1.7)} fill="#26354d"></path>
+    <rect y="420" width={W} height="240" fill="url(#sc-haze)"></rect>
+    <path d={ridge(575, [40, 18, 10], 2.9)} fill="#203047"></path>
+  </g>
+
+  <!-- Niebla del valle -->
+  <g filter="url(#sc-soft)" fill="#c9d3e2">
+    <ellipse
+      class="scene-drift scene-drift-slow"
+      cx="500"
+      cy="600"
+      rx="460"
+      ry="34"
+      opacity="0.1"
+    ></ellipse>
+    <ellipse class="scene-drift" cx="1250" cy="615" rx="420" ry="30" opacity="0.09"></ellipse>
+  </g>
+
+  <!-- Laderas con cultivos en terrazas -->
+  <g data-landmark="terrazas">
+    <path d="M-20 1000 L-20 600 C 120 560, 300 570, 520 640 L 560 1000Z" fill="#1b293d"></path>
+    <path d="M1120 1000 L1150 650 C 1300 590, 1480 580, 1620 610 L1620 1000Z" fill="#1b293d"></path>
+    <g fill="none" stroke="#33505a" stroke-width="2.5" opacity="0.9">
+      <g clip-path="url(#sc-left-hill)">
+        {terracesLeft.map((d) => (
+          <path d={d} />
+        ))}
+      </g>
+      <g clip-path="url(#sc-right-hill)">
+        {terracesRight.map((d) => (
+          <path d={d} />
+        ))}
+      </g>
+    </g>
+  </g>
+
+  <!-- Resplandor cálido del pueblo -->
+  <ellipse cx="800" cy="620" rx="640" ry="180" fill="url(#sc-town-glow)"></ellipse>
+
+  <!-- Colina del casco urbano -->
+  <path d={hillPath} fill="#172338"></path>
+
+  <!-- Casas -->
+  <g>
+    {houses.map((h) => (
+      <g>
+        <rect x={h.x} y={h.y} width={h.w} height={h.h + 14} fill={h.wall} />
+        <path
+          d={`M${h.x - 4} ${h.y} L${r1(h.x + h.w / 2)} ${r1(h.y - h.roof)} L${r1(h.x + h.w + 4)} ${h.y}Z`}
+          fill="#4a2f2b"
+        />
+        <path
+          d={`M${h.x - 4} ${h.y} L${r1(h.x + h.w + 4)} ${h.y}`}
+          stroke="#6b4436"
+          stroke-width="2"
+        />
+      </g>
+    ))}
+  </g>
+
+  <!-- Ventanas iluminadas (halo + núcleo; algunas parpadean) -->
+  <g fill="#e8b66a" filter="url(#sc-glow)" opacity="0.75">
+    {windows.map((w) => (
+      <rect x={w.x - 1} y={w.y - 1} width="7" height="8.5" />
+    ))}
+  </g>
+  <g fill="#f6d79a">
+    {windows.map((w) => (
+      <rect
+        x={w.x}
+        y={w.y}
+        width="5"
+        height="6.5"
+        class={w.flicker}
+        style={w.flicker ? `animation-delay:${w.delay}s` : undefined}
+      />
+    ))}
+  </g>
+
+  <!-- Parroquia: fachada colonial con dos torres -->
+  <g
+    data-landmark="parroquia"
+    transform={`translate(${CHURCH_X} ${cb}) scale(0.74) translate(${-CHURCH_X} ${-cb})`}
+  >
+    <!-- Nave -->
+    <rect x={CHURCH_X - 62} y={cb - 92} width="124" height="104" fill="#25354f"></rect>
+    <rect x={CHURCH_X - 62} y={cb - 92} width="124" height="104" fill="url(#sc-facade)"></rect>
+    <path
+      d={`M${CHURCH_X - 66} ${cb - 92} L${CHURCH_X} ${cb - 132} L${CHURCH_X + 66} ${cb - 92}Z`}
+      fill="#2b3c58"
+    ></path>
+    <path
+      d={`M${CHURCH_X - 66} ${cb - 92} L${CHURCH_X} ${cb - 132} L${CHURCH_X + 66} ${cb - 92}`}
+      fill="none"
+      stroke="#e8c06e"
+      stroke-opacity="0.35"
+      stroke-width="2"
+    ></path>
+    <!-- Torres -->
+    {[-1, 1].map((side) => {
+      const tx = CHURCH_X + side * 74;
+      return (
+        <g>
+          <rect x={tx - 20} y={cb - 168} width="40" height="180" fill="#2a3b57" />
+          <rect x={tx - 20} y={cb - 168} width="40" height="180" fill="url(#sc-facade)" />
+          <rect x={tx - 24} y={cb - 172} width="48" height="8" fill="#334764" />
+          <path
+            d={`M${tx - 9} ${cb - 128} v-16 a9 9 0 0 1 18 0 v16Z`}
+            fill="#e8c06e"
+            opacity="0.85"
+            class="scene-flicker-c"
+          />
+          <path
+            d={`M${tx - 22} ${cb - 172} Q${tx} ${cb - 214} ${tx + 22} ${cb - 172}Z`}
+            fill="#3a4b68"
+          />
+          <path
+            d={`M${tx} ${cb - 206} v-20 M${tx - 7} ${cb - 218} h14`}
+            stroke="#e8c06e"
+            stroke-width="2.5"
+            stroke-linecap="round"
+          />
+        </g>
+      );
+    })}
+    <!-- Rosetón y portada -->
+    <circle cx={CHURCH_X} cy={cb - 64} r="13" fill="#f2cf86" opacity="0.9"></circle>
+    <circle
+      cx={CHURCH_X}
+      cy={cb - 64}
+      r="22"
+      fill="#e8c06e"
+      opacity="0.18"
+      filter="url(#sc-glow)"
+    ></circle>
+    <path
+      d={`M${CHURCH_X - 15} ${cb + 12} V${cb - 22} a15 15 0 0 1 30 0 V${cb + 12}Z`}
+      fill="#d6a75e"
+    ></path>
+    <path
+      d={`M${CHURCH_X - 15} ${cb + 12} V${cb - 22} a15 15 0 0 1 30 0 V${cb + 12}Z`}
+      fill="#f2cf86"
+      opacity="0.4"
+      filter="url(#sc-glow)"
+    ></path>
+  </g>
+
+  <!-- Parque principal -->
+  <g data-landmark="parque">
+    <path
+      d={`M${PLAZA.from - 20} ${plazaY + 34} L${PLAZA.from + 10} ${plazaY - 4} L${PLAZA.to - 10} ${plazaY - 4} L${PLAZA.to + 20} ${plazaY + 34}Z`}
+      fill="#1d2b40"
+    ></path>
+    <path
+      d={`M${PLAZA.from + 10} ${plazaY - 4} L${PLAZA.to - 10} ${plazaY - 4}`}
+      stroke="#e8c06e"
+      stroke-opacity="0.25"
+      stroke-width="2"
+    ></path>
+    {plazaLamps.map((x) => (
+      <g>
+        <circle
+          cx={x}
+          cy={plazaY - 6}
+          r="14"
+          fill="#e8c06e"
+          opacity="0.18"
+          filter="url(#sc-glow)"
+        />
+        <path d={`M${x} ${plazaY + 18} V${plazaY - 4}`} stroke="#3a4b68" stroke-width="2" />
+        <circle cx={x} cy={plazaY - 6} r="3.2" fill="#f6d79a" />
+      </g>
+    ))}
+    {plazaTrees.map((t) => (
+      <g>
+        <rect x={t.x - 2} y={t.y} width="4" height="16" fill="#2b2420" />
+        <circle cx={t.x} cy={t.y - 4} r={t.r} fill="#1a3532" />
+        <circle cx={t.x - t.r * 0.35} cy={t.y - t.r * 0.55} r={t.r * 0.55} fill="#224440" />
+      </g>
+    ))}
+  </g>
+
+  <!-- Estadio municipal -->
+  <g data-landmark="estadio">
+    <ellipse cx={stadium.x} cy={stadium.y} rx="120" ry="34" fill="url(#sc-flood)"></ellipse>
+    <ellipse cx={stadium.x} cy={stadium.y} rx="84" ry="20" fill="#1e4a3a"></ellipse>
+    <ellipse
+      cx={stadium.x}
+      cy={stadium.y}
+      rx="84"
+      ry="20"
+      fill="none"
+      stroke="#2a3b55"
+      stroke-width="5"
+    ></ellipse>
+    <path
+      d={`M${stadium.x} ${stadium.y - 18} V${stadium.y + 18}`}
+      stroke="#d9e6f5"
+      stroke-opacity="0.35"
+    ></path>
+    <ellipse
+      cx={stadium.x}
+      cy={stadium.y}
+      rx="9"
+      ry="3.5"
+      fill="none"
+      stroke="#d9e6f5"
+      stroke-opacity="0.35"
+    ></ellipse>
+    {[-96, -40, 40, 96].map((dx) => (
+      <g>
+        <path
+          d={`M${stadium.x + dx} ${stadium.y - 6} V${stadium.y - 60}`}
+          stroke="#3a4b68"
+          stroke-width="2"
+        />
+        <rect
+          x={stadium.x + dx - 7}
+          y={stadium.y - 66}
+          width="14"
+          height="6"
+          rx="1.5"
+          fill="#eaf2ff"
+        />
+        <circle
+          cx={stadium.x + dx}
+          cy={stadium.y - 63}
+          r="16"
+          fill="#eaf2ff"
+          opacity="0.22"
+          filter="url(#sc-glow)"
+        />
+      </g>
+    ))}
+  </g>
+
+  <!-- Carretera de acceso con tráfico -->
+  <g data-landmark="carretera">
+    <path d={roadPath} fill="none" stroke="#273246" stroke-width="12" stroke-linecap="round"></path>
+    <path
+      d={roadPath}
+      fill="none"
+      stroke="#475673"
+      stroke-width="1.5"
+      stroke-dasharray="10 12"
+    ></path>
+    <g class="scene-car">
+      <circle r="3.4" fill="#fff4d6"></circle>
+      <circle r="10" fill="#fff4d6" opacity="0.22" filter="url(#sc-glow)"></circle>
+      <animateMotion
+        dur="16s"
+        repeatCount="indefinite"
+        path={roadPath}
+        rotate="auto"
+      ></animateMotion>
+    </g>
+    <g class="scene-car">
+      <circle r="3" fill="#ff6a5a"></circle>
+      <circle r="9" fill="#ff6a5a" opacity="0.2" filter="url(#sc-glow)"></circle>
+      <animateMotion
+        dur="21s"
+        begin="-7s"
+        repeatCount="indefinite"
+        path={roadPath}
+        keyPoints="1;0"
+        keyTimes="0;1"
+        calcMode="linear"
+      ></animateMotion>
+    </g>
+  </g>
+
+  <!-- Primer plano -->
+  <path
+    d="M-20 1000 L-20 830 C 200 790 380 850 560 820 C 760 786 900 860 1080 828 C 1260 798 1420 846 1620 812 L1620 1000Z"
+    fill="#0f1927"
+  ></path>
+  <g fill="#0c1520">
+    {foregroundTrees.map((t) => (
+      <path
+        d={`M${t.x} ${r1(t.y - 46 * t.s)} L${r1(t.x + 15 * t.s)} ${t.y} L${r1(t.x - 15 * t.s)} ${t.y}Z`}
+      />
+    ))}
+  </g>
+  <g fill="#f2cf86">
+    {fireflies.map((f) => (
+      <circle
+        cx={f.x}
+        cy={f.y}
+        r="1.6"
+        class="scene-twinkle"
+        style={`animation-delay:${f.delay}s`}
+      />
+    ))}
+  </g>
+</svg>
+
+<style>
+  .scene-twinkle {
+    animation: scene-twinkle 4s ease-in-out infinite;
+  }
+
+  .scene-drift {
+    animation: scene-drift 90s ease-in-out infinite alternate;
+  }
+
+  .scene-drift-slow {
+    animation-duration: 140s;
+  }
+
+  .scene-flicker-a {
+    animation: scene-flicker 7s steps(1, end) infinite;
+  }
+
+  .scene-flicker-b {
+    animation: scene-flicker 11s steps(1, end) infinite;
+  }
+
+  .scene-flicker-c {
+    animation: scene-glow 5s ease-in-out infinite;
+  }
+
+  .scene-moon {
+    animation: scene-glow 9s ease-in-out infinite;
+  }
+
+  @keyframes scene-twinkle {
+    0%,
+    100% {
+      opacity: 0.25;
+    }
+    50% {
+      opacity: 0.9;
+    }
+  }
+
+  @keyframes scene-drift {
+    from {
+      transform: translateX(-90px);
+    }
+    to {
+      transform: translateX(90px);
+    }
+  }
+
+  @keyframes scene-flicker {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    46% {
+      opacity: 0.25;
+    }
+    54% {
+      opacity: 1;
+    }
+    78% {
+      opacity: 0.6;
+    }
+  }
+
+  @keyframes scene-glow {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.82;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .scene-twinkle,
+    .scene-drift,
+    .scene-flicker-a,
+    .scene-flicker-b,
+    .scene-flicker-c,
+    .scene-moon {
+      animation: none;
+    }
+
+    /* SMIL no respeta la media query: el tráfico se oculta. */
+    .scene-car {
+      display: none;
+    }
+  }
+</style>

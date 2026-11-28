@@ -1,7 +1,7 @@
 /**
  * Foto del hero detectada automáticamente en src/assets/images/hero.*
  * Para añadirla: `bun run hero:prepare ruta/a/la/foto.jpg` (ver docs/HERO_PHOTO.md).
- * Sin foto, SceneBackground usa la ilustración DuskScene.
+ * Sin foto, SceneBackground usa la ilustración original animada SamaniegoScene.
  */
 import { pickHeroImage } from '@lib/hero';
 import type { PhotoCreditInfo } from '@/types';

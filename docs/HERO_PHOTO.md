@@ -1,9 +1,13 @@
 # Foto del hero
 
 La página usa automáticamente cualquier foto en `src/assets/images/hero.(avif|webp|jpg|jpeg|png)`.
-Sin foto, se muestra la ilustración `DuskScene`. El filtro oscuro se aplica **por CSS**
+Sin foto, se muestra la ilustración original animada `SamaniegoScene` (opción por defecto, sin problemas de derechos). El filtro oscuro se aplica **por CSS**
 (`brightness 55% · saturate 85%` + velo azul `bg-deep/35`), así el archivo original no se modifica
 y la intensidad se ajusta en `src/components/layout/SceneBackground.astro`.
+
+> **Sobre "animar" o redibujar fotos ajenas:** convertir una foto con copyright en dibujo o animación es una
+> obra derivada y sigue necesitando permiso del autor. Por eso la escena por defecto es una ilustración
+> original (no calcada de fotografías).
 
 ## 1. Conseguir una foto que se pueda usar
 
