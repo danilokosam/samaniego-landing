@@ -25,6 +25,8 @@ Landing page **samaniego-landing**: Astro 7 + TypeScript strict + Tailwind v4 + 
 - Commits con prefijo del milestone: `[M3] feat: add GlassPanel component`.
 - **TDD**: escribe el test antes que la implementación (`tests/unit`, `tests/dom`).
 - Antes de commitear: `bun run build` (incluye check + tests) y `bun run format:check`.
+- Cambios de rendimiento, scroll o primer pintado: verifícalos con Playwright (`bun run test:e2e`, o solo el
+  spec afectado con `bun run test:e2e:only -- <spec>`). Ver `docs/TESTING.md`.
 - `SITE_URL` (ver `.env.example`) activa canonical, OG absolutos y sitemap; no lo hardcodees.
 - Las noticias (`src/data/news.ts`) y las reseñas de `src/data/places.ts` son de ejemplo. Todo dato ficticio
   debe ir marcado (`sample: true` + nota visible); nunca lo presentes como real (clima siempre real).

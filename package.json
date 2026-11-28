@@ -14,6 +14,8 @@
     "check": "bunx --bun astro check",
     "test": "vitest run",
     "test:watch": "vitest",
+    "test:e2e": "bunx --bun astro build && playwright test",
+    "test:e2e:only": "playwright test",
     "hero:prepare": "bun scripts/prepare-hero.ts",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
@@ -31,6 +33,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@playwright/test": "^1.65.1",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/user-event": "^14.6.13",
