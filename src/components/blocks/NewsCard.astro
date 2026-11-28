@@ -35,9 +35,9 @@ const image = newsImages[slug];
   class:list={['group relative flex h-full flex-col gap-4 overflow-hidden', className]}
 >
   {image && <CardImage image={image} />}
-  <div class="flex items-center justify-between gap-3">
+  <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
     <p class="eyebrow inline-flex items-center gap-2 text-accent">
-      <span class="flex size-8 items-center justify-center rounded-[0.625rem] border border-line-subtle bg-glass-light">
+      <span class="flex size-8 shrink-0 items-center justify-center rounded-[0.625rem] border border-line-subtle bg-glass-light">
         <Icon name={NEWS_CATEGORY_ICONS[category]} size={16} />
       </span>
       {category}

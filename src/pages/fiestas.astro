@@ -42,13 +42,13 @@ import { festivities } from '@data/festivities';
           />
         )}
         <div class="space-y-5">
-          <div class="flex items-center gap-3">
-            <span class="flex size-12 items-center justify-center rounded-card border border-line-subtle bg-glass-light text-accent">
+          <div class="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-4">
+            <span class="flex size-12 shrink-0 items-center justify-center rounded-card border border-line-subtle bg-glass-light text-accent">
               <Icon name={festivity.icon} size={24} />
             </span>
             <h2
               id={`${festivity.slug}-titulo`}
-              class="font-display text-[clamp(1.875rem,3vw,2.5rem)] leading-tight text-ink"
+              class="font-display text-[clamp(1.75rem,5.5vw,2.5rem)] leading-[1.1] tracking-[-0.01em] text-balance text-ink"
             >
               {festivity.name}
             </h2>

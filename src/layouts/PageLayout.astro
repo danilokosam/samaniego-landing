@@ -42,6 +42,12 @@ const {
   back,
   ...seo
 } = Astro.props;
+
+/** Títulos largos (p. ej. de noticias) usan una escala más contenida para no ocupar media pantalla en móvil. */
+const headingClass =
+  heading.length > 32
+    ? 'text-[clamp(2rem,4.8vw,3.5rem)] leading-[1.08] tracking-[-0.015em]'
+    : 'text-display';
 ---
 
 <BaseLayout {...seo}>
@@ -59,7 +65,10 @@ const {
             </div>
           )}
           <h1
-            class="font-display text-display text-ink [text-shadow:0_2px_24px_rgb(0_0_0/0.35)]"
+            class:list={[
+              'font-display text-balance text-ink [text-shadow:0_2px_24px_rgb(0_0_0/0.35)]',
+              headingClass,
+            ]}
             style={headingTransition ? `view-transition-name: ${headingTransition}` : undefined}
             data-animate={headingTransition ? undefined : 'blur-in'}
             data-animate-trigger={headingTransition ? undefined : 'load'}

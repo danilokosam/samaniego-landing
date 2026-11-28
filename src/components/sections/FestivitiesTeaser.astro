@@ -64,23 +64,23 @@ const { items, class: className } = Astro.props;
               bleed="-mx-5 -mt-5 md:-mx-6 md:-mt-6"
             />
           )}
-          <div class="flex items-center justify-between gap-3">
-            <span class="flex size-11 items-center justify-center rounded-card border border-line-subtle bg-glass-light text-accent">
+          <div class="flex items-center gap-3.5">
+            <span class="flex size-11 shrink-0 items-center justify-center rounded-card border border-line-subtle bg-glass-light text-accent">
               <Icon name={festivity.icon} size={22} />
             </span>
-            <p class="inline-flex items-center gap-1.5 text-meta text-ink-muted">
-              <Icon name="calendar-days" size={14} class="text-accent" />
-              {festivity.period}
-            </p>
+            <h3 class="min-w-0 font-display text-[clamp(1.375rem,4.5vw,1.75rem)] leading-[1.15] text-balance text-ink">
+              <a
+                href={`/fiestas#${festivity.slug}`}
+                class="after:absolute after:inset-0 after:rounded-[inherit]"
+              >
+                {festivity.name}
+              </a>
+            </h3>
           </div>
-          <h3 class="font-display text-[1.75rem] leading-tight text-ink">
-            <a
-              href={`/fiestas#${festivity.slug}`}
-              class="after:absolute after:inset-0 after:rounded-[inherit]"
-            >
-              {festivity.name}
-            </a>
-          </h3>
+          <p class="inline-flex items-center gap-1.5 text-meta text-ink-muted">
+            <Icon name="calendar-days" size={14} class="shrink-0 text-accent" />
+            {festivity.period}
+          </p>
           <p class="text-body text-ink-soft">{festivity.summary}</p>
         </GlassPanel>
       </li>
