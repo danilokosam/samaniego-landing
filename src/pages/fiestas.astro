@@ -33,7 +33,7 @@ import { festivities } from '@data/festivities';
       >
         <div class="space-y-5">
           <div class="flex items-center gap-3">
-            <span class="flex size-12 items-center justify-center rounded-card border border-line-subtle bg-glass-light text-gold">
+            <span class="flex size-12 items-center justify-center rounded-card border border-line-subtle bg-glass-light text-accent">
               <Icon name={festivity.icon} size={24} />
             </span>
             <h2
@@ -54,14 +54,14 @@ import { festivities } from '@data/festivities';
         <aside class="space-y-5 lg:border-l lg:border-line-subtle lg:pl-8">
           <dl class="space-y-3 text-meta">
             <div class="flex gap-2">
-              <Icon name="calendar-days" size={16} class="mt-0.5 text-gold" />
+              <Icon name="calendar-days" size={16} class="mt-0.5 text-accent" />
               <div>
                 <dt class="text-ink-muted">Cuándo</dt>
                 <dd class="font-medium text-ink">{festivity.period}</dd>
               </div>
             </div>
             <div class="flex gap-2">
-              <Icon name="map-pin" size={16} class="mt-0.5 text-gold" />
+              <Icon name="map-pin" size={16} class="mt-0.5 text-accent" />
               <div>
                 <dt class="text-ink-muted">Dónde</dt>
                 <dd class="font-medium text-ink">{festivity.place}</dd>
@@ -74,7 +74,7 @@ import { festivities } from '@data/festivities';
             <ul class="space-y-2 text-meta text-ink-soft">
               {festivity.highlights.map((item) => (
                 <li class="flex gap-2">
-                  <Icon name="sparkles" size={14} class="mt-0.5 text-gold" />
+                  <Icon name="sparkles" size={14} class="mt-0.5 text-accent" />
                   <span>{item}</span>
                 </li>
               ))}

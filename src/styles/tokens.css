@@ -3,7 +3,7 @@
  * Origen: docs/design-system.json · Referencia legible: docs/DESIGN_SYSTEM.md
  *
  * Cada variable de @theme genera utilidades de Tailwind v4:
- *   --color-gold        → bg-gold, text-gold, border-gold…
+ *   --color-accent        → bg-accent, text-accent, border-accent…
  *   --radius-panel      → rounded-panel
  *   --shadow-glass      → shadow-glass
  *   --blur-glass        → backdrop-blur-glass / blur-glass
@@ -20,21 +20,22 @@
   --color-black: #000000;
 
   /* ── Fondo ────────────────────────────────────────────────────────── */
-  --color-deep: #182332; /* background_deep */
-  --color-slate: #293747; /* background_slate */
+  --color-deep: #1a2230; /* azul noche (secciones oscuras) */
+  --color-slate: #2c3e57; /* azul crepúsculo (hero) */
 
   /* ── Texto ────────────────────────────────────────────────────────── */
-  --color-ink: #f4f3f0; /* text_primary */
-  --color-ink-soft: #d0d6de; /* text_secondary */
-  --color-ink-muted: #a7b2c0; /* text_muted */
+  --color-ink: #f5f3ef; /* texto sobre oscuro */
+  --color-ink-soft: #d6dbe3;
+  --color-ink-muted: #a3aec0;
 
   /* ── Acentos ──────────────────────────────────────────────────────── */
-  --color-gold: #d6a75e; /* accent_gold: branding, pins, énfasis cálido (con moderación) */
-  --color-blue: #3d78d8; /* accent_blue: nav activa, acciones primarias, foco */
-  --color-blue-deep: #2459b4; /* accent_blue_deep */
-  --color-blue-light: #6aa0ee; /* hover del botón primario (derivado) */
-  --color-glow: rgb(104 170 255 / 0.3); /* accent_glow */
-  --color-star: #e8c06e; /* star_rating */
+  --color-accent: #e8836b; /* coral (nube/neón de la referencia): marca, pins, énfasis cálido */
+  --color-accent-soft: #f2a28f;
+  --color-blue: #6d8fc0; /* azul periwinkle: nav activa, foco */
+  --color-blue-deep: #3f5f8e;
+  --color-blue-light: #9db4d8;
+  --color-glow: rgb(176 196 228 / 0.28);
+  --color-star: #f0b48f; /* valoraciones */
 
   /* ── Superficies glass ────────────────────────────────────────────── */
   --color-glass: rgb(35 48 64 / 0.48); /* surface_glass */
@@ -44,9 +45,15 @@
   --color-line-subtle: rgb(255 255 255 / 0.1); /* border_glass_subtle */
   --color-line-bright: rgb(255 255 255 / 0.32); /* borde en hover (derivado) */
 
+  /* ── Secciones claras (papel) ─────────────────────────────────────── */
+  --color-paper: #ecebe7; /* fondo claro cálido */
+  --color-paper-line: rgb(27 34 48 / 0.14);
+  --color-ink-dark: #1b2230; /* texto sobre papel */
+  --color-ink-dark-muted: #4b5566;
+
   /* ── Navegación activa ────────────────────────────────────────────── */
-  --color-nav-active: rgb(59 130 246 / 0.14);
-  --color-nav-active-line: rgb(130 190 255 / 0.65);
+  --color-nav-active: rgb(176 196 228 / 0.16);
+  --color-nav-active-line: rgb(196 212 236 / 0.7);
 
   /* ── Tipografía ───────────────────────────────────────────────────── */
   --font-display: 'Playfair Display Variable', 'Playfair Display', Georgia, serif;
@@ -92,9 +99,9 @@
   /* ── Sombras ──────────────────────────────────────────────────────── */
   --shadow-glass: 0 18px 48px rgb(0 0 0 / 0.22), inset 0 1px 0 rgb(255 255 255 / 0.08);
   --shadow-glass-hover: 0 24px 56px rgb(0 0 0 / 0.3), inset 0 1px 0 rgb(255 255 255 / 0.12);
-  --shadow-blue: 0 12px 30px rgb(36 89 180 / 0.28);
-  --shadow-blue-hover: 0 16px 40px rgb(36 89 180 / 0.4);
-  --shadow-glow: 0 0 22px rgb(104 170 255 / 0.22);
+  --shadow-blue: 0 12px 30px rgb(232 131 107 / 0.25);
+  --shadow-blue-hover: 0 16px 40px rgb(232 131 107 / 0.35);
+  --shadow-glow: 0 0 22px rgb(176 196 228 / 0.22);
 
   /* ── Blur (backdrop) ──────────────────────────────────────────────── */
   --blur-glass-subtle: 14px;

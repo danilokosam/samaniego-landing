@@ -29,7 +29,7 @@ const { title = 'Clima ahora', class: className, ...rest } = Astro.props;
   <div class="flex items-center justify-between gap-4">
     <!-- prettier-ignore -->
     <p class="text-[3.25rem] leading-none font-light tracking-tight text-ink"><span data-field="temperature">—</span><span class="align-top text-[1.75rem] text-ink-soft">°C</span></p>
-    <span class="text-gold">
+    <span class="text-accent">
       {WEATHER_ICONS.map((icon) => (
         <span data-weather-icon={icon} hidden={icon !== 'cloud-sun'}>
           <Icon name={icon} size={44} strokeWidth={1.25} />

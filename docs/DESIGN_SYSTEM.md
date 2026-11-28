@@ -16,6 +16,20 @@
 
 ## 2. Colores
 
+> **Paleta v2 (rediseño):** inspirada en la web de referencia (crepúsculo azul, papel cálido y coral).
+> El antiguo acento `gold` se renombró a `accent` (coral). Secciones claras: `paper` + `ink-dark`.
+>
+> | Token                         | Valor                 | Uso                                  |
+> | ----------------------------- | --------------------- | ------------------------------------ |
+> | `deep`                        | `#1a2230`             | Fondo oscuro (azul noche)            |
+> | `slate`                       | `#2c3e57`             | Azul crepúsculo                      |
+> | `paper`                       | `#ecebe7`             | Secciones claras                     |
+> | `ink-dark` / `ink-dark-muted` | `#1b2230` / `#4b5566` | Texto sobre `paper`                  |
+> | `accent` / `accent-soft`      | `#e8836b` / `#f2a28f` | Coral: marca, eyebrows, CTA primario |
+> | `blue`                        | `#6d8fc0`             | Periwinkle: nav activa, foco         |
+>
+> La tabla siguiente describe la versión inicial; los valores vigentes están en `src/styles/tokens.css`.
+
 La paleta por defecto de Tailwind está **desactivada** (`--color-*: initial`): solo existen estos colores.
 
 | Token (Tailwind)  | Valor                    | JSON                   | Uso                                             |

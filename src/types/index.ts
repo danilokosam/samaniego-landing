@@ -17,7 +17,7 @@ export interface NavItem extends Link {
 }
 
 /** Tonos de los thumbnails de respaldo (cuando no hay imagen). */
-export type ThumbnailTone = 'gold' | 'blue' | 'dusk';
+export type ThumbnailTone = 'warm' | 'blue' | 'dusk';
 
 /** Lugar destacado (Google Places en vivo o respaldo de OpenStreetMap). */
 export interface PlaceSummary {

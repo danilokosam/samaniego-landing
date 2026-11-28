@@ -62,7 +62,7 @@ const control =
             />
             <div class="scrim-bottom pointer-events-none absolute inset-x-0 bottom-0 h-1/2" />
             <div class="pointer-events-none absolute inset-x-0 bottom-0 p-5 md:p-7">
-              <p class="eyebrow hidden text-gold sm:block">{item.place}</p>
+              <p class="eyebrow hidden text-accent sm:block">{item.place}</p>
               <h3 class="mt-1 font-display text-[clamp(1.5rem,3vw,2.5rem)] leading-tight text-ink">
                 {item.title}
               </h3>
@@ -109,7 +109,7 @@ const control =
           aria-label={`Ir a la imagen ${index + 1}`}
           aria-current={index === 0 ? 'true' : undefined}
           title={item.title}
-          class="carousel-dot h-2 w-2 rounded-full bg-line transition-all duration-(--motion-slow) aria-[current=true]:w-6 aria-[current=true]:bg-gold"
+          class="carousel-dot h-2 w-2 rounded-full bg-line transition-all duration-(--motion-slow) aria-[current=true]:w-6 aria-[current=true]:bg-accent"
         />
       ))}
     </div>

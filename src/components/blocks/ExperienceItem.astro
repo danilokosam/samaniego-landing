@@ -19,7 +19,7 @@ const { name, category, icon, href, rating, reviews, review, template = false } 
 const TONE_BY_ICON: Partial<Record<IconName, ThumbnailTone>> = {
   trees: 'blue',
   camera: 'blue',
-  utensils: 'gold',
+  utensils: 'warm',
 };
 const tone = TONE_BY_ICON[icon] ?? 'dusk';
 const showRating = template || (rating !== undefined && reviews !== undefined);
