@@ -1,0 +1,11 @@
+/* Punto de entrada de estilos. Se importa una sola vez desde el layout base. */
+
+/* Fuentes variables auto-hospedadas (sin peticiones a Google Fonts). */
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/cormorant-garamond';
+
+@import 'tailwindcss';
+
+@import './tokens.css';
+@import './base.css';
+@import './utilities.css';

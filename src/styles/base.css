@@ -1,0 +1,50 @@
+/* Estilos base globales. */
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background-color: var(--color-deep);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    min-height: 100dvh;
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+  }
+
+  ::selection {
+    background-color: var(--color-blue);
+    color: var(--color-white);
+  }
+
+  /* Foco visible: contorno azul sutil con glow (accessibility.focus). */
+  :focus-visible {
+    outline: 2px solid var(--color-nav-active-line);
+    outline-offset: 3px;
+    box-shadow: var(--shadow-glow);
+  }
+
+  img,
+  svg,
+  video {
+    display: block;
+    max-width: 100%;
+  }
+}
+
+/* Respeta prefers-reduced-motion en transiciones CSS (GSAP lo gestiona en src/lib/animations). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,319 @@
+{
+  "design_system_name": "Premium 3D Travel Explorer — Glassmorphism",
+  "version": "1.0.0",
+  "purpose": "Visual reference extracted from the provided travel dashboard concept image. Use this as a style and UI direction when implementing a web page; it is not a requirement to reproduce the exact content.",
+  "design_philosophy": {
+    "keywords": [
+      "premium",
+      "immersive",
+      "cinematic",
+      "travel",
+      "3D miniature",
+      "glassmorphism",
+      "editorial",
+      "modern"
+    ],
+    "description": "A cinematic destination experience layered over a richly detailed cityscape, with translucent floating panels, understated typography, subtle glowing accents, and a refined dark atmosphere.",
+    "priorities": [
+      "The destination imagery is the visual centerpiece.",
+      "UI panels should feel floating and translucent, not like solid dashboard blocks.",
+      "Keep text legible against busy imagery using gradients, blur, and subtle contrast.",
+      "Use restrained accent lighting and color; avoid excessive neon.",
+      "Create depth through layers, shadows, blur, scale, and perspective."
+    ]
+  },
+  "layout": {
+    "canvas": {
+      "reference_aspect_ratio": "approximately 2:3 portrait",
+      "background": "dark slate blue-gray environment",
+      "container": "large rounded rectangular floating interface/frame with generous internal padding",
+      "desktop_adaptation": "Use a wide immersive layout where destination artwork occupies most of the viewport, with floating content panels around it.",
+      "mobile_adaptation": "Stack navigation and content panels, preserve the immersive destination image, and avoid overlapping essential text."
+    },
+    "composition": {
+      "primary_visual": "Large, detailed 3D/isometric destination scene extending behind the UI and dominating the canvas.",
+      "top_navigation": "Brand/logo on the left; centered or horizontally aligned icon navigation; profile and menu controls on the right.",
+      "hero_content": "Destination label, large serif title, location indicator, and short description positioned in an open area of the scene.",
+      "left_floating_panel": "A glass card with a list of featured experiences, thumbnail images, titles, and ratings.",
+      "right_floating_panels": "Compact weather card and map preview card stacked vertically.",
+      "bottom_action_bar": "Floating cards/actions along the bottom, including hotel and restaurant shortcuts, a prominent primary trip-planning action, and saved places.",
+      "balance": "Panels should frame the main city scene while preserving its visibility."
+    },
+    "spacing": {
+      "scale_px": [4, 8, 12, 16, 24, 32, 48, 64],
+      "outer_padding": "clamp(20px, 4vw, 48px)",
+      "panel_padding": "16px to 24px",
+      "section_spacing": "24px to 32px",
+      "compact_spacing": "8px to 12px"
+    }
+  },
+  "colors": {
+    "palette": {
+      "background_deep": "#182332",
+      "background_slate": "#293747",
+      "surface_glass": "rgba(35, 48, 64, 0.48)",
+      "surface_glass_strong": "rgba(30, 43, 58, 0.66)",
+      "surface_glass_light": "rgba(255, 255, 255, 0.07)",
+      "border_glass": "rgba(255, 255, 255, 0.20)",
+      "border_glass_subtle": "rgba(255, 255, 255, 0.10)",
+      "text_primary": "#F4F3F0",
+      "text_secondary": "#D0D6DE",
+      "text_muted": "#A7B2C0",
+      "accent_gold": "#D6A75E",
+      "accent_blue": "#3D78D8",
+      "accent_blue_deep": "#2459B4",
+      "accent_glow": "rgba(104, 170, 255, 0.30)",
+      "star_rating": "#E8C06E"
+    },
+    "usage": {
+      "gold": "Use sparingly for branding, map pins, decorative highlights, and warm emphasis.",
+      "blue": "Use for active navigation, primary actions, focus states, and route/map highlights.",
+      "neutral_text": "Use white and cool gray for interface copy.",
+      "background": "Keep the surrounding environment dark enough for glass surfaces to read clearly."
+    }
+  },
+  "typography": {
+    "font_style": "A refined combination of editorial serif for destination titles and clean sans-serif for UI labels and body text.",
+    "suggested_fonts": {
+      "display_serif": ["Cormorant Garamond", "Playfair Display", "DM Serif Display"],
+      "ui_sans_serif": ["Inter", "Manrope", "DM Sans"]
+    },
+    "hierarchy": {
+      "destination_title": {
+        "font_family": "display_serif",
+        "font_size": "clamp(44px, 6vw, 76px)",
+        "font_weight": 400,
+        "line_height": 1.0,
+        "letter_spacing": "-0.03em"
+      },
+      "section_title": {
+        "font_family": "ui_sans_serif",
+        "font_size": "20px to 24px",
+        "font_weight": 500
+      },
+      "body": {
+        "font_family": "ui_sans_serif",
+        "font_size": "14px to 17px",
+        "font_weight": 400,
+        "line_height": 1.5
+      },
+      "metadata": {
+        "font_family": "ui_sans_serif",
+        "font_size": "12px to 14px",
+        "font_weight": 400
+      },
+      "eyebrow": {
+        "font_family": "ui_sans_serif",
+        "font_size": "11px to 13px",
+        "font_weight": 500,
+        "letter_spacing": "0.12em",
+        "text_transform": "uppercase"
+      }
+    }
+  },
+  "glassmorphism": {
+    "enabled": true,
+    "recipe": {
+      "background": "rgba(35, 48, 64, 0.48)",
+      "backdrop_filter": "blur(18px) saturate(130%)",
+      "border": "1px solid rgba(255, 255, 255, 0.18)",
+      "border_radius": "22px to 30px",
+      "shadow": "0 18px 48px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.08)"
+    },
+    "variations": {
+      "subtle": "Lower opacity and 12px to 16px blur for small or secondary panels.",
+      "strong": "Higher opacity and 20px to 28px blur for text-heavy panels.",
+      "interactive": "Increase border brightness and add a subtle blue glow on hover or focus."
+    },
+    "guidelines": [
+      "Use backdrop blur with a translucent background, not opacity on the entire panel.",
+      "Avoid making glass cards excessively bright or opaque.",
+      "Ensure text contrast remains accessible.",
+      "Use thin borders that catch light subtly.",
+      "Do not apply glassmorphism indiscriminately to every element."
+    ]
+  },
+  "shape_and_depth": {
+    "corner_radius": {
+      "outer_frame": "36px to 48px",
+      "large_panels": "24px to 30px",
+      "small_cards": "14px to 20px",
+      "buttons": "16px to 22px"
+    },
+    "borders": "Thin, low-opacity white borders, with occasional subtle gradients.",
+    "shadows": [
+      "Soft, diffuse shadows beneath floating panels.",
+      "Layered shadows for depth without harsh outlines.",
+      "Subtle inner highlights to mimic glass catching ambient light."
+    ],
+    "depth_effects": [
+      "Layer the background scene, interface panels, and bottom controls at different depths.",
+      "Use restrained perspective and parallax only if it is practical and does not interfere with usability.",
+      "Panels may slightly overlap the hero scene, but should not obstruct the primary visual.",
+      "Use subtle hover elevation for interactive cards."
+    ]
+  },
+  "imagery": {
+    "hero_image": {
+      "style": "High-detail cinematic 3D/isometric miniature of a recognizable travel destination.",
+      "lighting": "Warm amber city lights against cool dusk or night blue tones.",
+      "composition": "Rich foreground, midground, and background depth; water, architecture, landmarks, and transport where appropriate.",
+      "quality": "Premium architectural visualization, polished 3D render, atmospheric, realistic materials.",
+      "role": "The hero visual should carry the page identity and remain the dominant visual element."
+    },
+    "thumbnails": {
+      "style": "Photographic travel imagery with warm or natural grading.",
+      "aspect_ratio": "approximately 1:1",
+      "corner_radius": "12px to 16px",
+      "crop": "object-fit: cover"
+    },
+    "map_preview": {
+      "style": "Dark map surface with understated labels, glowing route lines, and luminous location pins.",
+      "palette": "Dark slate, navy, muted gray, blue and warm gold highlights."
+    },
+    "image_overlay": "Use localized gradients or dark overlays behind text only when needed."
+  },
+  "components": {
+    "navigation": {
+      "layout": "Horizontal, minimal, icon-led navigation.",
+      "inactive_color": "text_secondary",
+      "active_state": {
+        "background": "rgba(59, 130, 246, 0.14)",
+        "border": "1px solid rgba(130, 190, 255, 0.65)",
+        "glow": "0 0 22px rgba(104, 170, 255, 0.22)",
+        "corner_radius": "14px to 18px"
+      },
+      "icons": "Thin stroke icons, consistent size and stroke weight.",
+      "labels": "Small labels beneath or beside icons."
+    },
+    "experience_list": {
+      "container": "Glass panel with rounded corners.",
+      "header": "Title with a small secondary View all action.",
+      "item_layout": "Thumbnail on the left, text and rating on the right.",
+      "thumbnail_size": "72px to 96px square",
+      "title": "14px to 16px, medium weight",
+      "rating": "Small muted metadata with a warm gold star",
+      "item_spacing": "14px to 18px"
+    },
+    "weather_card": {
+      "layout": "Compact glass panel.",
+      "header": "Small title and understated arrow/action.",
+      "temperature": "Large light-weight text.",
+      "weather_icon": "Simple thin-line icon with accent color.",
+      "secondary_text": "Muted smaller text."
+    },
+    "map_card": {
+      "layout": "Glass panel with a map image or embedded map preview.",
+      "header": "Title and optional arrow/action.",
+      "map": "Rounded crop with dark styling and luminous route or pin accents."
+    },
+    "action_cards": {
+      "layout": "Horizontal group of compact floating cards near the bottom of the visual.",
+      "background": "Translucent glass.",
+      "icon": "Minimal thin-line icon.",
+      "title": "Medium-weight UI text.",
+      "description": "Small muted metadata, optional.",
+      "hover": "Slight translateY, increased border brightness, and soft shadow."
+    },
+    "primary_button": {
+      "background": "Linear gradient from #3D78D8 to #2459B4",
+      "text_color": "#FFFFFF",
+      "border": "1px solid rgba(255, 255, 255, 0.18)",
+      "corner_radius": "18px to 22px",
+      "shadow": "0 12px 30px rgba(36, 89, 180, 0.28)",
+      "hover": "Slightly brighter gradient, subtle lift, and enhanced shadow",
+      "icon": "Arrow or directional icon aligned with the label"
+    },
+    "profile": {
+      "avatar": "Circular cropped image.",
+      "menu": "Minimal three-line icon.",
+      "spacing": "Keep the profile and menu understated and visually balanced."
+    }
+  },
+  "iconography": {
+    "style": "Minimal outline icons, thin strokes, consistent proportions.",
+    "stroke_width": "Approximately 1.5px to 2px",
+    "color": "Light gray or white, with blue/gold highlights for active states.",
+    "preferred_library": "Lucide icons or an equivalent consistent outline icon set.",
+    "avoid": ["Mixed icon styles", "Heavy filled icons", "Oversized decorative icons"]
+  },
+  "motion": {
+    "overall": "Subtle, elegant, and purposeful.",
+    "transitions": "180ms to 320ms ease-out",
+    "hover_cards": "Translate upward 2px to 4px and gently increase shadow.",
+    "active_navigation": "Smooth highlight transition.",
+    "map_pins": "Optional restrained glow or pulse.",
+    "parallax": "Optional and subtle; disable or reduce for reduced-motion preference.",
+    "accessibility": "Respect prefers-reduced-motion."
+  },
+  "responsive_rules": {
+    "desktop": [
+      "Preserve the immersive destination scene as the main visual.",
+      "Arrange floating cards around the scene where space permits.",
+      "Use a horizontal top navigation.",
+      "Bottom actions may form a horizontal row."
+    ],
+    "tablet": [
+      "Reduce panel width and padding.",
+      "Allow secondary cards to reposition.",
+      "Keep the main destination title and key action visible."
+    ],
+    "mobile": [
+      "Avoid desktop-style panel overlap that obscures the destination.",
+      "Convert floating panels into stacked cards or a bottom sheet.",
+      "Make navigation compact or horizontally scrollable.",
+      "Keep the primary action easy to reach.",
+      "Use safe spacing and readable text sizes.",
+      "Ensure the page remains usable if the hero image is cropped."
+    ]
+  },
+  "accessibility": {
+    "minimum_text_contrast": "Maintain readable contrast over imagery and glass surfaces.",
+    "focus": "Visible keyboard focus with a subtle blue outline/glow.",
+    "interactive_elements": "Use semantic buttons and links.",
+    "motion": "Respect reduced motion preferences.",
+    "touch_targets": "Use appropriately sized mobile touch targets.",
+    "images": "Provide meaningful alt text for content images; decorative images may use empty alt."
+  },
+  "implementation_guidance_for_claude_code": {
+    "instructions": [
+      "Treat this JSON as a visual design reference, not as a strict content or layout specification.",
+      "Reproduce the visual language: immersive hero imagery, translucent floating cards, cool dark palette, warm gold accents, editorial title typography, and refined depth.",
+      "Do not blindly copy the exact destination, text, cards, or data shown in the reference image; adapt them to the product requirements.",
+      "Prioritize responsive usability and accessibility over pixel-perfect desktop overlap.",
+      "Use reusable components for glass panels, navigation items, cards, buttons, and typography.",
+      "Centralize design tokens as CSS variables or the project's design-token system.",
+      "Use realistic placeholder content and imagery only where needed.",
+      "Avoid excessive blur, glow, gradients, or animation.",
+      "If a large hero image is unavailable, use a well-composed image with a dark gradient overlay rather than replacing the visual concept with a generic flat dashboard.",
+      "Do not implement every card as a separate opaque container; maintain visual hierarchy and negative space."
+    ],
+    "suggested_css_tokens": {
+      "color": {
+        "--color-bg-deep": "#182332",
+        "--color-bg-slate": "#293747",
+        "--color-text-primary": "#F4F3F0",
+        "--color-text-secondary": "#D0D6DE",
+        "--color-text-muted": "#A7B2C0",
+        "--color-accent-gold": "#D6A75E",
+        "--color-accent-blue": "#3D78D8",
+        "--color-accent-blue-deep": "#2459B4"
+      },
+      "glass": {
+        "--glass-bg": "rgba(35, 48, 64, 0.48)",
+        "--glass-bg-strong": "rgba(30, 43, 58, 0.66)",
+        "--glass-border": "rgba(255, 255, 255, 0.20)",
+        "--glass-blur": "18px"
+      },
+      "radius": {
+        "--radius-panel": "26px",
+        "--radius-card": "18px",
+        "--radius-button": "20px"
+      },
+      "shadow": {
+        "--shadow-glass": "0 18px 48px rgba(0, 0, 0, 0.22)",
+        "--shadow-blue": "0 12px 30px rgba(36, 89, 180, 0.28)"
+      }
+    }
+  }
+}

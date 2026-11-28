@@ -6,7 +6,7 @@ Estado: ✅ hecho · 🚧 en progreso · ⏳ pendiente
 | #   | Milestone                     | Estado | Alcance                                                                         |
 | --- | ----------------------------- | ------ | ------------------------------------------------------------------------------- |
 | M0  | Setup del proyecto            | ✅     | Astro + TS strict + Bun, alias, Prettier, editorconfig, docs de arquitectura    |
-| M1  | Design tokens + Tailwind      | ⏳     | Tailwind v4, tokens del JSON, fuentes, estilos base, `DESIGN_SYSTEM.md`         |
+| M1  | Design tokens + Tailwind      | ✅     | Tailwind v4, tokens del JSON, fuentes, estilos base, `DESIGN_SYSTEM.md`         |
 | M2  | Base de animaciones (GSAP)    | ⏳     | GSAP + ScrollTrigger, presets, `data-animate`, soporte `prefers-reduced-motion` |
 | M3  | Componentes UI base           | ⏳     | GlassPanel, Button, IconButton, Icon (Lucide), Rating, Eyebrow, `cn()`          |
 | M4  | Layout y navegación           | ⏳     | BaseLayout (SEO/head), SiteHeader, NavItem, fondo inmersivo                     |
@@ -23,3 +23,15 @@ Estado: ✅ hecho · 🚧 en progreso · ⏳ pendiente
 - TypeScript fijado en v6 (`@astrojs/check` aún no soporta TS 7).
 - Alias de importación, Prettier (+ plugin Astro), `.editorconfig`, `.gitattributes`.
 - `docs/ARCHITECTURE.md`, `docs/MILESTONES.md`, `AGENTS.md` / `CLAUDE.md`.
+
+### M1 — Design tokens + Tailwind ✅
+
+- Tailwind CSS v4 vía `@tailwindcss/vite` (config CSS-first, sin `tailwind.config`).
+- `src/styles/tokens.css`: paleta del JSON (paleta por defecto de Tailwind desactivada), tipografía
+  fluida, radios, sombras, blur y easing como `@theme`.
+- `src/styles/utilities.css`: `glass`, `glass-subtle`, `glass-strong`, `glass-interactive`, `eyebrow`,
+  `scrim-*`, `bg-primary-gradient`.
+- `src/styles/base.css`: base oscura, foco visible, reduced motion.
+- Fuentes auto-hospedadas: Cormorant Garamond Variable + Inter Variable (`@fontsource-variable`).
+- `docs/DESIGN_SYSTEM.md` + `docs/design-system.json` (fuente original).
+- Prettier con `prettier-plugin-tailwindcss` (ordena clases).

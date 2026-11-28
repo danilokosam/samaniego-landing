@@ -1,16 +1,32 @@
 ---
+// Página temporal (M1): verifica tokens, fuentes y utilidades glass.
+// Se reemplaza por la landing real en M5.
+import '@styles/global.css';
 ---
 
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" />
-    <meta name="viewport" content="width=device-width" />
-    <meta name="generator" content={Astro.generator} />
-    <title>Astro</title>
+    <title>Samaniego — tokens</title>
   </head>
-  <body>
-    <h1>Astro</h1>
+  <body class="bg-[radial-gradient(circle_at_30%_20%,var(--color-slate),var(--color-deep))] p-gutter">
+    <main class="glass mx-auto max-w-3xl space-y-6 rounded-panel p-6">
+      <p class="eyebrow text-gold">Design tokens</p>
+      <h1 class="font-display text-display">Samaniego</h1>
+      <p class="text-body text-ink-soft">
+        Cormorant Garamond para títulos editoriales, Inter para la interfaz.
+      </p>
+      <div class="flex flex-wrap gap-3">
+        <span class="glass-subtle rounded-card px-4 py-2 text-meta text-ink-muted">
+          glass-subtle
+        </span>
+        <span class="glass-strong rounded-card px-4 py-2 text-meta">glass-strong</span>
+        <span class="bg-primary-gradient rounded-button px-5 py-2 text-white shadow-blue">
+          primary
+        </span>
+      </div>
+    </main>
   </body>
 </html>

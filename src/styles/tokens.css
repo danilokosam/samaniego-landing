@@ -1,0 +1,117 @@
+/*
+ * Design tokens — fuente única de verdad para colores, tipografía, radios, sombras y blur.
+ * Origen: docs/design-system.json · Referencia legible: docs/DESIGN_SYSTEM.md
+ *
+ * Cada variable de @theme genera utilidades de Tailwind v4:
+ *   --color-gold        → bg-gold, text-gold, border-gold…
+ *   --radius-panel      → rounded-panel
+ *   --shadow-glass      → shadow-glass
+ *   --blur-glass        → backdrop-blur-glass / blur-glass
+ *   --text-display      → text-display (tamaño + line-height + tracking)
+ *   --spacing-gutter    → p-gutter, px-gutter, gap-gutter…
+ */
+
+@theme {
+  /* La paleta por defecto de Tailwind se desactiva: solo existen los colores del sistema. */
+  --color-*: initial;
+
+  /* ── Base ─────────────────────────────────────────────────────────── */
+  --color-white: #ffffff;
+  --color-black: #000000;
+
+  /* ── Fondo ────────────────────────────────────────────────────────── */
+  --color-deep: #182332; /* background_deep */
+  --color-slate: #293747; /* background_slate */
+
+  /* ── Texto ────────────────────────────────────────────────────────── */
+  --color-ink: #f4f3f0; /* text_primary */
+  --color-ink-soft: #d0d6de; /* text_secondary */
+  --color-ink-muted: #a7b2c0; /* text_muted */
+
+  /* ── Acentos ──────────────────────────────────────────────────────── */
+  --color-gold: #d6a75e; /* accent_gold: branding, pins, énfasis cálido (con moderación) */
+  --color-blue: #3d78d8; /* accent_blue: nav activa, acciones primarias, foco */
+  --color-blue-deep: #2459b4; /* accent_blue_deep */
+  --color-blue-light: #6aa0ee; /* hover del botón primario (derivado) */
+  --color-glow: rgb(104 170 255 / 0.3); /* accent_glow */
+  --color-star: #e8c06e; /* star_rating */
+
+  /* ── Superficies glass ────────────────────────────────────────────── */
+  --color-glass: rgb(35 48 64 / 0.48); /* surface_glass */
+  --color-glass-strong: rgb(30 43 58 / 0.66); /* surface_glass_strong */
+  --color-glass-light: rgb(255 255 255 / 0.07); /* surface_glass_light */
+  --color-line: rgb(255 255 255 / 0.2); /* border_glass */
+  --color-line-subtle: rgb(255 255 255 / 0.1); /* border_glass_subtle */
+  --color-line-bright: rgb(255 255 255 / 0.32); /* borde en hover (derivado) */
+
+  /* ── Navegación activa ────────────────────────────────────────────── */
+  --color-nav-active: rgb(59 130 246 / 0.14);
+  --color-nav-active-line: rgb(130 190 255 / 0.65);
+
+  /* ── Tipografía ───────────────────────────────────────────────────── */
+  --font-display: 'Cormorant Garamond Variable', 'Playfair Display', Georgia, serif;
+  --font-sans: 'Inter Variable', 'Manrope', 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+
+  /* destination_title */
+  --text-display: clamp(2.75rem, 6vw, 4.75rem);
+  --text-display--line-height: 1;
+  --text-display--letter-spacing: -0.03em;
+  --text-display--font-weight: 400;
+
+  /* section_title (20–24px) */
+  --text-section: clamp(1.25rem, 1.1rem + 0.4vw, 1.5rem);
+  --text-section--line-height: 1.25;
+  --text-section--font-weight: 500;
+
+  /* body (14–17px) */
+  --text-body: clamp(0.875rem, 0.82rem + 0.25vw, 1.0625rem);
+  --text-body--line-height: 1.5;
+
+  /* metadata (12–14px) */
+  --text-meta: 0.8125rem;
+  --text-meta--line-height: 1.4;
+
+  /* eyebrow (11–13px, uppercase) */
+  --text-eyebrow: 0.75rem;
+  --text-eyebrow--line-height: 1.2;
+  --text-eyebrow--letter-spacing: 0.12em;
+  --text-eyebrow--font-weight: 500;
+
+  /* ── Espaciado ────────────────────────────────────────────────────── */
+  /* La escala por defecto (1 = 4px) ya cubre 4/8/12/16/24/32/48/64 → 1/2/3/4/6/8/12/16 */
+  --spacing-gutter: clamp(1.25rem, 4vw, 3rem); /* outer_padding */
+
+  /* ── Radios ───────────────────────────────────────────────────────── */
+  --radius-frame: 2.5rem; /* outer_frame 36–48px */
+  --radius-panel: 1.625rem; /* large_panels 24–30px */
+  --radius-card: 1.125rem; /* small_cards 14–20px */
+  --radius-button: 1.25rem; /* buttons 16–22px */
+  --radius-nav: 1rem; /* nav activa 14–18px */
+  --radius-thumb: 0.875rem; /* thumbnails 12–16px */
+
+  /* ── Sombras ──────────────────────────────────────────────────────── */
+  --shadow-glass: 0 18px 48px rgb(0 0 0 / 0.22), inset 0 1px 0 rgb(255 255 255 / 0.08);
+  --shadow-glass-hover: 0 24px 56px rgb(0 0 0 / 0.3), inset 0 1px 0 rgb(255 255 255 / 0.12);
+  --shadow-blue: 0 12px 30px rgb(36 89 180 / 0.28);
+  --shadow-blue-hover: 0 16px 40px rgb(36 89 180 / 0.4);
+  --shadow-glow: 0 0 22px rgb(104 170 255 / 0.22);
+
+  /* ── Blur (backdrop) ──────────────────────────────────────────────── */
+  --blur-glass-subtle: 14px;
+  --blur-glass: 18px;
+  --blur-glass-strong: 24px;
+
+  /* ── Motion ───────────────────────────────────────────────────────── */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --default-transition-duration: 240ms;
+  --default-transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Tokens que no generan utilidades (los usan utilities.css y las animaciones). */
+:root {
+  --glass-saturate: 130%;
+  --motion-fast: 180ms;
+  --motion-base: 240ms;
+  --motion-slow: 320ms;
+  --hover-lift: -3px;
+}
