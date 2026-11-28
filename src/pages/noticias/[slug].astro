@@ -7,7 +7,7 @@ import NewsCard from '@components/blocks/NewsCard.astro';
 import GlassPanel from '@components/ui/GlassPanel.astro';
 import Icon from '@components/ui/Icon.astro';
 import PageLayout from '@layouts/PageLayout.astro';
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import { newsImages } from '@data/news-images';
 import { getParentRoute } from '@lib/nav/back';
 import { news } from '@data/news';
@@ -40,6 +40,24 @@ const recent = getSortedNews()
   .filter((other) => other.slug !== item.slug)
   .slice(0, 4);
 const minutes = readingTime(item.body);
+/**
+ * Foto propia para compartir el artículo: proporción 1,91:1 (la de Facebook/X/WhatsApp), JPEG, hasta
+ * 1200 px de ancho sin ampliar la original (así las dimensiones declaradas son las reales).
+ */
+const shareWidth = image ? Math.min(1200, image.src.width) : 0;
+const shareHeight = Math.round((shareWidth * 630) / 1200);
+const shareImage = image
+  ? await getImage({
+      src: image.src,
+      width: shareWidth,
+      height: shareHeight,
+      fit: 'cover',
+      format: 'jpg',
+      quality: 80,
+    })
+  : undefined;
+/** Las noticias de ejemplo se marcan también al compartir (descripción, Open Graph y X). */
+const seoDescription = item.sample ? `Noticia de ejemplo. ${item.description}` : item.description;
 const pager =
   'group flex flex-col gap-1 rounded-card border border-line-subtle bg-glass-light p-4 transition-colors hover:border-line-bright';
 ---
@@ -47,7 +65,13 @@ const pager =
 <PageLayout
   back={getParentRoute(newsHref(item.slug))}
   title={item.title}
-  description={item.description}
+  description={seoDescription}
+  type="article"
+  publishedTime={item.date}
+  image={shareImage?.src}
+  imageWidth={shareImage ? shareWidth : undefined}
+  imageHeight={shareImage ? shareHeight : undefined}
+  imageAlt={image?.alt}
   heading={item.title}
   eyebrow={item.category}
   eyebrowIcon={NEWS_CATEGORY_ICONS[item.category]}
@@ -60,6 +84,16 @@ const pager =
     class="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-12 xl:grid-cols-[minmax(0,1fr)_24rem]"
   >
     <div class="min-w-0">
+      {item.sample && (
+        <p
+          role="note"
+          class="mb-5 flex items-start gap-2 rounded-card border border-line-subtle bg-glass-light px-3.5 py-2.5 text-meta text-ink-soft"
+        >
+          <Icon name="sparkles" size={16} class="mt-0.5 shrink-0 text-accent" />
+          Noticia de ejemplo: contenido ilustrativo para maquetar el portal, no describe hechos
+          reales.
+        </p>
+      )}
       {image && (
         <figure class="mb-6">
           <div

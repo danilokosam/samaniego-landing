@@ -23,9 +23,15 @@ import { festivities } from '@data/festivities';
 import { getSortedNews } from '@lib/news';
 import { actions, directions, hero, mapPreview } from '@data/home';
 import { fallbackPlaces } from '@data/places';
+import { site } from '@config/site';
+import { destinationJsonLd, websiteJsonLd } from '@lib/seo';
+
+const url = Astro.site?.href;
+const ogImage = Astro.site ? new URL(site.ogImage, Astro.site).href : undefined;
+const jsonLd = [websiteJsonLd({ url }), destinationJsonLd({ url, image: ogImage })];
 ---
 
-<BaseLayout>
+<BaseLayout jsonLd={jsonLd}>
   <SiteHeader overlay />
   <main id="contenido">
     <section

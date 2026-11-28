@@ -5,6 +5,7 @@
  */
 import NewsCard from '@components/blocks/NewsCard.astro';
 import Pagination from '@components/ui/Pagination.astro';
+import Icon from '@components/ui/Icon.astro';
 import PageLayout from '@layouts/PageLayout.astro';
 import { getParentRoute } from '@lib/nav/back';
 import { NEWS_PAGE_SIZE, getSortedNews } from '@lib/news';
@@ -40,6 +41,16 @@ const title = page.currentPage > 1 ? `Noticias · Página ${page.currentPage}` :
   <p class="mb-5 text-meta text-ink-muted">
     Página {page.currentPage} de {page.lastPage} · {page.total} noticias
   </p>
+  {page.data.some((item) => item.sample) && (
+    <p
+      role="note"
+      class="mb-5 flex items-start gap-2 rounded-card border border-line-subtle bg-glass-light px-3.5 py-2.5 text-meta text-ink-soft"
+    >
+      <Icon name="sparkles" size={16} class="mt-0.5 shrink-0 text-accent" />
+      Noticias de ejemplo: contenido ilustrativo para maquetar el portal, no describen hechos
+      reales.
+    </p>
+  )}
 
   <ul
     class="grid gap-5 md:grid-cols-2 xl:grid-cols-3"

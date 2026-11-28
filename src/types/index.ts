@@ -76,6 +76,8 @@ export interface NewsItem {
   /** Fecha de publicación ISO (YYYY-MM-DD). */
   date: string;
   image?: ImageMetadata;
+  /** Noticia de ejemplo (no real): la interfaz y la tarjeta al compartir lo indican. */
+  sample?: boolean;
 }
 
 export interface GeoPoint {
@@ -141,7 +143,17 @@ export interface GalleryImage {
 export interface SeoProps {
   title?: string;
   description?: string;
-  /** Ruta absoluta o URL de la imagen Open Graph. */
+  /** Ruta absoluta o URL de la imagen Open Graph (1200×630 recomendado). */
   image?: string;
+  /** Texto alternativo de la imagen para compartir. */
+  imageAlt?: string;
+  imageWidth?: number;
+  imageHeight?: number;
+  /** og:type: `website` (por defecto) o `article`. */
+  type?: 'website' | 'article';
+  /** Fecha de publicación ISO (solo `article`). */
+  publishedTime?: string;
   noindex?: boolean;
+  /** Bloques JSON-LD (schema.org) para esta página. */
+  jsonLd?: Record<string, unknown>[];
 }

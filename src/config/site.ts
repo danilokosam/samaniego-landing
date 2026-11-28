@@ -12,8 +12,10 @@ export const site = {
   lang: 'es',
   locale: 'es_CO',
   themeColor: '#182332',
-  /** Imagen Open Graph por defecto (en /public). */
-  ogImage: '/og-image.png',
+  /** Imagen para compartir por defecto (en /public, 1200×630). Regenerar: `bun run og:image`. */
+  ogImage: '/og-image.jpg',
+  ogImageAlt:
+    'Samaniego, Nariño: vista del casco urbano entre montañas. Noticias, fiestas y guía del municipio.',
 } as const;
 
 /** Navegación principal (iconos de src/lib/icons.ts). */

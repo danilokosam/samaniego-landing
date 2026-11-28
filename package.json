@@ -17,6 +17,8 @@
     "test:e2e": "bunx --bun astro build && playwright test",
     "test:e2e:only": "playwright test",
     "hero:prepare": "bun scripts/prepare-hero.ts",
+    "icons": "bun scripts/generate-icons.ts",
+    "og:image": "node --experimental-strip-types --no-warnings scripts/generate-og.ts",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "astro": "bunx --bun astro"

@@ -21,6 +21,7 @@ export const news: NewsItem[] = [
     ],
     category: 'Cultura',
     date: '2026-11-27',
+    sample: true,
   },
   {
     slug: 'arranca-mantenimiento-de-la-via-de-acceso-al-casco-urbano',
@@ -33,6 +34,7 @@ export const news: NewsItem[] = [
     ],
     category: 'Obras',
     date: '2026-11-25',
+    sample: true,
   },
   {
     slug: 'mercado-campesino-amplia-su-horario-los-domingos',
@@ -45,6 +47,7 @@ export const news: NewsItem[] = [
     ],
     category: 'Agro',
     date: '2026-11-23',
+    sample: true,
   },
   {
     slug: 'jornada-de-salud-gratuita-en-el-centro-del-pueblo',
@@ -57,6 +60,7 @@ export const news: NewsItem[] = [
     ],
     category: 'Salud',
     date: '2026-11-21',
+    sample: true,
   },
   {
     slug: 'torneo-interveredal-de-futbol-llega-a-la-final',
@@ -69,6 +73,7 @@ export const news: NewsItem[] = [
     ],
     category: 'Deportes',
     date: '2026-11-19',
+    sample: true,
   },
   {
     slug: 'biblioteca-municipal-abre-club-de-lectura-juvenil',
@@ -81,6 +86,7 @@ export const news: NewsItem[] = [
     ],
     category: 'Educación',
     date: '2026-11-17',
+    sample: true,
   },
   {
     slug: 'siembra-de-arboles-nativos-en-la-microcuenca',
@@ -93,6 +99,7 @@ export const news: NewsItem[] = [
     ],
     category: 'Medio ambiente',
     date: '2026-11-14',
+    sample: true,
   },
   {
     slug: 'juntas-de-accion-comunal-presentan-sus-proyectos',
@@ -105,6 +112,7 @@ export const news: NewsItem[] = [
     ],
     category: 'Comunidad',
     date: '2026-11-12',
+    sample: true,
   },
   {
     slug: 'escuela-de-musica-abre-inscripciones-para-ninos',
@@ -117,6 +125,7 @@ export const news: NewsItem[] = [
     ],
     category: 'Cultura',
     date: '2026-11-09',
+    sample: true,
   },
   {
     slug: 'productores-de-cafe-reciben-capacitacion-en-poscosecha',
@@ -129,6 +138,7 @@ export const news: NewsItem[] = [
     ],
     category: 'Agro',
     date: '2026-11-06',
+    sample: true,
   },
   {
     slug: 'nuevo-alumbrado-en-calles-del-centro',
@@ -141,6 +151,7 @@ export const news: NewsItem[] = [
     ],
     category: 'Obras',
     date: '2026-11-03',
+    sample: true,
   },
   {
     slug: 'feria-escolar-de-ciencia-y-emprendimiento',
@@ -153,6 +164,7 @@ export const news: NewsItem[] = [
     ],
     category: 'Educación',
     date: '2026-10-30',
+    sample: true,
   },
   {
     slug: 'caminata-ecologica-por-los-senderos-del-municipio',
@@ -165,6 +177,7 @@ export const news: NewsItem[] = [
     ],
     category: 'Medio ambiente',
     date: '2026-10-26',
+    sample: true,
   },
   {
     slug: 'campeonato-de-microfutbol-femenino',
@@ -177,6 +190,7 @@ export const news: NewsItem[] = [
     ],
     category: 'Deportes',
     date: '2026-10-22',
+    sample: true,
   },
   {
     slug: 'brigada-de-vacunacion-para-mascotas',
@@ -189,6 +203,7 @@ export const news: NewsItem[] = [
     ],
     category: 'Salud',
     date: '2026-10-18',
+    sample: true,
   },
   {
     slug: 'encuentro-de-danzas-tradicionales',
@@ -201,6 +216,7 @@ export const news: NewsItem[] = [
     ],
     category: 'Cultura',
     date: '2026-10-14',
+    sample: true,
   },
   {
     slug: 'mejoras-en-el-acueducto-de-dos-veredas',
@@ -213,6 +229,7 @@ export const news: NewsItem[] = [
     ],
     category: 'Obras',
     date: '2026-10-09',
+    sample: true,
   },
   {
     slug: 'minga-comunitaria-para-recuperar-el-parque',
@@ -225,6 +242,7 @@ export const news: NewsItem[] = [
     ],
     category: 'Comunidad',
     date: '2026-10-04',
+    sample: true,
   },
   {
     slug: 'taller-de-huertas-caseras',
@@ -237,6 +255,7 @@ export const news: NewsItem[] = [
     ],
     category: 'Agro',
     date: '2026-09-28',
+    sample: true,
   },
   {
     slug: 'clases-de-sistemas-para-adultos-mayores',
@@ -249,5 +268,6 @@ export const news: NewsItem[] = [
     ],
     category: 'Educación',
     date: '2026-09-21',
+    sample: true,
   },
 ];
