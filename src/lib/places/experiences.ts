@@ -86,4 +86,6 @@ export async function initExperiences(root: HTMLElement, deps: ExperiencesDeps):
   list.replaceChildren(...items);
   const attribution = root.querySelector<HTMLElement>('[data-places-attribution]');
   if (attribution) attribution.hidden = false;
+  const sampleNote = root.querySelector<HTMLElement>('[data-sample-note]');
+  if (sampleNote) sampleNote.hidden = true;
 }

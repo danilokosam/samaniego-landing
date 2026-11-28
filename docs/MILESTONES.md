@@ -21,6 +21,7 @@ Estado: ✅ hecho · 🚧 en progreso · ⏳ pendiente
 | M13 | Foto hero + clima real        | ✅     | Pipeline de imagen (upscale + filtro oscuro), clima en vivo (Open-Meteo)        |
 | M14 | Artículos de noticias         | ✅     | `/noticias/<slug>`, cards enlazadas, anterior/siguiente, test de enlaces rotos  |
 | M15 | Menú fijo                     | ✅     | La navegación se queda fija arriba al hacer scroll (barra glass compacta)       |
+| M16 | Experiencias sin API key      | ✅     | Reseñas de ejemplo (marcadas) ordenadas por ranking; Google queda opcional      |
 
 ## Registro
 
@@ -156,6 +157,13 @@ Estado: ✅ hecho · 🚧 en progreso · ⏳ pendiente
   `fixed` como barra glass (estilos `group-data-stuck:`) y el contenedor conserva su altura (sin saltos).
 - En mobile la barra fija muestra solo navegación + menú. Se quitó `isolate` de los marcos para que la
   barra quede por encima del resto; `scroll-padding-top` ajustado para los anclajes.
+
+### M16 — Experiencias sin API key ✅
+
+- Decisión: por ahora no se usa la API de Google. No hay fuente gratuita de reseñas, así que los lugares
+  reales de `src/data/places.ts` llevan **valoraciones y reseñas de ejemplo** (`sample: true`).
+- El panel las ordena con el ranking bayesiano y muestra la nota visible "Valoraciones de ejemplo."
+- Con `PUBLIC_GOOGLE_MAPS_API_KEY` la integración con Places sigue funcionando y oculta la nota.
 
 ## Próximos pasos sugeridos
 

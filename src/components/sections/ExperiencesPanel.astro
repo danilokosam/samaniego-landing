@@ -1,7 +1,7 @@
 ---
 /**
  * Panel "Experiencias destacadas".
- * - Servidor: lugares de respaldo (sin valoraciones).
+ * - Servidor: lugares de respaldo ordenados por ranking (valoraciones de ejemplo, marcadas como tal).
  * - Cliente con API key: los mejor valorados en Google Maps, con nota, reseña y atribución
  *   (src/lib/places/experiences.ts).
  */
@@ -11,6 +11,7 @@ import PanelHeader from '@components/ui/PanelHeader.astro';
 import { GOOGLE_MAPS_API_KEY } from '@config/env';
 import type { IconName } from '@lib/icons';
 import { searchUrl } from '@lib/maps/urls';
+import { rankPlaces } from '@lib/places/ranking';
 import type { PlaceSummary } from '@/types';
 
 interface Props {
@@ -22,6 +23,8 @@ interface Props {
 }
 
 const { title = 'Experiencias destacadas', items, limit = 3, class: className } = Astro.props;
+const visible = rankPlaces(items, { limit });
+const isSample = visible.some((place) => place.sample);
 
 /** Una plantilla por icono posible de Google Places (ver ICON_BY_TYPE en ranking.ts). */
 const TEMPLATE_ICONS: IconName[] = [
@@ -38,7 +41,7 @@ const TEMPLATE_ICONS: IconName[] = [
   as="section"
   id="experiencias"
   aria-labelledby="experiencias-titulo"
-  class:list={['scroll-mt-6 space-y-3', className]}
+  class:list={['scroll-mt-6 space-y-2', className]}
   data-experiences
   data-maps-key={GOOGLE_MAPS_API_KEY}
   data-animate="slide-right"
@@ -54,11 +57,19 @@ const TEMPLATE_ICONS: IconName[] = [
     actionIcon
   />
 
-  <ul class="space-y-1.5" data-experiences-list>
-    {items.slice(0, limit).map((item) => (
+  <ul class="space-y-0.5" data-experiences-list>
+    {visible.map((item) => (
       <ExperienceItem {...item} />
     ))}
   </ul>
+
+  <p
+    data-sample-note
+    hidden={!isSample}
+    class="border-t border-line-subtle pt-3 text-meta text-ink-muted"
+  >
+    Valoraciones de ejemplo.
+  </p>
 
   <p
     data-places-attribution

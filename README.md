@@ -60,8 +60,9 @@ y **restríngela por referrer HTTP** a tu dominio. Sin clave, el mapa y la naveg
 | Iconos disponibles                   | `src/lib/icons.ts`                                         |
 | Animaciones                          | atributos `data-animate` / `src/lib/animations/presets.ts` |
 
-> Las **noticias son de ejemplo** (`src/data/news.ts`). El clima es real (Open-Meteo), las experiencias
-> vienen de Google Places si hay API key, y el hero usa una ilustración hasta que añadas una foto.
+> Las **noticias** (`src/data/news.ts`) y las **reseñas de experiencias** (`src/data/places.ts`) son de ejemplo;
+> las reseñas se marcan en pantalla como tal. El clima es real (Open-Meteo). Con una API key de Google,
+> las experiencias pasan a usar reseñas reales de Google Places.
 
 ## Documentación
 

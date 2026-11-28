@@ -32,6 +32,8 @@ export interface PlaceSummary {
   rating?: number;
   reviews?: number;
   review?: { text: string; author: string };
+  /** Valoración/reseña de ejemplo (no real): la interfaz lo indica. */
+  sample?: boolean;
 }
 
 export interface MapPreview {

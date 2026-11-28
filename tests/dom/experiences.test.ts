@@ -3,6 +3,7 @@ import { within, waitFor } from '@testing-library/dom';
 import Home from '@/pages/index.astro';
 import { fallbackPlaces } from '@data/places';
 import { initExperiences } from '@lib/places/experiences';
+import { rankPlaces } from '@lib/places/ranking';
 import type { PlaceSummary } from '@/types';
 import { mountAstro, renderAstro } from '../utils/render';
 
@@ -31,20 +32,37 @@ const live: PlaceSummary[] = [
 const panelOf = (screen: { getByRole: (...args: any[]) => HTMLElement }) =>
   screen.getByRole('region', { name: 'Experiencias destacadas' });
 
-describe('Experiencias destacadas — sin API key (respaldo)', () => {
-  it('muestra lugares reales del municipio enlazados a Google Maps', async () => {
+const topSample = rankPlaces(fallbackPlaces, { limit: 3 });
+
+describe('Experiencias destacadas — sin API key (reseñas de ejemplo)', () => {
+  it('todos los lugares de respaldo tienen valoración y reseña de ejemplo', () => {
+    for (const place of fallbackPlaces) {
+      expect(place.sample).toBe(true);
+      expect(place.rating).toBeGreaterThanOrEqual(4);
+      expect(place.reviews).toBeGreaterThan(0);
+      expect(place.review?.text.length).toBeGreaterThan(20);
+    }
+  });
+
+  it('muestra el top 3 por ranking de reseñas, enlazado a Google Maps', async () => {
     const { screen } = await renderAstro(Home);
     const panel = within(panelOf(screen));
     const names = panel.getAllByRole('heading', { level: 3 }).map((h) => h.textContent?.trim());
-    expect(names).toEqual(fallbackPlaces.slice(0, 3).map((p) => p.name));
+    expect(names).toEqual(topSample.map((p) => p.name));
+    const first = topSample[0]!;
+    expect(
+      panel.getByText(`Valoración ${first.rating!.toFixed(1)} de 5, ${first.reviews} reseñas`),
+    ).toBeInTheDocument();
+    expect(panel.getByText(new RegExp(first.review!.text.slice(0, 20)))).toBeInTheDocument();
     for (const link of panel.getAllByRole('link').filter((a) => a.closest('li'))) {
       expect(link.getAttribute('href')).toMatch(/^https:\/\/www\.google\.com\/maps\//);
     }
   });
 
-  it('no inventa valoraciones ni muestra atribución de Google', async () => {
-    const { screen, document } = await renderAstro(Home);
-    expect(within(panelOf(screen)).queryByText(/valoración/i)).not.toBeInTheDocument();
+  it('avisa de que las valoraciones son de ejemplo y no se atribuyen a Google', async () => {
+    const { document } = await renderAstro(Home);
+    expect(document.querySelector('[data-sample-note]')).not.toHaveAttribute('hidden');
+    expect(document.querySelector('[data-sample-note]')).toHaveTextContent(/de ejemplo/i);
     expect(document.querySelector('[data-places-attribution]')).toHaveAttribute('hidden');
   });
 });
@@ -73,6 +91,7 @@ describe('Experiencias destacadas — en cliente con Google Places', () => {
     const attribution = document.querySelector('[data-places-attribution]');
     expect(attribution).not.toHaveAttribute('hidden');
     expect(attribution).toHaveTextContent('Google Maps');
+    expect(document.querySelector('[data-sample-note]')).toHaveAttribute('hidden');
   });
 
   it('si Google falla, conserva el respaldo', async () => {
@@ -87,7 +106,7 @@ describe('Experiencias destacadas — en cliente con Google Places', () => {
     const names = within(panelOf(screen))
       .getAllByRole('heading', { level: 3 })
       .map((h) => h.textContent?.trim());
-    expect(names).toEqual(fallbackPlaces.slice(0, 3).map((p) => p.name));
+    expect(names).toEqual(topSample.map((p) => p.name));
   });
 
   it('si Google no devuelve resultados válidos, conserva el respaldo', async () => {
