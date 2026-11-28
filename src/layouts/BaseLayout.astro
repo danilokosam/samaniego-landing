@@ -1,0 +1,44 @@
+---
+/**
+ * Layout base de todas las páginas: <head> (SEO, estilos, animaciones) y <body>.
+ *
+ *   <BaseLayout title="Experiencias">…</BaseLayout>
+ *
+ * Slots: default (contenido) · head (etiquetas extra en <head>).
+ */
+import '@styles/global.css';
+import Animations from '@components/layout/Animations.astro';
+import Seo from '@components/layout/Seo.astro';
+import { site } from '@config/site';
+import type { SeoProps } from '@/types';
+
+type Props = SeoProps & {
+  class?: string;
+};
+
+const { class: className, ...seo } = Astro.props;
+---
+
+<!doctype html>
+<html lang={site.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content={site.themeColor} />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <Seo {...seo} />
+    <Animations />
+    <slot name="head" />
+  </head>
+  <body class:list={['min-h-dvh bg-deep text-ink', className]}>
+    <a
+      href="#contenido"
+      class="sr-only rounded-button bg-blue px-4 py-2 text-white focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50"
+    >
+      Saltar al contenido
+    </a>
+    <slot />
+  </body>
+</html>

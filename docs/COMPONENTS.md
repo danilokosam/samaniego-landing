@@ -28,6 +28,30 @@ Los iconos se registran en `src/lib/icons.ts` (Lucide). Para usar uno nuevo:
 
 ## Layout — `src/components/layout/`
 
-| Componente   | Descripción                                                              |
-| ------------ | ------------------------------------------------------------------------ |
-| `Animations` | Inicializa GSAP + anti-parpadeo. Va una vez en el `<head>` (BaseLayout). |
+| Componente        | Descripción                                                                                                                                |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `Animations`      | Inicializa GSAP + anti-parpadeo. Va una vez en el `<head>` (BaseLayout).                                                                   |
+| `Seo`             | `title`, `description`, `image`, `noindex`. Defaults en `src/config/site.ts`. Canonical/OG absolutos si `site` está en `astro.config.mjs`. |
+| `BrandMark`       | Logo (símbolo dorado + nombre en serif). `href`.                                                                                           |
+| `SiteHeader`      | Marca + nav por iconos + búsqueda + menú/perfil (popover nativo). `activeHref`. En mobile la nav pasa a 2ª fila con scroll.                |
+| `NavItem`         | `label`, `href`, `icon`, `active`. Estado activo vía `data-active` (fondo azul, borde, glow).                                              |
+| `SceneBackground` | `image?`, `alt`, `parallax` (0.08). Imagen hero optimizada o, sin imagen, `DuskScene`. Incluye scrims de legibilidad.                      |
+| `SiteFooter`      | Marca, `footerLinks`, copyright.                                                                                                           |
+
+## Layouts — `src/layouts/`
+
+| Layout       | Props                                                            | Notas                                                        |
+| ------------ | ---------------------------------------------------------------- | ------------------------------------------------------------ |
+| `BaseLayout` | `title`, `description`, `image`, `noindex`, `class`; slot `head` | `<head>` completo, estilos globales, animaciones, skip link. |
+
+## Arte — `src/components/art/`
+
+Ilustraciones SVG decorativas generadas en build (cero JS).
+
+| Componente  | Descripción                                                                        |
+| ----------- | ---------------------------------------------------------------------------------- |
+| `DuskScene` | Pueblo de montaña al anochecer (respaldo del hero). `seed` cambia la distribución. |
+
+## Configuración — `src/config/site.ts`
+
+`site` (nombre, título, descripción, idioma, OG), `mainNav`, `menuLinks`, `footerLinks`.

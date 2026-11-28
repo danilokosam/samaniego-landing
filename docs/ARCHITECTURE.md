@@ -30,6 +30,7 @@ Gestor de dependencias y runtime: **Bun** (los scripts ejecutan Astro con `bunx 
 └── src/
     ├── assets/              # Imágenes optimizadas por astro:assets
     ├── components/
+    │   ├── art/             # Ilustraciones SVG decorativas (DuskScene…)
     │   ├── ui/              # Primitivos reutilizables: GlassPanel, Button, Icon, Rating…
     │   ├── blocks/          # Piezas compuestas: ExperienceItem, WeatherCard, MapCard…
     │   ├── layout/          # Estructura global: SiteHeader, NavItem, SiteFooter
@@ -64,7 +65,7 @@ Definidos en `tsconfig.json`:
 | `@config/*`     | `src/config/*`     |
 | `@styles/*`     | `src/styles/*`     |
 | `@assets/*`     | `src/assets/*`     |
-| `@types/*`      | `src/types/*`      |
+| `@/types`       | `src/types`        |
 
 ## Cómo crecer
 

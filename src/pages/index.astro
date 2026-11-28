@@ -1,63 +1,22 @@
 ---
-// Página temporal (M1–M3): verifica tokens, animaciones y componentes UI.
-// Se reemplaza por la landing real en M5.
-import '@styles/global.css';
-import Animations from '@components/layout/Animations.astro';
-import {
-  Avatar,
-  Button,
-  Eyebrow,
-  GlassPanel,
-  Icon,
-  IconButton,
-  PanelHeader,
-  Rating,
-} from '@components/ui';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import SceneBackground from '@components/layout/SceneBackground.astro';
+import SiteFooter from '@components/layout/SiteFooter.astro';
+import SiteHeader from '@components/layout/SiteHeader.astro';
 ---
 
-<html lang="es">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>Samaniego — UI kit</title>
-    <Animations />
-  </head>
-  <body class="bg-[radial-gradient(circle_at_30%_20%,var(--color-slate),var(--color-deep))] p-gutter">
-    <GlassPanel
-      as="main"
-      padding="lg"
-      class="mx-auto max-w-3xl space-y-6"
-      data-animate="scale-in"
-      data-animate-trigger="load"
+<BaseLayout>
+  <div class="p-gutter pb-0">
+    <section
+      id="inicio"
+      class="relative isolate mx-auto flex min-h-[calc(100svh-2*var(--spacing-gutter))] max-w-[110rem] flex-col overflow-hidden rounded-frame border border-line-subtle bg-slate p-gutter shadow-glass"
     >
-      <Eyebrow icon="sparkles">Design tokens</Eyebrow>
-      <h1 class="font-display text-display">Samaniego</h1>
-      <PanelHeader title="Experiencias" actionHref="#" />
-      <Rating value={4.8} count="2.4k" />
-      <div class="flex flex-wrap items-center gap-3">
-        <Button href="#">
-          Planear viaje
-          <Icon slot="icon-end" name="arrow-right" size={18} />
-        </Button>
-        <Button variant="glass">Secundario</Button>
-        <Button variant="ghost" size="sm">
-          Ghost
-        </Button>
-        <IconButton icon="menu" label="Abrir menú" />
-        <Avatar name="Ana Samaniego" />
-      </div>
-      <GlassPanel
-        as="a"
-        href="#"
-        variant="subtle"
-        radius="card"
-        interactive
-        class="flex items-center gap-3"
-      >
-        <Icon name="bed" class="text-ink-soft" />
-        <span class="font-medium">Hoteles</span>
-      </GlassPanel>
-    </GlassPanel>
-  </body>
-</html>
+      <SceneBackground />
+      <SiteHeader />
+      <main id="contenido" class="relative z-10 flex flex-1 items-end pt-16">
+        <!-- Secciones de la landing (M5) -->
+      </main>
+    </section>
+  </div>
+  <SiteFooter />
+</BaseLayout>

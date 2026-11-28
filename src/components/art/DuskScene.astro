@@ -1,0 +1,243 @@
+---
+/**
+ * Ilustración SVG procedural: pueblo de montaña al anochecer.
+ * Luces ámbar cálidas sobre tonos azul crepúsculo (imagery.hero_image del sistema de diseño).
+ *
+ * Es el respaldo de SceneBackground mientras no exista una imagen hero real.
+ * Se genera en build (cero JS en cliente) con un RNG determinista para que sea estable.
+ */
+
+interface Props {
+  class?: string;
+  seed?: number;
+}
+
+const { class: className, seed = 7 } = Astro.props;
+
+/* RNG determinista (mulberry32). */
+function rng(a: number) {
+  return () => {
+    a |= 0;
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+const rand = rng(seed);
+const between = (min: number, max: number) => min + rand() * (max - min);
+
+const W = 1600;
+const H = 1000;
+
+/* Estrellas. */
+const stars = Array.from({ length: 70 }, () => ({
+  x: between(0, W),
+  y: between(0, H * 0.42),
+  r: between(0.4, 1.4),
+  o: between(0.15, 0.6),
+}));
+
+/* Perfil de la colina sobre la que se asienta el pueblo. */
+const hillY = (x: number) =>
+  640 - 70 * Math.sin((x / W) * Math.PI * 1.1 + 0.3) - 30 * Math.sin(x / 140);
+
+interface Building {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  roof: number;
+  shade: string;
+  windows: { x: number; y: number; w: number; h: number; o: number }[];
+}
+
+/* Casas a lo largo de la colina, más densas hacia el centro. */
+const buildings: Building[] = [];
+for (let x = 260; x < 1380;) {
+  const center = 1 - Math.abs(x - 820) / 620;
+  const w = between(26, 54);
+  const h = between(24, 46) + center * 34;
+  const base = hillY(x + w / 2) + between(-6, 10);
+  const shades = ['#1d2a3c', '#223147', '#1a2636', '#26354b'];
+  const shade = shades[Math.floor(rand() * shades.length)] ?? '#1d2a3c';
+  const windows: Building['windows'] = [];
+  const cols = Math.max(1, Math.floor(w / 14));
+  const rows = Math.max(1, Math.floor(h / 15));
+  for (let c = 0; c < cols; c++) {
+    for (let r = 0; r < rows; r++) {
+      if (rand() < 0.45 + center * 0.25) {
+        windows.push({
+          x: x + 6 + c * ((w - 10) / cols),
+          y: base - h + 8 + r * ((h - 12) / rows),
+          w: 4.5,
+          h: 6,
+          o: between(0.55, 1),
+        });
+      }
+    }
+  }
+  buildings.push({ x, y: base - h, w, h, roof: between(8, 16), shade, windows });
+  x += w + between(-6, 8) + (1 - center) * between(0, 40);
+}
+
+/* Farolas / luces dispersas en la ladera. */
+const lamps = Array.from({ length: 46 }, () => {
+  const x = between(180, 1460);
+  return { x, y: hillY(x) + between(18, 120), r: between(1.2, 2.6), o: between(0.4, 0.95) };
+});
+
+const churchX = 790;
+const churchBase = hillY(churchX) - 6;
+const allWindows = buildings.flatMap((b) => b.windows);
+---
+
+<svg
+  viewBox={`0 0 ${W} ${H}`}
+  preserveAspectRatio="xMidYMid slice"
+  class:list={['size-full', className]}
+  aria-hidden="true"
+  focusable="false"
+>
+  <defs>
+    <linearGradient id="dusk-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0e1826"></stop>
+      <stop offset="0.45" stop-color="#1e2d44"></stop>
+      <stop offset="0.72" stop-color="#3a4864"></stop>
+      <stop offset="0.86" stop-color="#6b5f68"></stop>
+      <stop offset="1" stop-color="#8a6c5a"></stop>
+    </linearGradient>
+    <radialGradient id="dusk-moon" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#f4e3c1" stop-opacity="0.9"></stop>
+      <stop offset="0.25" stop-color="#e8c06e" stop-opacity="0.25"></stop>
+      <stop offset="1" stop-color="#e8c06e" stop-opacity="0"></stop>
+    </radialGradient>
+    <radialGradient id="dusk-town-glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#d6a75e" stop-opacity="0.35"></stop>
+      <stop offset="1" stop-color="#d6a75e" stop-opacity="0"></stop>
+    </radialGradient>
+    <linearGradient id="dusk-haze" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9aa8bf" stop-opacity="0"></stop>
+      <stop offset="1" stop-color="#9aa8bf" stop-opacity="0.18"></stop>
+    </linearGradient>
+    <filter id="dusk-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3"></feGaussianBlur>
+    </filter>
+    <filter id="dusk-mist" x="-20%" y="-50%" width="140%" height="200%">
+      <feGaussianBlur stdDeviation="24"></feGaussianBlur>
+    </filter>
+  </defs>
+
+  <!-- Cielo -->
+  <rect width={W} height={H} fill="url(#dusk-sky)"></rect>
+
+  <!-- Estrellas -->
+  <g fill="#f4f3f0">
+    {stars.map((s) => (
+      <circle cx={s.x} cy={s.y} r={s.r} opacity={s.o} />
+    ))}
+  </g>
+
+  <!-- Luna -->
+  <circle cx="1230" cy="190" r="120" fill="url(#dusk-moon)"></circle>
+  <circle cx="1230" cy="190" r="22" fill="#f4e9d2" opacity="0.92"></circle>
+
+  <!-- Cordilleras lejanas -->
+  <path
+    d="M0 520 L120 430 L230 470 L360 360 L480 440 L600 380 L720 300 L840 390 L960 330 L1090 410 L1210 340 L1330 420 L1450 360 L1600 440 L1600 1000 L0 1000Z"
+    fill="#2c3b54"
+    opacity="0.85"
+  ></path>
+  <path
+    d="M0 560 L140 480 L260 530 L400 450 L520 520 L660 460 L780 520 L900 470 L1040 540 L1180 470 L1320 530 L1460 480 L1600 540 L1600 1000 L0 1000Z"
+    fill="#24334a"
+  ></path>
+  <rect y="420" width={W} height="220" fill="url(#dusk-haze)"></rect>
+
+  <!-- Resplandor cálido del pueblo -->
+  <ellipse cx="820" cy="600" rx="620" ry="170" fill="url(#dusk-town-glow)"></ellipse>
+
+  <!-- Colina del pueblo -->
+  <path
+    d={`M0 ${H} L0 ${hillY(0)} ${Array.from({ length: 33 }, (_, i) => {
+      const x = (i * W) / 32;
+      return `L${x.toFixed(1)} ${hillY(x).toFixed(1)}`;
+    }).join(' ')} L${W} ${H}Z`}
+    fill="#18243a"
+  ></path>
+
+  <!-- Casas -->
+  <g>
+    {buildings.map((b) => (
+      <g>
+        <rect x={b.x} y={b.y} width={b.w} height={b.h + 12} fill={b.shade} />
+        <path
+          d={`M${b.x - 3} ${b.y} L${b.x + b.w / 2} ${b.y - b.roof} L${b.x + b.w + 3} ${b.y}Z`}
+          fill="#3a2f2e"
+        />
+      </g>
+    ))}
+  </g>
+
+  <!-- Iglesia -->
+  <g>
+    <rect x={churchX - 34} y={churchBase - 70} width="68" height="82" fill="#22314a"></rect>
+    <path
+      d={`M${churchX - 40} ${churchBase - 70} L${churchX} ${churchBase - 98} L${churchX + 40} ${churchBase - 70}Z`}
+      fill="#3a2f2e"
+    ></path>
+    <rect x={churchX + 16} y={churchBase - 150} width="26" height="92" fill="#26354b"></rect>
+    <path
+      d={`M${churchX + 13} ${churchBase - 150} L${churchX + 29} ${churchBase - 184} L${churchX + 45} ${churchBase - 150}Z`}
+      fill="#3a2f2e"
+    ></path>
+    <rect
+      x={churchX + 24}
+      y={churchBase - 138}
+      width="10"
+      height="16"
+      rx="5"
+      fill="#e8c06e"
+      opacity="0.9"
+    ></rect>
+    <path
+      d={`M${churchX - 9} ${churchBase + 12} V${churchBase - 18} a9 9 0 0 1 18 0 V${churchBase + 12}Z`}
+      fill="#d6a75e"
+      opacity="0.75"
+    ></path>
+  </g>
+
+  <!-- Ventanas iluminadas: halo + núcleo -->
+  <g fill="#e8b66a" filter="url(#dusk-glow)" opacity="0.8">
+    {allWindows.map((w) => (
+      <rect x={w.x - 1} y={w.y - 1} width={w.w + 2} height={w.h + 2} />
+    ))}
+  </g>
+  <g fill="#f6d79a">
+    {allWindows.map((w) => (
+      <rect x={w.x} y={w.y} width={w.w} height={w.h} opacity={w.o} />
+    ))}
+  </g>
+
+  <!-- Luces de la ladera -->
+  <g fill="#e8c06e">
+    {lamps.map((l) => (
+      <>
+        <circle cx={l.x} cy={l.y} r={l.r * 3} opacity={l.o * 0.18} />
+        <circle cx={l.x} cy={l.y} r={l.r} opacity={l.o} />
+      </>
+    ))}
+  </g>
+
+  <!-- Niebla -->
+  <g filter="url(#dusk-mist)" fill="#c9d3e2">
+    <ellipse cx="380" cy="700" rx="420" ry="40" opacity="0.12"></ellipse>
+    <ellipse cx="1250" cy="720" rx="380" ry="36" opacity="0.1"></ellipse>
+  </g>
+
+  <!-- Primer plano -->
+  <path
+    d="M0 1000 L0 800 C200 760 380 820 560 790 C760 756 900 830 1080 800 C1260 770 1420 820 1600 790 L1600 1000Z"
+    fill="#111b29"
+  ></path>
+</svg>

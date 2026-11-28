@@ -1,0 +1,74 @@
+---
+/**
+ * Cabecera: marca a la izquierda, navegación por iconos al centro, búsqueda + menú/perfil a la derecha.
+ * En mobile la navegación pasa a una segunda fila con scroll horizontal.
+ * El menú usa la API nativa `popover` (sin JS, cierre con Esc o clic fuera).
+ */
+import Avatar from '@components/ui/Avatar.astro';
+import Icon from '@components/ui/Icon.astro';
+import IconButton from '@components/ui/IconButton.astro';
+import { mainNav, menuLinks } from '@config/site';
+import BrandMark from './BrandMark.astro';
+import NavItem from './NavItem.astro';
+
+interface Props {
+  /** href del ítem activo. Por defecto, el primero. */
+  activeHref?: string;
+  class?: string;
+}
+
+const { activeHref = mainNav[0]?.href, class: className } = Astro.props;
+---
+
+<header
+  class:list={[
+    'relative z-20 grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-4 md:grid-cols-[auto_1fr_auto]',
+    className,
+  ]}
+>
+  <BrandMark />
+
+  <nav
+    aria-label="Principal"
+    class="col-span-2 row-start-2 -mx-gutter min-w-0 overflow-x-auto px-gutter [scrollbar-width:none] md:col-span-1 md:col-start-2 md:row-start-1 md:mx-0 md:justify-self-center md:overflow-visible md:px-0"
+  >
+    <ul class="glass-subtle flex w-max gap-1 rounded-[1.25rem] p-1.5">
+      {mainNav.map((item) => (
+        <NavItem {...item} active={item.href === activeHref} />
+      ))}
+    </ul>
+  </nav>
+
+  <div class="flex items-center gap-2 justify-self-end">
+    <IconButton icon="search" label="Buscar" variant="ghost" class="hidden sm:inline-flex" />
+    <button
+      type="button"
+      popovertarget="site-menu"
+      class="glass-subtle flex h-11 items-center gap-2 rounded-full py-1 pr-3 pl-1 text-ink-soft transition-colors duration-(--motion-base) hover:border-line-bright hover:text-ink"
+      aria-label="Abrir menú"
+    >
+      <Avatar name="Invitado" size={36} />
+      <Icon name="menu" size={20} />
+    </button>
+  </div>
+
+  <div
+    id="site-menu"
+    popover
+    class="glass-strong fixed inset-auto top-24 right-(--spacing-gutter) m-0 w-60 rounded-card p-2 text-ink"
+  >
+    <ul class="flex flex-col">
+      {menuLinks.map((link) => (
+        <li>
+          <a
+            href={link.href}
+            class="flex min-h-11 items-center justify-between rounded-[0.75rem] px-3 text-body text-ink-soft transition-colors hover:bg-glass-light hover:text-ink"
+          >
+            {link.label}
+            <Icon name="chevron-right" size={16} class="text-ink-muted" />
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</header>

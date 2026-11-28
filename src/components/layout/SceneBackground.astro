@@ -1,0 +1,50 @@
+---
+/**
+ * Escena inmersiva de fondo (capa de profundidad 0).
+ * - Con `image`: imagen optimizada (astro:assets), carga prioritaria.
+ * - Sin `image`: ilustración SVG procedural (DuskScene).
+ * Añade scrims (gradientes oscuros) solo donde va texto, y un parallax sutil.
+ *
+ *   <SceneBackground image={heroImg} alt="Vista del pueblo al anochecer" />
+ */
+import { Image } from 'astro:assets';
+import DuskScene from '@components/art/DuskScene.astro';
+
+interface Props {
+  image?: ImageMetadata;
+  /** Texto alternativo; vacío = decorativa. */
+  alt?: string;
+  /** Intensidad del parallax (0 = desactivado). */
+  parallax?: number;
+  class?: string;
+}
+
+const { image, alt = '', parallax = 0.08, class: className } = Astro.props;
+---
+
+<div class:list={['pointer-events-none absolute inset-0 overflow-hidden', className]}>
+  <div
+    class="absolute -inset-x-0 -top-[4%] -bottom-[10%]"
+    data-parallax={parallax > 0 ? parallax : undefined}
+    data-parallax-trigger={parallax > 0 ? '#inicio' : undefined}
+  >
+    {image ? (
+      <Image
+        src={image}
+        alt={alt}
+        widths={[768, 1280, 1920, 2560]}
+        sizes="100vw"
+        loading="eager"
+        fetchpriority="high"
+        class="size-full object-cover"
+      />
+    ) : (
+      <DuskScene />
+    )}
+  </div>
+
+  <!-- Scrims: legibilidad del header (arriba), del título (izquierda) y transición al fondo (abajo). -->
+  <div class="absolute inset-x-0 top-0 h-40 bg-linear-to-b from-deep/70 to-transparent"></div>
+  <div class="scrim-left absolute inset-y-0 left-0 w-full lg:w-2/3"></div>
+  <div class="scrim-bottom absolute inset-0"></div>
+</div>

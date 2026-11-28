@@ -1,0 +1,30 @@
+---
+/**
+ * Pie de página sobrio: marca, enlaces y copyright.
+ */
+import { footerLinks, site } from '@config/site';
+import BrandMark from './BrandMark.astro';
+
+const year = new Date().getFullYear();
+---
+
+<footer
+  id="contacto"
+  class="mx-auto flex max-w-[110rem] flex-col items-start gap-6 px-gutter py-10 text-meta text-ink-muted md:flex-row md:items-center md:justify-between"
+>
+  <BrandMark />
+  <nav aria-label="Pie de página">
+    <ul class="flex flex-wrap gap-x-6 gap-y-2">
+      {footerLinks.map((link) => (
+        <li>
+          <a href={link.href} class="transition-colors hover:text-ink">
+            {link.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+  <p>
+    © {year} {site.name}. Todos los derechos reservados.
+  </p>
+</footer>

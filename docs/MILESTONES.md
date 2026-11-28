@@ -9,7 +9,7 @@ Estado: ✅ hecho · 🚧 en progreso · ⏳ pendiente
 | M1  | Design tokens + Tailwind      | ✅     | Tailwind v4, tokens del JSON, fuentes, estilos base, `DESIGN_SYSTEM.md`         |
 | M2  | Base de animaciones (GSAP)    | ✅     | GSAP + ScrollTrigger, presets, `data-animate`, soporte `prefers-reduced-motion` |
 | M3  | Componentes UI base           | ✅     | GlassPanel, Button, IconButton, Icon (Lucide), Rating, Eyebrow, PanelHeader     |
-| M4  | Layout y navegación           | ⏳     | BaseLayout (SEO/head), SiteHeader, NavItem, fondo inmersivo                     |
+| M4  | Layout y navegación           | ✅     | BaseLayout (SEO/head), SiteHeader, NavItem, fondo inmersivo                     |
 | M5  | Secciones de la landing       | ⏳     | Hero, panel de experiencias, clima, mapa, barra de acciones, datos tipados      |
 | M6  | Responsive + a11y + animación | ⏳     | Ajustes mobile/tablet, foco, contraste, animaciones de entrada y hover          |
 | M7  | Pulido y producción           | ⏳     | SEO/OG, robots/sitemap, rendimiento de imágenes, README final                   |
@@ -50,3 +50,10 @@ Estado: ✅ hecho · 🚧 en progreso · ⏳ pendiente
   `PanelHeader`, `Avatar` + barrel `index.ts`.
 - Registro de iconos Lucide tipado en `src/lib/icons.ts` (`@lucide/astro`).
 - `docs/COMPONENTS.md`.
+
+### M4 — Layout y navegación ✅
+
+- `BaseLayout` con SEO (`Seo.astro`: meta, Open Graph, Twitter), skip link y animaciones.
+- `src/config/site.ts` (identidad + navegación) y `src/types` (tipos compartidos; alias `@/types`).
+- `SiteHeader` (nav por iconos con estado activo, menú con `popover` nativo), `NavItem`, `BrandMark`, `SiteFooter`.
+- `SceneBackground` + `DuskScene`: ilustración SVG procedural de respaldo mientras no haya imagen hero.

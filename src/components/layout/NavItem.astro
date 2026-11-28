@@ -1,0 +1,32 @@
+---
+/**
+ * Ítem de navegación con icono. El estado activo (data-active) aplica la receta del sistema:
+ * fondo azul translúcido, borde azul claro y glow suave, con transición.
+ */
+import Icon from '@components/ui/Icon.astro';
+import type { NavItem } from '@/types';
+
+type Props = NavItem & {
+  active?: boolean;
+};
+
+const { label, href, icon, active = false } = Astro.props;
+---
+
+<li class="shrink-0">
+  <a
+    href={href}
+    data-nav-item
+    data-active={active ? '' : undefined}
+    aria-current={active ? 'true' : undefined}
+    class:list={[
+      'flex min-h-11 items-center gap-2 rounded-nav border border-transparent px-3.5 py-2 text-meta font-medium text-ink-soft',
+      'transition-[color,background-color,border-color,box-shadow] duration-(--motion-slow) ease-out-soft',
+      'hover:bg-glass-light hover:text-ink',
+      'data-active:border-nav-active-line data-active:bg-nav-active data-active:text-ink data-active:shadow-glow',
+    ]}
+  >
+    <Icon name={icon} size={18} />
+    <span>{label}</span>
+  </a>
+</li>
