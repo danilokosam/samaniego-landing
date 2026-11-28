@@ -109,6 +109,20 @@ export interface Festivity {
   sources: Link[];
 }
 
+export interface ImageCredit {
+  author: string;
+  license: string;
+  licenseUrl: string;
+  sourceUrl: string;
+}
+
+/** Foto de una card (noticia o fiesta) con su crédito. */
+export interface NewsImage {
+  src: ImageMetadata;
+  alt: string;
+  credit: ImageCredit;
+}
+
 export interface GalleryImage {
   id: string;
   src: ImageMetadata;

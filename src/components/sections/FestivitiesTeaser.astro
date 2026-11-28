@@ -8,6 +8,8 @@ import GlassPanel from '@components/ui/GlassPanel.astro';
 import Icon from '@components/ui/Icon.astro';
 import FluidBackdrop from '@components/art/FluidBackdrop.astro';
 import Carousel from '@components/blocks/Carousel.astro';
+import CardImage from '@components/ui/CardImage.astro';
+import { getFestivityImage } from '@lib/festivities';
 import { gallery } from '@data/gallery';
 import type { Festivity } from '@/types';
 
@@ -54,8 +56,14 @@ const { items, class: className } = Astro.props;
           as="article"
           interactive
           padding="lg"
-          class="relative flex h-full flex-col gap-4"
+          class="group relative flex h-full flex-col gap-4 overflow-hidden"
         >
+          {getFestivityImage(festivity.slug) && (
+            <CardImage
+              image={getFestivityImage(festivity.slug)!}
+              bleed="-mx-5 -mt-5 md:-mx-6 md:-mt-6"
+            />
+          )}
           <div class="flex items-center justify-between gap-3">
             <span class="flex size-11 items-center justify-center rounded-card border border-line-subtle bg-glass-light text-accent">
               <Icon name={festivity.icon} size={22} />

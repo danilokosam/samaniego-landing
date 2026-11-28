@@ -5,6 +5,8 @@
 import GlassPanel from '@components/ui/GlassPanel.astro';
 import Icon from '@components/ui/Icon.astro';
 import PageLayout from '@layouts/PageLayout.astro';
+import CardImage from '@components/ui/CardImage.astro';
+import { getFestivityImage } from '@lib/festivities';
 import { getParentRoute } from '@lib/nav/back';
 import { festivities } from '@data/festivities';
 ---
@@ -27,10 +29,18 @@ import { festivities } from '@data/festivities';
         padding="lg"
         id={festivity.slug}
         aria-labelledby={`${festivity.slug}-titulo`}
-        class="grid scroll-mt-28 gap-8 lg:grid-cols-[minmax(0,1fr)_20rem]"
+        class="group grid scroll-mt-28 gap-8 overflow-hidden lg:grid-cols-[minmax(0,1fr)_20rem]"
         data-animate="fade-up"
         data-animate-delay={String(index * 0.08)}
       >
+        {getFestivityImage(festivity.slug) && (
+          <CardImage
+            image={getFestivityImage(festivity.slug)!}
+            aspect="aspect-[21/9]"
+            bleed="-mx-5 -mt-5 md:-mx-6 md:-mt-6 lg:col-span-2"
+            sizes="(min-width: 1024px) 70rem, 92vw"
+          />
+        )}
         <div class="space-y-5">
           <div class="flex items-center gap-3">
             <span class="flex size-12 items-center justify-center rounded-card border border-line-subtle bg-glass-light text-accent">

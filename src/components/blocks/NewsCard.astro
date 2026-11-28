@@ -4,7 +4,9 @@
  * Toda la card es clicable (enlace "estirado" sobre el título). Sin reacciones ni comentarios.
  */
 import GlassPanel from '@components/ui/GlassPanel.astro';
+import CardImage from '@components/ui/CardImage.astro';
 import Icon from '@components/ui/Icon.astro';
+import { newsImages } from '@data/news-images';
 import { NEWS_CATEGORY_ICONS, formatNewsDate, newsHref } from '@lib/news';
 import type { NewsItem } from '@/types';
 
@@ -24,13 +26,15 @@ const {
   class: className,
 } = Astro.props;
 const Heading = headingLevel;
+const image = newsImages[slug];
 ---
 
 <GlassPanel
   as="article"
   interactive
-  class:list={['group relative flex h-full flex-col gap-4', className]}
+  class:list={['group relative flex h-full flex-col gap-4 overflow-hidden', className]}
 >
+  {image && <CardImage image={image} />}
   <div class="flex items-center justify-between gap-3">
     <p class="eyebrow inline-flex items-center gap-2 text-accent">
       <span class="flex size-8 items-center justify-center rounded-[0.625rem] border border-line-subtle bg-glass-light">

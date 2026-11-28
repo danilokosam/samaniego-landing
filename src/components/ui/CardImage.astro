@@ -1,0 +1,49 @@
+---
+/**
+ * Foto superior de una card con su crédito en una esquina (autor · licencia, enlazado a la fuente).
+ * Se coloca como primer hijo de una card con padding: los márgenes negativos la llevan al borde.
+ *
+ *   <CardImage image={newsImages[slug]} />
+ */
+import { Image } from 'astro:assets';
+import type { NewsImage } from '@/types';
+
+interface Props {
+  image: NewsImage;
+  /** Relación de aspecto (clase Tailwind). */
+  aspect?: string;
+  /** Márgenes negativos para llegar al borde de la card. */
+  bleed?: string;
+  sizes?: string;
+  class?: string;
+}
+
+const {
+  image,
+  aspect = 'aspect-[16/10]',
+  bleed = '-mx-4 -mt-4 md:-mx-5 md:-mt-5',
+  sizes = '(min-width: 1280px) 30rem, (min-width: 768px) 45vw, 92vw',
+  class: className,
+} = Astro.props;
+---
+
+<div class:list={['relative overflow-hidden rounded-t-[inherit]', aspect, bleed, className]}>
+  <Image
+    src={image.src}
+    alt={image.alt}
+    widths={[480, 800, 1200]}
+    sizes={sizes}
+    class="size-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+  />
+  <div class="absolute inset-x-0 bottom-0 h-1/3 bg-linear-to-t from-deep/60 to-transparent"></div>
+  <p class="absolute right-2 bottom-1.5 z-[1] max-w-[85%] truncate text-[0.625rem] text-white/80">
+    <a
+      href={image.credit.sourceUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="relative z-[2] hover:text-white hover:underline"
+    >
+      Foto: {image.credit.author} · {image.credit.license}
+    </a>
+  </p>
+</div>

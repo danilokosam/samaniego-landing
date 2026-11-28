@@ -7,6 +7,8 @@ import NewsCard from '@components/blocks/NewsCard.astro';
 import GlassPanel from '@components/ui/GlassPanel.astro';
 import Icon from '@components/ui/Icon.astro';
 import PageLayout from '@layouts/PageLayout.astro';
+import { Image } from 'astro:assets';
+import { newsImages } from '@data/news-images';
 import { getParentRoute } from '@lib/nav/back';
 import { news } from '@data/news';
 import {
@@ -31,6 +33,7 @@ if (!item) throw new Error(`Noticia no encontrada: ${Astro.props.slug}`);
 
 const { newer, older } = getAdjacentNews(item.slug);
 const related = getRelatedNews(item.slug, 3);
+const image = newsImages[item.slug];
 const pager =
   'group flex flex-col gap-1 rounded-card border border-line-subtle bg-glass-light p-4 transition-colors hover:border-line-bright';
 ---
@@ -46,6 +49,31 @@ const pager =
   activeHref="/noticias"
   headingTransition={`news-${item.slug}`}
 >
+  {image && (
+    <figure class="mb-6 max-w-3xl">
+      <Image
+        src={image.src}
+        alt={image.alt}
+        widths={[640, 960, 1200]}
+        sizes="(min-width: 768px) 48rem, 92vw"
+        loading="eager"
+        class="aspect-[16/9] w-full rounded-panel border border-line object-cover shadow-glass"
+      />
+      <figcaption class="mt-2 text-[0.75rem] text-ink-muted">
+        Foto: {image.credit.author} · {image.credit.license} ·{' '}
+        <a
+          href={image.credit.sourceUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="underline-offset-2 hover:text-ink hover:underline"
+        >
+          Fuente
+        </a>{' '}
+        · Imagen ilustrativa
+      </figcaption>
+    </figure>
+  )}
+
   <GlassPanel as="article" variant="strong" padding="lg" aria-label={item.title} class="max-w-3xl">
     <p class="mb-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-meta text-ink-muted">
       <Icon name="calendar" size={15} class="text-accent" />
