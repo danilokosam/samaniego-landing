@@ -47,13 +47,14 @@ Los iconos se registran en `src/lib/icons.ts` (Lucide). Para usar uno nuevo:
 
 Piezas compuestas que reciben un objeto de datos tipado (ver `src/types`).
 
-| Componente       | Props (tipo)                   | Descripción                                                                                                                                               |
-| ---------------- | ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `ExperienceItem` | `PlaceSummary` + `template`    | Thumbnail por icono, categoría, nombre y —solo con datos de Google— valoración y reseña. `template` genera la plantilla con `data-field` para el cliente. |
-| `WeatherCard`    | `title`, `data-*`              | Clima real de Samaniego (Open-Meteo, en cliente) con icono WMO; marcadores hasta cargar y aviso si falla. Cita la fuente.                                 |
-| `MapCard`        | `MapPreview` + `data-*`        | Vista previa de mapa oscura con ruta y pins (`MapIllustration`).                                                                                          |
-| `NewsCard`       | `NewsItem` + `headingLevel`    | Categoría con icono, fecha (`<time>`), título y descripción. Solo lectura.                                                                                |
-| `ActionCard`     | `ActionItem` + `id`, `stacked` | Tarjeta glass interactiva. `stacked` apila icono/texto en mobile.                                                                                         |
+| Componente       | Props (tipo)                     | Descripción                                                                                                                                                                                                                                                      |
+| ---------------- | -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Carousel`       | `items: GalleryImage[]`, `label` | Carrusel 3D _coverflow_: autoplay 5 s, clic en la imagen = pausa/reanuda, arrastre (ratón/táctil), flechas, puntos, teclado, botón de pausa; sin autoplay con reduced motion. Crédito (autor · licencia · fuente) bajo cada foto. Lógica: `src/lib/carousel.ts`. |
+| `ExperienceItem` | `PlaceSummary` + `template`      | Thumbnail por icono, categoría, nombre y —solo con datos de Google— valoración y reseña. `template` genera la plantilla con `data-field` para el cliente.                                                                                                        |
+| `WeatherCard`    | `title`, `data-*`                | Clima real de Samaniego (Open-Meteo, en cliente) con icono WMO; marcadores hasta cargar y aviso si falla. Cita la fuente.                                                                                                                                        |
+| `MapCard`        | `MapPreview` + `data-*`          | Vista previa de mapa oscura con ruta y pins (`MapIllustration`).                                                                                                                                                                                                 |
+| `NewsCard`       | `NewsItem` + `headingLevel`      | Categoría con icono, fecha (`<time>`), título y descripción. Solo lectura.                                                                                                                                                                                       |
+| `ActionCard`     | `ActionItem` + `id`, `stacked`   | Tarjeta glass interactiva. `stacked` apila icono/texto en mobile.                                                                                                                                                                                                |
 
 ## Secciones — `src/components/sections/`
 

@@ -58,3 +58,16 @@ export const heroCredit = { author: 'Nombre', license: 'CC BY 4.0', url: 'https:
 ```
 
 El crédito aparece en el pie de página (`PhotoCredit`).
+
+## Galería de fiestas (carrusel)
+
+Las fotos del carrusel (`src/data/gallery.ts`) son de Wikimedia Commons con licencias que permiten uso
+comercial **con atribución**: CC0, CC BY 2.0 y CC BY-SA 4.0. El crédito (autor, licencia y enlace a la fuente)
+se muestra bajo cada imagen. Al estar redimensionadas, las CC BY-SA mantienen esa licencia.
+
+- No hay fotos libres de las fiestas **en Samaniego**: las del carnaval son de Pasto y las de bandas de
+  Sincelejo, y se rotulan como tales ("imagen ilustrativa").
+- Para añadir una foto: guárdala en `src/assets/images/fiestas/`, impórtala en `gallery.ts` y rellena
+  `author`, `license`, `licenseUrl` y `sourceUrl`. Los tests exigen licencia CC y fuente.
+- **Dar crédito no autoriza a usar fotos con copyright**: sin licencia libre o permiso escrito del autor,
+  no se pueden publicar aunque se le cite.

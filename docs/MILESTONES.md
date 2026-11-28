@@ -26,6 +26,7 @@ Estado: ✅ hecho · 🚧 en progreso · ⏳ pendiente
 | M18 | Documentación de desarrollo   | ✅     | `DEVELOPER.md`: fuentes de datos, mapas, reseñas, noticias en tiempo real       |
 | M19 | Fiestas + UX de navegación    | ✅     | `/fiestas`, menú solo en móvil, View Transitions entre páginas                  |
 | M20 | Navegación móvil + volver     | ✅     | Menú hamburguesa completo en móvil, imagen reencuadrada, flechas "Volver a…"    |
+| M21 | Carrusel de fiestas           | ✅     | Coverflow 3D con autoplay, pausa al clic, arrastre; fotos CC con créditos       |
 
 ## Registro
 
@@ -201,6 +202,15 @@ Estado: ✅ hecho · 🚧 en progreso · ⏳ pendiente
 - Imagen del pueblo reencuadrada en móvil (escena a 60svh con el texto debajo) y sin velo lateral.
 - `BackLink` en subrutas (`/noticias`, `/noticias/2…`, artículos, `/fiestas`, `/mapa`): vuelve con el historial
   si se llegó desde el sitio; si no, a la ruta padre (`getParentRoute`).
+
+### M21 — Carrusel de fiestas ✅
+
+- Tests primero: `tests/unit/carousel.test.ts` (posiciones circulares, arrastre, licencias de la galería) y
+  `tests/dom/carousel.test.ts` (autoplay, pausa al clic, botón de pausa, flechas, puntos, teclado, arrastre,
+  reduced motion, créditos).
+- `Carousel` (coverflow 3D) en `/fiestas` y en "Fiestas y tradiciones" del inicio.
+- 7 fotos de Wikimedia Commons con licencia libre y crédito bajo cada imagen (`src/data/gallery.ts`).
+  No se usaron fotos con copyright: citar al autor no da permiso de uso.
 
 ## Próximos pasos sugeridos
 

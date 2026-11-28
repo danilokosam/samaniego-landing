@@ -1,0 +1,225 @@
+---
+/**
+ * Carrusel 3D tipo "coverflow" (imagen activa al centro, vecinas giradas en perspectiva).
+ * - Avanza solo cada 5 s · clic en la imagen = pausa/reanuda · arrastre con ratón o dedo
+ * - Flechas, puntos y teclado (←/→) · botón de pausa (WCAG 2.2.2) · sin autoplay con reduced motion
+ * - Crédito de cada foto bajo la imagen (autor, licencia y fuente)
+ * Lógica: src/lib/carousel.ts (probada en tests/dom/carousel.test.ts).
+ */
+import { Image } from 'astro:assets';
+import Icon from '@components/ui/Icon.astro';
+import { positionFor, relativeOffset } from '@lib/carousel';
+import type { GalleryImage } from '@/types';
+
+interface Props {
+  items: GalleryImage[];
+  label: string;
+  class?: string;
+}
+
+const { items, label, class: className } = Astro.props;
+const total = items.length;
+const control =
+  'flex size-11 items-center justify-center rounded-full border border-line-subtle bg-glass-light text-ink-soft transition-colors duration-(--motion-base) hover:border-line-bright hover:text-ink';
+---
+
+<section
+  data-carousel
+  aria-roledescription="carrusel"
+  aria-label={label}
+  tabindex="0"
+  class:list={['carousel relative outline-none', className]}
+>
+  <div
+    data-carousel-stage
+    class="carousel-stage relative h-[clamp(15rem,52vw,34rem)] cursor-grab touch-pan-y select-none active:cursor-grabbing"
+  >
+    {items.map((item, index) => {
+      const pos = positionFor(relativeOffset(index, 0, total));
+      return (
+        <figure
+          data-slide
+          data-pos={pos}
+          role="group"
+          aria-roledescription="diapositiva"
+          aria-label={`${index + 1} de ${total}: ${item.title}`}
+          aria-hidden={pos === '0' ? undefined : 'true'}
+          inert={pos !== '0'}
+          class="carousel-slide absolute inset-y-0 left-1/2 flex w-[min(86%,58rem)] flex-col"
+        >
+          <div
+            data-slide-media
+            class="relative min-h-0 flex-1 overflow-hidden rounded-panel border border-line bg-slate shadow-glass"
+          >
+            <Image
+              src={item.src}
+              alt={item.alt}
+              widths={[640, 960, 1280, 1600]}
+              sizes="(min-width: 1024px) 58rem, 86vw"
+              loading={Math.abs(relativeOffset(index, 0, total)) <= 1 ? 'eager' : 'lazy'}
+              draggable="false"
+              class="pointer-events-none size-full object-cover"
+            />
+            <div class="scrim-bottom pointer-events-none absolute inset-x-0 bottom-0 h-1/2" />
+            <div class="pointer-events-none absolute inset-x-0 bottom-0 p-5 md:p-7">
+              <p class="eyebrow hidden text-gold sm:block">{item.place}</p>
+              <h3 class="mt-1 font-display text-[clamp(1.5rem,3vw,2.5rem)] leading-tight text-ink">
+                {item.title}
+              </h3>
+            </div>
+          </div>
+          <figcaption class="carousel-caption mt-3 text-center text-[0.75rem] text-ink-muted">
+            <span>
+              Foto: {item.author} · {item.license}
+            </span>
+            <span aria-hidden="true"> · </span>
+            <a
+              href={item.sourceUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="underline-offset-2 hover:text-ink hover:underline"
+              aria-label={`Fuente: Wikimedia Commons (${item.author})`}
+            >
+              Wikimedia Commons
+            </a>
+            <span aria-hidden="true"> · </span>
+            <a
+              href={item.licenseUrl}
+              target="_blank"
+              rel="noopener noreferrer license"
+              class="underline-offset-2 hover:text-ink hover:underline"
+            >
+              Licencia
+            </a>
+          </figcaption>
+        </figure>
+      );
+    })}
+  </div>
+
+  <div class="mt-6 flex items-center justify-center gap-3">
+    <button type="button" data-carousel-prev class={control} aria-label="Imagen anterior">
+      <Icon name="chevron-left" size={20} />
+    </button>
+    <div class="flex items-center gap-1.5">
+      {items.map((item, index) => (
+        <button
+          type="button"
+          data-carousel-dot
+          aria-label={`Ir a la imagen ${index + 1}`}
+          aria-current={index === 0 ? 'true' : undefined}
+          title={item.title}
+          class="carousel-dot h-2 w-2 rounded-full bg-line transition-all duration-(--motion-slow) aria-[current=true]:w-6 aria-[current=true]:bg-gold"
+        />
+      ))}
+    </div>
+    <button
+      type="button"
+      data-carousel-toggle
+      data-state="playing"
+      class={control}
+      aria-label="Pausar"
+    >
+      <span class="carousel-icon-pause">
+        <Icon name="pause" size={18} />
+      </span>
+      <span class="carousel-icon-play">
+        <Icon name="play" size={18} />
+      </span>
+    </button>
+    <button type="button" data-carousel-next class={control} aria-label="Imagen siguiente">
+      <Icon name="chevron-right" size={20} />
+    </button>
+  </div>
+</section>
+
+<style>
+  .carousel-stage {
+    perspective: 1800px;
+    --drag: 0px;
+  }
+
+  .carousel-slide {
+    translate: var(--drag) 0;
+    transform-style: preserve-3d;
+    transition:
+      transform 700ms var(--ease-out-soft),
+      opacity 500ms var(--ease-out-soft),
+      filter 500ms var(--ease-out-soft);
+  }
+
+  .carousel-stage[data-dragging] .carousel-slide {
+    transition: none;
+  }
+
+  .carousel-slide[data-pos='0'] {
+    z-index: 3;
+    transform: translateX(-50%);
+  }
+
+  .carousel-slide[data-pos='1'],
+  .carousel-slide[data-pos='2'] {
+    transform-origin: left center;
+  }
+
+  .carousel-slide[data-pos='-1'],
+  .carousel-slide[data-pos='-2'] {
+    transform-origin: right center;
+  }
+
+  .carousel-slide[data-pos='1'] {
+    z-index: 2;
+    transform: translateX(calc(-50% + 104%)) rotateY(-42deg) scale(0.9);
+    filter: brightness(0.6) saturate(0.85);
+  }
+
+  .carousel-slide[data-pos='-1'] {
+    z-index: 2;
+    transform: translateX(calc(-50% - 104%)) rotateY(42deg) scale(0.9);
+    filter: brightness(0.6) saturate(0.85);
+  }
+
+  .carousel-slide[data-pos='2'] {
+    z-index: 1;
+    opacity: 0;
+    transform: translateX(calc(-50% + 150%)) rotateY(-55deg) scale(0.75);
+  }
+
+  .carousel-slide[data-pos='-2'] {
+    z-index: 1;
+    opacity: 0;
+    transform: translateX(calc(-50% - 150%)) rotateY(55deg) scale(0.75);
+  }
+
+  .carousel-slide[data-pos='hidden'] {
+    z-index: 0;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(-50%) scale(0.6);
+  }
+
+  .carousel-slide:not([data-pos='0']) .carousel-caption {
+    opacity: 0;
+  }
+
+  .carousel-slide[data-pos='0'] [data-slide-media] {
+    cursor: pointer;
+  }
+
+  [data-carousel-toggle][data-state='playing'] .carousel-icon-play,
+  [data-carousel-toggle][data-state='paused'] .carousel-icon-pause {
+    display: none;
+  }
+
+  .carousel:focus-visible {
+    outline: 2px solid var(--color-nav-active-line);
+    outline-offset: 6px;
+    border-radius: var(--radius-panel);
+  }
+</style>
+
+<script>
+  import { initCarousel } from '@lib/carousel';
+
+  document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((root) => initCarousel(root));
+</script>

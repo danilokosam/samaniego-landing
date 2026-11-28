@@ -109,6 +109,21 @@ export interface Festivity {
   sources: Link[];
 }
 
+export interface GalleryImage {
+  id: string;
+  src: ImageMetadata;
+  alt: string;
+  title: string;
+  /** Lugar/evento real de la foto (p. ej. "Imagen ilustrativa · …"). */
+  place: string;
+  /** slug de la fiesta (src/data/festivities.ts). */
+  festivity: string;
+  author: string;
+  license: string;
+  licenseUrl: string;
+  sourceUrl: string;
+}
+
 export interface SeoProps {
   title?: string;
   description?: string;

@@ -6,6 +6,8 @@ import Button from '@components/ui/Button.astro';
 import Eyebrow from '@components/ui/Eyebrow.astro';
 import GlassPanel from '@components/ui/GlassPanel.astro';
 import Icon from '@components/ui/Icon.astro';
+import Carousel from '@components/blocks/Carousel.astro';
+import { gallery } from '@data/gallery';
 import type { Festivity } from '@/types';
 
 interface Props {
@@ -33,6 +35,12 @@ const { items, class: className } = Astro.props;
       <Icon slot="icon-end" name="arrow-right" size={18} />
     </Button>
   </div>
+
+  <Carousel
+    items={gallery}
+    label="Galería de fiestas"
+    class="-mx-gutter mb-10 overflow-x-clip px-gutter pb-2"
+  />
 
   <ul class="grid gap-5 md:grid-cols-2" data-animate="fade-up" data-animate-stagger="0.08">
     {items.map((festivity) => (
