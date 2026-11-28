@@ -17,8 +17,17 @@ export const WEATHER_ICONS: WeatherIcon[] = [
   'cloud-lightning',
 ];
 
+export interface HourlyForecast {
+  /** Hora local "HH:MM". */
+  time: string;
+  temperature: number;
+  icon: WeatherIcon;
+}
+
 export interface CurrentWeather {
   temperature: number;
+  /** Sensación térmica (°C). */
+  feelsLike: number;
   humidity: number;
   /** km/h */
   wind: number;
@@ -26,14 +35,34 @@ export interface CurrentWeather {
   low: number;
   condition: string;
   icon: WeatherIcon;
+  /** Probabilidad máxima de lluvia del día (%). */
+  rainChance: number;
+  /** Índice UV máximo del día. */
+  uvIndex: number;
+  sunrise: string;
+  sunset: string;
+  /** Próximas 4 horas. */
+  hourly: HourlyForecast[];
+}
+
+/** Nivel del índice UV según la escala de la OMS. */
+export function uvLevel(uv: number): string {
+  if (uv < 3) return 'Bajo';
+  if (uv < 6) return 'Moderado';
+  if (uv < 8) return 'Alto';
+  if (uv < 11) return 'Muy alto';
+  return 'Extremo';
 }
 
 export function weatherUrl(point: GeoPoint): string {
   const params = new URLSearchParams({
     latitude: String(point.lat),
     longitude: String(point.lng),
-    current: 'temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code',
-    daily: 'temperature_2m_max,temperature_2m_min',
+    current: 'temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,weather_code',
+    daily:
+      'temperature_2m_max,temperature_2m_min,precipitation_probability_max,uv_index_max,sunrise,sunset',
+    hourly: 'temperature_2m,weather_code',
+    forecast_hours: '8',
     timezone: 'America/Bogota',
     forecast_days: '1',
     wind_speed_unit: 'kmh',
@@ -59,16 +88,28 @@ export function describeWeatherCode(code: number): { condition: string; icon: We
 const isNumber = (value: unknown): value is number =>
   typeof value === 'number' && Number.isFinite(value);
 
+const hhmm = (isoLocal: unknown): string =>
+  typeof isoLocal === 'string' && isoLocal.length >= 16 ? isoLocal.slice(11, 16) : '—';
+
 /** Valida y transforma la respuesta de Open-Meteo. */
 export function parseWeather(json: unknown): CurrentWeather {
   const data = json as {
     current?: Record<string, unknown>;
-    daily?: { temperature_2m_max?: unknown[]; temperature_2m_min?: unknown[] };
+    daily?: Record<string, unknown[] | undefined>;
+    hourly?: { time?: unknown[]; temperature_2m?: unknown[]; weather_code?: unknown[] };
   };
   const current = data?.current ?? {};
-  const high = data?.daily?.temperature_2m_max?.[0];
-  const low = data?.daily?.temperature_2m_min?.[0];
-  const { temperature_2m, relative_humidity_2m, wind_speed_10m, weather_code } = current;
+  const daily = data?.daily ?? {};
+  const first = (key: string) => daily[key]?.[0];
+  const high = first('temperature_2m_max');
+  const low = first('temperature_2m_min');
+  const {
+    temperature_2m,
+    apparent_temperature,
+    relative_humidity_2m,
+    wind_speed_10m,
+    weather_code,
+  } = current;
 
   if (
     !isNumber(temperature_2m) ||
@@ -81,13 +122,40 @@ export function parseWeather(json: unknown): CurrentWeather {
     throw new Error('Respuesta de Open-Meteo incompleta');
   }
 
+  // Próximas 4 horas posteriores a la hora actual.
+  const times = data?.hourly?.time ?? [];
+  const now = typeof current.time === 'string' ? current.time : '';
+  const start = Math.max(
+    0,
+    times.findIndex((t) => typeof t === 'string' && t > now),
+  );
+  const hourly: HourlyForecast[] = [];
+  for (let i = start; i < times.length && hourly.length < 4; i++) {
+    const temp = data.hourly?.temperature_2m?.[i];
+    const code = data.hourly?.weather_code?.[i];
+    if (!isNumber(temp) || !isNumber(code)) continue;
+    hourly.push({
+      time: hhmm(times[i]),
+      temperature: Math.round(temp),
+      icon: describeWeatherCode(code).icon,
+    });
+  }
+
+  const rain = first('precipitation_probability_max');
+  const uv = first('uv_index_max');
   return {
     temperature: Math.round(temperature_2m),
+    feelsLike: Math.round(isNumber(apparent_temperature) ? apparent_temperature : temperature_2m),
     humidity: Math.round(relative_humidity_2m),
     wind: Math.round(wind_speed_10m),
     high: Math.round(high),
     low: Math.round(low),
     ...describeWeatherCode(weather_code),
+    rainChance: isNumber(rain) ? Math.round(rain) : 0,
+    uvIndex: isNumber(uv) ? Math.round(uv) : 0,
+    sunrise: hhmm(first('sunrise')),
+    sunset: hhmm(first('sunset')),
+    hourly,
   };
 }
 

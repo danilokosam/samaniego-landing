@@ -1,10 +1,11 @@
 /**
  * Controlador en cliente de la tarjeta de clima ([data-weather]).
- * Rellena [data-field="temperature|condition|high-low|humidity|wind"] y muestra el icono
+ * Rellena [data-field="temperature|condition|high-low|humidity|wind|feels-like|rain|uv|sun"],
+ * las próximas horas ([data-hour]) y muestra el icono
  * [data-weather-icon=…] correspondiente. Si falla, lo indica sin inventar datos.
  */
 import { SAMANIEGO } from '@config/location';
-import { fetchWeather as fetchOpenMeteo, type CurrentWeather } from './open-meteo';
+import { fetchWeather as fetchOpenMeteo, uvLevel, type CurrentWeather } from './open-meteo';
 
 export interface WeatherDeps {
   fetchWeather?: () => Promise<CurrentWeather>;
@@ -37,7 +38,26 @@ export async function initWeather(root: HTMLElement, deps: WeatherDeps = {}): Pr
     `Máxima ${weather.high} grados, mínima ${weather.low} grados`,
   );
 
+  setField(root, 'feels-like', `${weather.feelsLike}°`);
+  setField(root, 'rain', `${weather.rainChance}%`);
+  setField(root, 'uv', `${weather.uvIndex} · ${uvLevel(weather.uvIndex)}`);
+  setField(root, 'sun', `${weather.sunrise} · ${weather.sunset}`);
+
   for (const icon of root.querySelectorAll<HTMLElement>('[data-weather-icon]')) {
     icon.hidden = icon.dataset.weatherIcon !== weather.icon;
   }
+
+  const slots = Array.from(root.querySelectorAll<HTMLElement>('[data-hour]'));
+  slots.forEach((slot, index) => {
+    const hour = weather.hourly[index];
+    slot.hidden = !hour;
+    if (!hour) return;
+    const time = slot.querySelector('[data-hour-time]');
+    const temp = slot.querySelector('[data-hour-temp]');
+    if (time) time.textContent = hour.time;
+    if (temp) temp.textContent = `${hour.temperature}°`;
+    for (const icon of slot.querySelectorAll<HTMLElement>('[data-hour-icon]')) {
+      icon.hidden = icon.dataset.hourIcon !== hour.icon;
+    }
+  });
 }

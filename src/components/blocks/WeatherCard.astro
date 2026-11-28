@@ -1,12 +1,24 @@
 ---
 /**
- * Clima actual de Samaniego (Open-Meteo, en cliente). Sin datos inventados: hasta que llega la
+ * Clima actual de Samaniego (Open-Meteo, en cliente): temperatura, estado, máx/mín, humedad, viento,
+ * sensación térmica, probabilidad de lluvia, índice UV, amanecer/atardecer y próximas 4 horas. Sin datos inventados: hasta que llega la
  * respuesta muestra marcadores, y si falla lo indica. Lógica: src/lib/weather/weather-card.ts.
  */
 import GlassPanel from '@components/ui/GlassPanel.astro';
 import Icon from '@components/ui/Icon.astro';
 import PanelHeader from '@components/ui/PanelHeader.astro';
+import type { IconName } from '@lib/icons';
 import { WEATHER_ICONS } from '@lib/weather/open-meteo';
+
+/** Datos secundarios (los rellena src/lib/weather/weather-card.ts por data-field). */
+const STATS: { label: string; field: string; icon: IconName }[] = [
+  { label: 'Humedad', field: 'humidity', icon: 'droplets' },
+  { label: 'Viento', field: 'wind', icon: 'wind' },
+  { label: 'Sensación térmica', field: 'feels-like', icon: 'thermometer' },
+  { label: 'Prob. de lluvia', field: 'rain', icon: 'umbrella' },
+  { label: 'Índice UV', field: 'uv', icon: 'sun' },
+  { label: 'Amanecer · atardecer', field: 'sun', icon: 'sunrise' },
+];
 
 interface Props {
   title?: string;
@@ -45,22 +57,48 @@ const { title = 'Clima ahora', class: className, ...rest } = Astro.props;
       — / —
     </p>
   </div>
-  <dl class="grid grid-cols-2 gap-2 border-t border-line-subtle pt-4 text-meta">
-    <div class="flex items-center gap-2">
-      <Icon name="droplets" size={16} class="text-nav-active-line" />
-      <dt class="sr-only">Humedad</dt>
-      <dd class="text-ink-soft" data-field="humidity">
-        —
-      </dd>
-    </div>
-    <div class="flex items-center gap-2">
-      <Icon name="wind" size={16} class="text-nav-active-line" />
-      <dt class="sr-only">Viento</dt>
-      <dd class="text-ink-soft" data-field="wind">
-        —
-      </dd>
-    </div>
+  <dl class="grid grid-cols-2 gap-x-4 gap-y-3 border-t border-line-subtle pt-4 text-meta">
+    {STATS.map((stat) => (
+      <div class="flex items-start gap-2.5">
+        <span class="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-[0.5rem] bg-glass-light text-nav-active-line">
+          <Icon name={stat.icon} size={15} />
+        </span>
+        <div class="min-w-0">
+          <dt class="text-[0.6875rem] text-ink-muted">{stat.label}</dt>
+          <dd class="font-medium text-ink" data-field={stat.field}>
+            —
+          </dd>
+        </div>
+      </div>
+    ))}
   </dl>
+
+  <div class="border-t border-line-subtle pt-4">
+    <p class="mb-3 text-[0.6875rem] tracking-[0.2em] text-ink-muted uppercase">Próximas horas</p>
+    <ul class="grid grid-cols-4 gap-2">
+      {[0, 1, 2, 3].map(() => (
+        <li
+          data-hour
+          class="flex flex-col items-center gap-1.5 rounded-[0.75rem] bg-glass-light px-1 py-2.5 text-meta"
+        >
+          <span data-hour-time class="text-[0.6875rem] text-ink-muted">
+            —
+          </span>
+          <span class="text-accent">
+            {WEATHER_ICONS.map((icon) => (
+              <span data-hour-icon={icon} hidden={icon !== 'cloud-sun'}>
+                <Icon name={icon} size={20} strokeWidth={1.5} />
+              </span>
+            ))}
+          </span>
+          <span data-hour-temp class="font-medium text-ink">
+            —
+          </span>
+        </li>
+      ))}
+    </ul>
+  </div>
+
   <p class="text-[0.6875rem] text-ink-muted">
     Datos:{' '}
     <a

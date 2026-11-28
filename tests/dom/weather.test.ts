@@ -7,12 +7,23 @@ import { mountAstro, renderAstro } from '../utils/render';
 
 const weather = {
   temperature: 18,
+  feelsLike: 16,
   humidity: 72,
   wind: 8,
   high: 21,
   low: 12,
   condition: 'Lluvia',
   icon: 'cloud-rain' as const,
+  rainChance: 65,
+  uvIndex: 7,
+  sunrise: '05:58',
+  sunset: '18:07',
+  hourly: [
+    { time: '14:00', temperature: 18, icon: 'cloud' as const },
+    { time: '15:00', temperature: 17, icon: 'cloud-rain' as const },
+    { time: '16:00', temperature: 16, icon: 'cloud-rain' as const },
+    { time: '17:00', temperature: 15, icon: 'cloud' as const },
+  ],
 };
 
 const card = (screen: { getByRole: (...args: any[]) => HTMLElement }) =>
@@ -23,6 +34,17 @@ describe('Tarjeta de clima', () => {
     const { screen } = await renderAstro(Home);
     const c = card(screen);
     expect(c.getByRole('status')).toHaveTextContent(/cargando/i);
+    for (const label of [
+      'Humedad',
+      'Viento',
+      'Sensación térmica',
+      'Prob. de lluvia',
+      'Índice UV',
+      'Amanecer · atardecer',
+    ]) {
+      expect(c.getByText(label)).toBeInTheDocument();
+    }
+    expect(c.getByText('Próximas horas')).toBeInTheDocument();
     expect(c.queryByText('18')).not.toBeInTheDocument();
     expect(c.getByRole('link', { name: /open-meteo/i })).toHaveAttribute(
       'href',
@@ -43,6 +65,23 @@ describe('Tarjeta de clima', () => {
     expect(c.getByText('72%')).toBeInTheDocument();
     expect(c.getByText('8 km/h')).toBeInTheDocument();
     expect(c.getByLabelText('Máxima 21 grados, mínima 12 grados')).toBeInTheDocument();
+    expect(document.querySelector('[data-field="feels-like"]')).toHaveTextContent('16°');
+    expect(c.getByText('65%')).toBeInTheDocument();
+    expect(c.getByText('7 · Alto')).toBeInTheDocument();
+    expect(c.getByText('05:58 · 18:07')).toBeInTheDocument();
+    const hours = Array.from(document.querySelectorAll<HTMLElement>('[data-hour]'));
+    expect(hours.map((h) => h.querySelector('[data-hour-time]')!.textContent)).toEqual([
+      '14:00',
+      '15:00',
+      '16:00',
+      '17:00',
+    ]);
+    expect(hours[1]!.querySelector('[data-hour-temp]')!.textContent).toBe('17°');
+    const visibleIcon = (h: HTMLElement) =>
+      Array.from(h.querySelectorAll<HTMLElement>('[data-hour-icon]'))
+        .filter((i) => !i.hidden)
+        .map((i) => i.dataset.hourIcon);
+    expect(visibleIcon(hours[1]!)).toEqual(['cloud-rain']);
     const icons = Array.from(document.querySelectorAll<HTMLElement>('[data-weather-icon]'));
     expect(icons.filter((i) => !i.hidden).map((i) => i.dataset.weatherIcon)).toEqual([
       'cloud-rain',
