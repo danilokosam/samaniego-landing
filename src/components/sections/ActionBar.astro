@@ -32,13 +32,13 @@ const { actions, primary, class: className } = Astro.props;
 
   <a
     href={primary.href}
-    class="group col-span-2 flex min-h-16 items-center justify-between gap-4 rounded-card border border-line bg-primary-gradient px-5 py-3 text-white shadow-blue transition-[transform,box-shadow,filter] duration-(--motion-base) ease-out-soft hover:-translate-y-0.5 hover:shadow-blue-hover hover:brightness-110 lg:col-span-1"
+    class="group col-span-2 flex min-h-16 items-center justify-between gap-4 rounded-card bg-cta text-cta-ink px-5 py-3 shadow-cta transition-[transform,background-color] duration-(--motion-base) ease-out-soft hover:-translate-y-0.5 hover:bg-cta-hover lg:col-span-1"
   >
     <span>
-      <span class="block font-medium">{primary.label}</span>
-      <span class="block text-meta text-white/90">{primary.description}</span>
+      <span class="block font-semibold">{primary.label}</span>
+      <span class="block text-meta text-cta-ink/70">{primary.description}</span>
     </span>
-    <span class="flex size-10 shrink-0 items-center justify-center rounded-full bg-white/15 transition-transform duration-(--motion-base) ease-out-soft group-hover:translate-x-0.5">
+    <span class="flex size-10 shrink-0 items-center justify-center rounded-button bg-cta-ink/8 transition-transform duration-(--motion-base) ease-out-soft group-hover:translate-x-0.5">
       <Icon name="arrow-right" size={20} />
     </span>
   </a>

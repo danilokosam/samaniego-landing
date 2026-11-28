@@ -19,14 +19,14 @@
 > **Paleta v2 (rediseño):** inspirada en la web de referencia (crepúsculo azul, papel cálido y coral).
 > El antiguo acento `gold` se renombró a `accent` (coral). Secciones claras: `paper` + `ink-dark`.
 >
-> | Token                         | Valor                 | Uso                                  |
-> | ----------------------------- | --------------------- | ------------------------------------ |
-> | `deep`                        | `#1a2230`             | Fondo oscuro (azul noche)            |
-> | `slate`                       | `#2c3e57`             | Azul crepúsculo                      |
-> | `paper`                       | `#ecebe7`             | Secciones claras                     |
-> | `ink-dark` / `ink-dark-muted` | `#1b2230` / `#4b5566` | Texto sobre `paper`                  |
-> | `accent` / `accent-soft`      | `#e8836b` / `#f2a28f` | Coral: marca, eyebrows, CTA primario |
-> | `blue`                        | `#6d8fc0`             | Periwinkle: nav activa, foco         |
+> | Token                         | Valor                 | Uso                          |
+> | ----------------------------- | --------------------- | ---------------------------- |
+> | `deep`                        | `#1a2230`             | Fondo oscuro (azul noche)    |
+> | `slate`                       | `#2c3e57`             | Azul crepúsculo              |
+> | `paper`                       | `#ecebe7`             | Secciones claras             |
+> | `ink-dark` / `ink-dark-muted` | `#1b2230` / `#4b5566` | Texto sobre `paper`          |
+> | `accent` / `accent-soft`      | `#e8836b` / `#f2a28f` | Coral: marca, eyebrows, pins |
+> | `blue`                        | `#6d8fc0`             | Periwinkle: nav activa, foco |
 >
 > La tabla siguiente describe la versión inicial; los valores vigentes están en `src/styles/tokens.css`.
 
@@ -117,49 +117,52 @@ Las cards (`glass`, `glass-strong`) son **vidrio esmerilado**: blanco translúci
 las secciones con cards llevan detrás `FluidBackdrop` (manchas azul/cian/violeta/dorado difuminadas que se
 mueven despacio, bordes desvanecidos; estático con reduced motion). El padre necesita `relative isolate`.
 
-### Liquid Glass (botones)
+### Botones
 
-| Utilidad             | Fondo                        | Uso                                          |
-| -------------------- | ---------------------------- | -------------------------------------------- |
-| `liquid-glass`       | `white/15` + brillo superior | CTA secundario sobre fondos oscuros/imágenes |
-| `liquid-glass-light` | `white/65`                   | CTA sobre fondos claros                      |
-| `liquid-glass-tint`  | azul de marca al 55 %        | CTA primario                                 |
+Planos, sin vidrio ni reflejos, con esquinas moderadas (`rounded-button`, 10px). Componente `Button`:
 
-Todas: `backdrop-filter: blur(24px) saturate(150%)`, borde `1px white/25`, sombra
-`inset 0 1px 0 0 white/45, 0 8px 24px -4px black/20`.
+| Variante       | Aspecto                                                                | Uso                                                    |
+| -------------- | ---------------------------------------------------------------------- | ------------------------------------------------------ |
+| `primary`      | Sólido `bg-cta` (papel claro `#f4f2ed`), texto `cta-ink`, `shadow-cta` | Acción principal: Cómo llegar, Usar mi ubicación…      |
+| `glass`        | Plano: `bg-white/6`, borde `white/20` (hover `white/12` y `white/40`)  | Secundaria: Ver todas las noticias, Conoce las fiestas |
+| `ghost`        | Solo texto, hover `white/10`                                           | Terciaria                                              |
+| `outline`      | Contorno `white/60` sobre fotos                                        | Hero y cabecera                                        |
+| `outline-dark` | Contorno tinta sobre papel                                             | Secciones claras                                       |
+
+Todos: `font-medium tracking-tight`, `transition-all duration-200 ease-out active:scale-[0.97]`. La barra
+"Cómo llegar" del inicio (`ActionBar`) usa el mismo sólido `bg-cta`.
 
 ## 6. Forma y profundidad
 
-| Token           | Valor | JSON               | Clase            |
-| --------------- | ----- | ------------------ | ---------------- |
-| `radius-frame`  | 40px  | outer_frame 36–48  | `rounded-frame`  |
-| `radius-panel`  | 26px  | large_panels 24–30 | `rounded-panel`  |
-| `radius-card`   | 18px  | small_cards 14–20  | `rounded-card`   |
-| `radius-button` | 20px  | buttons 16–22      | `rounded-button` |
-| `radius-nav`    | 16px  | nav activa 14–18   | `rounded-nav`    |
-| `radius-thumb`  | 14px  | thumbnails 12–16   | `rounded-thumb`  |
+| Token           | Valor | JSON                 | Clase            |
+| --------------- | ----- | -------------------- | ---------------- |
+| `radius-frame`  | 40px  | outer_frame 36–48    | `rounded-frame`  |
+| `radius-panel`  | 26px  | large_panels 24–30   | `rounded-panel`  |
+| `radius-card`   | 18px  | small_cards 14–20    | `rounded-card`   |
+| `radius-button` | 10px  | botones (no píldora) | `rounded-button` |
+| `radius-nav`    | 16px  | nav activa 14–18     | `rounded-nav`    |
+| `radius-thumb`  | 14px  | thumbnails 12–16     | `rounded-thumb`  |
 
 | Sombra               | Valor                                                            | Clase                |
 | -------------------- | ---------------------------------------------------------------- | -------------------- |
 | `shadow-glass`       | `0 18px 48px rgb(0 0 0/.22), inset 0 1px 0 rgb(255 255 255/.08)` | `shadow-glass`       |
 | `shadow-glass-hover` | `0 24px 56px rgb(0 0 0/.30), inset 0 1px 0 rgb(255 255 255/.12)` | `shadow-glass-hover` |
-| `shadow-blue`        | `0 12px 30px rgb(36 89 180/.28)`                                 | `shadow-blue`        |
-| `shadow-blue-hover`  | `0 16px 40px rgb(36 89 180/.40)`                                 | `shadow-blue-hover`  |
+| `shadow-cta`         | `0 6px 18px -8px rgb(0 0 0/.5)`                                  | `shadow-cta`         |
 | `shadow-glow`        | `0 0 22px rgb(104 170 255/.22)`                                  | `shadow-glow`        |
 
 **Capas de profundidad:** escena de fondo → paneles flotantes → controles inferiores. El parallax es opcional, sutil y se desactiva con reduced motion.
 
 ## 7. Componentes (receta visual)
 
-| Componente                 | Receta                                                                                                                                                                                                                                                                                                           |
-| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Navegación**             | Horizontal, minimalista, con iconos. Inactivo `text-ink-soft`. Activo: `bg-nav-active border border-nav-active-line shadow-glow rounded-nav`. Etiquetas pequeñas junto o bajo el icono.                                                                                                                          |
-| **Lista de experiencias**  | Panel `glass`. Cabecera: título + acción "Ver todo" secundaria. Ítem: thumbnail 72–96px `rounded-thumb` a la izquierda, título 14–16px medium y rating (estrella `star`, texto `ink-muted`) a la derecha. Separación 14–18px.                                                                                    |
-| **Tarjeta de clima**       | `glass` compacto. Título pequeño + flecha. Temperatura grande en peso ligero. Icono fino con acento. Texto secundario `ink-muted`.                                                                                                                                                                               |
-| **Tarjeta de mapa**        | `glass` con imagen/preview del mapa recortada y redondeada, estilo oscuro con rutas/pins luminosos (`blue`/`gold`).                                                                                                                                                                                              |
-| **Action cards**           | Fila horizontal de tarjetas `glass glass-interactive` cerca del borde inferior. Icono fino, título medium, descripción opcional `text-meta text-ink-muted`.                                                                                                                                                      |
-| **Botones (Liquid Glass)** | Píldora `rounded-full`, `font-medium tracking-tight`, `transition-all duration-200 ease-out active:scale-[0.97]`. Primario: `liquid-glass-tint` (vidrio tintado azul, `hover:bg-blue/70`). Secundario: `liquid-glass` (`white/15`, `hover:bg-white/25`). Sobre fondos claros: `liquid-glass-light` (`white/65`). |
-| **Perfil**                 | No aplica en este sitio (no es una red social): a la derecha solo va el botón de menú. `Avatar` queda disponible en `ui/` por si se necesita.                                                                                                                                                                    |
+| Componente                | Receta                                                                                                                                                                                                                        |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Navegación**            | Horizontal, minimalista, con iconos. Inactivo `text-ink-soft`. Activo: `bg-nav-active border border-nav-active-line shadow-glow rounded-nav`. Etiquetas pequeñas junto o bajo el icono.                                       |
+| **Lista de experiencias** | Panel `glass`. Cabecera: título + acción "Ver todo" secundaria. Ítem: thumbnail 72–96px `rounded-thumb` a la izquierda, título 14–16px medium y rating (estrella `star`, texto `ink-muted`) a la derecha. Separación 14–18px. |
+| **Tarjeta de clima**      | `glass` compacto. Título pequeño + flecha. Temperatura grande en peso ligero. Icono fino con acento. Texto secundario `ink-muted`.                                                                                            |
+| **Tarjeta de mapa**       | `glass` con imagen/preview del mapa recortada y redondeada, estilo oscuro con rutas/pins luminosos (`blue`/`gold`).                                                                                                           |
+| **Action cards**          | Fila horizontal de tarjetas `glass glass-interactive` cerca del borde inferior. Icono fino, título medium, descripción opcional `text-meta text-ink-muted`.                                                                   |
+| **Botones**               | Planos y con esquinas de 10px (`rounded-button`); ver §5 → Botones. Primario sólido papel claro con texto tinta; secundario con fondo sutil y borde fino.                                                                     |
+| **Perfil**                | No aplica en este sitio (no es una red social): a la derecha solo va el botón de menú. `Avatar` queda disponible en `ui/` por si se necesita.                                                                                 |
 
 ## 8. Iconografía
 

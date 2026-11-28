@@ -31,8 +31,9 @@
   /* ── Acentos ──────────────────────────────────────────────────────── */
   --color-accent: #e8836b; /* coral (nube/neón de la referencia): marca, pins, énfasis cálido */
   --color-accent-soft: #f2a28f;
-  --color-cta: #4f72a8; /* acciones principales (Cómo llegar…): azul crepúsculo, AA con blanco */
-  --color-cta-deep: #34507e;
+  --color-cta: #f4f2ed; /* acciones principales (Cómo llegar, Usar mi ubicación…): papel claro sólido */
+  --color-cta-hover: #ffffff;
+  --color-cta-ink: #1b2230; /* texto sobre el CTA (contraste AAA) */
   --color-blue: #6d8fc0; /* azul periwinkle: nav activa, foco */
   --color-blue-deep: #3f5f8e;
   --color-blue-light: #9db4d8;
@@ -94,15 +95,14 @@
   --radius-frame: 2.5rem; /* outer_frame 36–48px */
   --radius-panel: 1.625rem; /* large_panels 24–30px */
   --radius-card: 1.125rem; /* small_cards 14–20px */
-  --radius-button: 1.25rem; /* buttons 16–22px */
+  --radius-button: 0.625rem; /* botones: esquinas moderadas (10px), no píldora */
   --radius-nav: 1rem; /* nav activa 14–18px */
   --radius-thumb: 0.875rem; /* thumbnails 12–16px */
 
   /* ── Sombras ──────────────────────────────────────────────────────── */
   --shadow-glass: 0 18px 48px rgb(0 0 0 / 0.22), inset 0 1px 0 rgb(255 255 255 / 0.08);
   --shadow-glass-hover: 0 24px 56px rgb(0 0 0 / 0.3), inset 0 1px 0 rgb(255 255 255 / 0.12);
-  --shadow-blue: 0 12px 30px rgb(52 80 126 / 0.35);
-  --shadow-blue-hover: 0 16px 40px rgb(52 80 126 / 0.5);
+  --shadow-cta: 0 6px 18px -8px rgb(0 0 0 / 0.5); /* sombra neutra y discreta de los CTA */
   --shadow-glow: 0 0 22px rgb(176 196 228 / 0.22);
 
   /* ── Blur (backdrop) ──────────────────────────────────────────────── */

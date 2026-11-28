@@ -7,9 +7,9 @@
  *     <Icon slot="icon-end" name="arrow-right" />
  *   </Button>
  *
- * Estilo Liquid Glass (iOS): píldora translúcida con refracción del fondo, borde especular y
- * feedback táctil (active:scale-[0.97]). Variantes: primary (vidrio tintado azul crepúsculo, acción principal) ·
- * glass (vidrio claro, secundaria) · ghost (terciaria).
+ * Esquinas moderadas (rounded-button, 10px) y feedback táctil (active:scale-[0.97]).
+ * Variantes: primary (sólido papel claro con texto tinta: acción principal) · glass (vidrio claro,
+ * secundaria) · ghost (terciaria) · outline / outline-dark (contorno sobre fotos / papel).
  */
 import type { HTMLAttributes } from 'astro/types';
 
@@ -35,14 +35,15 @@ const {
 } = Astro.props;
 
 const base =
-  'group inline-flex items-center justify-center gap-2 rounded-full font-medium tracking-tight whitespace-nowrap select-none ' +
+  'group inline-flex items-center justify-center gap-2 rounded-button font-medium tracking-tight whitespace-nowrap select-none ' +
   'transition-all duration-200 ease-out active:scale-[0.97] ' +
   'disabled:pointer-events-none disabled:opacity-50';
 
-/** Liquid Glass (utilidades en src/styles/utilities.css). */
 const variantClass: Record<Variant, string> = {
-  primary: 'liquid-glass-tint text-white hover:bg-cta/85',
-  glass: 'liquid-glass text-ink hover:bg-white/25',
+  /** Sólido y plano: sin degradados ni brillos (estética actual, alto contraste sobre oscuro). */
+  primary: 'bg-cta text-cta-ink font-semibold shadow-cta hover:bg-cta-hover',
+  /** Secundario plano: fondo sutil y borde fino que se ilumina en hover (sin reflejos). */
+  glass: 'border border-white/20 bg-white/6 text-ink hover:border-white/40 hover:bg-white/12',
   ghost: 'text-ink-soft hover:bg-white/10 hover:text-ink',
   /** Contorno fino sobre fotos (estilo editorial). */
   outline: 'border border-white/60 text-ink backdrop-blur-sm hover:bg-white/10',

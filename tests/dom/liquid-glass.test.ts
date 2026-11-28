@@ -13,45 +13,35 @@ const classOf = async (props: Record<string, unknown>) => {
   return document.querySelector('a, button')!.className;
 };
 
-describe('Utilidades Liquid Glass (Tailwind v4 @utility)', () => {
-  it.each(['liquid-glass', 'liquid-glass-light', 'liquid-glass-tint'])('define %s', (name) => {
-    const rules = block(name);
-    expect(rules).not.toBe('');
-    expect(rules).toMatch(/backdrop-filter:\s*blur\(24px\)\s*saturate\(150%\)/);
-    expect(rules).toMatch(/border:\s*1px solid rgb\(255 255 255 \/ 0\.25\)/);
-    expect(rules).toMatch(/inset 0 1px 0 0 rgb\(255 255 255 \/ 0\.45\)/);
-    expect(rules).toMatch(/0 8px 24px -4px rgb\(0 0 0 \/ 0\.2\)/);
-  });
-
-  it('usa white/15 sobre fondos oscuros y white/65 sobre claros', () => {
-    expect(block('liquid-glass')).toMatch(/background-color:\s*rgb\(255 255 255 \/ 0\.15\)/);
-    expect(block('liquid-glass-light')).toMatch(/background-color:\s*rgb\(255 255 255 \/ 0\.65\)/);
+describe('Botones planos (sin vidrio con reflejos)', () => {
+  it('ya no existen las utilidades Liquid Glass', () => {
+    expect(block('liquid-glass')).toBe('');
+    expect(block('liquid-glass-light')).toBe('');
   });
 });
 
-describe('Button — Liquid Glass', () => {
-  it('el CTA secundario es vidrio translúcido en píldora con feedback táctil', async () => {
-    const cls = await classOf({ href: '/noticias', variant: 'glass' });
+describe('Button', () => {
+  it('el secundario (Ver todas las noticias, Conoce las fiestas) es plano: fondo sutil y borde fino', async () => {
+    const cls = (await classOf({ href: '/noticias', variant: 'glass' })).split(/\s+/);
     for (const c of [
-      'liquid-glass',
-      'rounded-full',
-      'font-medium',
-      'tracking-tight',
-      'transition-all',
-      'duration-200',
-      'ease-out',
-      'hover:bg-white/25',
+      'rounded-button',
+      'border',
+      'border-white/20',
+      'bg-white/6',
+      'hover:bg-white/12',
       'active:scale-[0.97]',
     ]) {
-      expect(cls.split(/\s+/)).toContain(c);
+      expect(cls).toContain(c);
     }
+    expect(cls.join(' ')).not.toMatch(/liquid-glass|backdrop-blur|gradient/);
   });
 
-  it('el CTA primario es vidrio tintado con el azul de marca', async () => {
-    const cls = (await classOf({ href: '/noticias' })).split(/\s+/);
-    expect(cls).toContain('liquid-glass-tint');
-    expect(cls).toContain('rounded-full');
-    expect(cls).toContain('active:scale-[0.97]');
+  it('ningún botón es una píldora (rounded-full)', async () => {
+    for (const variant of ['primary', 'glass', 'ghost', 'outline', 'outline-dark']) {
+      const cls = (await classOf({ href: '/', variant })).split(/\s+/);
+      expect(cls, variant).toContain('rounded-button');
+      expect(cls, variant).not.toContain('rounded-full');
+    }
   });
 
   it('respeta las clases y atributos extra', async () => {
