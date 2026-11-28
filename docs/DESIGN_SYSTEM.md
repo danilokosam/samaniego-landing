@@ -44,12 +44,17 @@ Ejemplos: `bg-deep`, `text-ink-muted`, `border-line-subtle`, `text-gold`, `fill-
 
 ## 3. Tipografía
 
-| Rol         | Fuente                      | Clase Tailwind                      |
-| ----------- | --------------------------- | ----------------------------------- |
-| Display     | Cormorant Garamond Variable | `font-display`                      |
-| UI / cuerpo | Inter Variable              | `font-sans` (por defecto en `html`) |
+| Rol         | Fuente                    | Clase Tailwind                      |
+| ----------- | ------------------------- | ----------------------------------- |
+| Display     | Playfair Display Variable | `font-display`                      |
+| UI / cuerpo | Inter Variable            | `font-sans` (por defecto en `html`) |
 
 Fuentes auto-hospedadas con `@fontsource-variable` (importadas en `global.css`).
+
+> **Por qué estas fuentes:** Playfair Display es una de las serif editoriales más usadas en Google Fonts y
+> habitual en portales de noticias; tiene más cuerpo que Cormorant Garamond (la elección inicial), así que se
+> lee mejor en pantalla y en móvil. Inter es la sans-serif de referencia para texto e interfaz en pantalla.
+> Ambas figuran en las sugerencias del JSON original (`display_serif`, `ui_sans_serif`).
 
 | Nivel (JSON)        | Clase          | Tamaño                   | Peso | Line-height | Tracking |
 | ------------------- | -------------- | ------------------------ | ---- | ----------- | -------- |

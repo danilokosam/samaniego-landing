@@ -49,13 +49,13 @@
   --color-nav-active-line: rgb(130 190 255 / 0.65);
 
   /* ── Tipografía ───────────────────────────────────────────────────── */
-  --font-display: 'Cormorant Garamond Variable', 'Playfair Display', Georgia, serif;
+  --font-display: 'Playfair Display Variable', 'Playfair Display', Georgia, serif;
   --font-sans: 'Inter Variable', 'Manrope', 'DM Sans', ui-sans-serif, system-ui, sans-serif;
 
   /* destination_title */
-  --text-display: clamp(2.75rem, 6vw, 4.75rem);
-  --text-display--line-height: 1;
-  --text-display--letter-spacing: -0.03em;
+  --text-display: clamp(2.5rem, 5.2vw, 4.25rem);
+  --text-display--line-height: 1.05;
+  --text-display--letter-spacing: -0.02em;
   --text-display--font-weight: 400;
 
   /* section_title (20–24px) */

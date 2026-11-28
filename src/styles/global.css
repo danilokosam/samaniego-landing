@@ -2,7 +2,7 @@
 
 /* Fuentes variables auto-hospedadas (sin peticiones a Google Fonts). */
 @import '@fontsource-variable/inter';
-@import '@fontsource-variable/cormorant-garamond';
+@import '@fontsource-variable/playfair-display';
 
 @import 'tailwindcss';
 

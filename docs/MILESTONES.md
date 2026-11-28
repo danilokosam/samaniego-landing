@@ -27,6 +27,7 @@ Estado: ✅ hecho · 🚧 en progreso · ⏳ pendiente
 | M19 | Fiestas + UX de navegación    | ✅     | `/fiestas`, menú solo en móvil, View Transitions entre páginas                  |
 | M20 | Navegación móvil + volver     | ✅     | Menú hamburguesa completo en móvil, imagen reencuadrada, flechas "Volver a…"    |
 | M21 | Carrusel de fiestas           | ✅     | Coverflow 3D con autoplay, pausa al clic, arrastre; fotos CC con créditos       |
+| M22 | Tipografía                    | ✅     | Titulares en Playfair Display (antes Cormorant), texto en Inter                 |
 
 ## Registro
 
@@ -211,6 +212,12 @@ Estado: ✅ hecho · 🚧 en progreso · ⏳ pendiente
 - `Carousel` (coverflow 3D) en `/fiestas` y en "Fiestas y tradiciones" del inicio.
 - 7 fotos de Wikimedia Commons con licencia libre y crédito bajo cada imagen (`src/data/gallery.ts`).
   No se usaron fotos con copyright: citar al autor no da permiso de uso.
+
+### M22 — Tipografía ✅
+
+- Test: `tests/unit/fonts.test.ts`.
+- Titulares: Cormorant Garamond → **Playfair Display** (serif editorial más legible y muy usada en noticias).
+  Texto e interfaz: **Inter**. Tamaño `text-display` reajustado (`clamp(2.5rem, 5.2vw, 4.25rem)`, tracking −0.02em).
 
 ## Próximos pasos sugeridos
 
