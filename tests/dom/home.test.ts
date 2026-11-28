@@ -26,11 +26,11 @@ describe('Inicio — portal del pueblo (sin reservas)', () => {
 });
 
 describe('Navegación principal', () => {
-  it('enlaza Inicio, Noticias, Explorar y Mapa', () => {
+  it('enlaza Inicio, Noticias, Fiestas y Mapa', () => {
     const nav = within(screen.getByRole('navigation', { name: 'Principal' }));
     expect(nav.getByRole('link', { name: 'Inicio' })).toHaveAttribute('href', '/');
     expect(nav.getByRole('link', { name: 'Noticias' })).toHaveAttribute('href', '/noticias');
-    expect(nav.getByRole('link', { name: 'Explorar' })).toHaveAttribute('href', '/#experiencias');
+    expect(nav.getByRole('link', { name: 'Fiestas' })).toHaveAttribute('href', '/fiestas');
     expect(nav.getByRole('link', { name: 'Mapa' })).toHaveAttribute('href', '/mapa');
   });
 

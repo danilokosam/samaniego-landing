@@ -41,6 +41,9 @@ import {
   UtensilsCrossed,
   Wind,
   Droplets,
+  Drum,
+  PartyPopper,
+  CalendarDays,
   X,
 } from '@lucide/astro';
 
@@ -60,6 +63,9 @@ export const icons = {
   'cloud-sun': CloudSun,
   compass: Compass,
   droplets: Droplets,
+  drum: Drum,
+  party: PartyPopper,
+  'calendar-days': CalendarDays,
   heart: Heart,
   home: House,
   map: Map,

@@ -2,7 +2,7 @@
 /**
  * Cabecera: marca a la izquierda, navegación por iconos al centro y menú a la derecha.
  * Por debajo de lg la navegación pasa a una segunda fila con scroll horizontal.
- * El menú usa la API nativa `popover` (sin JS, cierre con Esc o clic fuera).
+ * El menú (popover nativo) solo aparece en móvil: desde md todo está en la nav y el pie.
  *
  * Al hacer scroll se queda fija arriba como barra glass compacta (src/lib/nav/sticky-header.ts):
  * el sentinel marca el final del header y `data-stuck` activa los estilos `group-data-stuck:`.
@@ -24,7 +24,7 @@ const { activeHref = mainNav[0]?.href, class: className } = Astro.props;
 <div data-sticky-root class:list={['relative z-30', className]}>
   <header
     data-sticky-header
-    class="group grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-4 lg:grid-cols-[auto_1fr_auto] data-stuck:fixed data-stuck:inset-x-2.5 data-stuck:top-2.5 data-stuck:z-50 data-stuck:mx-auto data-stuck:max-w-[106rem] data-stuck:animate-header-in data-stuck:gap-y-0 data-stuck:rounded-panel data-stuck:py-2 data-stuck:pr-2 data-stuck:pl-2 data-stuck:glass-strong sm:data-stuck:inset-x-4 lg:data-stuck:pl-5"
+    class="group grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-4 lg:grid-cols-[1fr_auto_1fr] data-stuck:fixed data-stuck:inset-x-2.5 data-stuck:top-2.5 data-stuck:z-50 data-stuck:mx-auto data-stuck:max-w-[106rem] data-stuck:animate-header-in data-stuck:gap-y-0 data-stuck:rounded-panel data-stuck:py-2 data-stuck:pr-2 data-stuck:pl-2 data-stuck:glass-strong sm:data-stuck:inset-x-4 lg:data-stuck:pl-5"
   >
     <BrandMark class="group-data-stuck:hidden lg:group-data-stuck:inline-flex" />
 
@@ -39,7 +39,7 @@ const { activeHref = mainNav[0]?.href, class: className } = Astro.props;
       </ul>
     </nav>
 
-    <div class="flex items-center gap-2 justify-self-end">
+    <div class="flex items-center gap-2 justify-self-end md:hidden">
       <button
         type="button"
         popovertarget="site-menu"

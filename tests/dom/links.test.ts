@@ -5,6 +5,7 @@
 import { describe, expect, it } from 'vitest';
 import Home from '@/pages/index.astro';
 import MapPage from '@/pages/mapa.astro';
+import FestivitiesPage from '@/pages/fiestas.astro';
 import NotFound from '@/pages/404.astro';
 import NewsList, { getStaticPaths as newsListPaths } from '@/pages/noticias/[...page].astro';
 import Article, { getStaticPaths as articlePaths } from '@/pages/noticias/[slug].astro';
@@ -13,6 +14,7 @@ import { renderAstro } from '../utils/render';
 const routes = new Set<string>([
   '/',
   '/mapa',
+  '/fiestas',
   ...newsListPaths().map((p) => (p.params.page ? `/noticias/${p.params.page}` : '/noticias')),
   ...articlePaths().map((p) => `/noticias/${p.params.slug}`),
 ]);
@@ -20,6 +22,7 @@ const routes = new Set<string>([
 const pages = [
   ['/', () => renderAstro(Home)],
   ['/mapa', () => renderAstro(MapPage)],
+  ['/fiestas', () => renderAstro(FestivitiesPage)],
   ['/404', () => renderAstro(NotFound)],
   ...newsListPaths().map(
     (p) =>

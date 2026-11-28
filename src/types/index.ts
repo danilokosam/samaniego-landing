@@ -96,6 +96,19 @@ export interface PhotoCreditInfo {
   url?: string;
 }
 
+export interface Festivity {
+  slug: string;
+  name: string;
+  /** Cuándo se celebra (texto legible). */
+  period: string;
+  place: string;
+  icon: IconName;
+  summary: string;
+  description: string[];
+  highlights: string[];
+  sources: Link[];
+}
+
 export interface SeoProps {
   title?: string;
   description?: string;

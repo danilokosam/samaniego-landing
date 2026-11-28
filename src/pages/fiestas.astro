@@ -1,0 +1,108 @@
+---
+/**
+ * /fiestas — Fiestas y tradiciones más destacadas de Samaniego (src/data/festivities.ts).
+ */
+import GlassPanel from '@components/ui/GlassPanel.astro';
+import Icon from '@components/ui/Icon.astro';
+import PageLayout from '@layouts/PageLayout.astro';
+import { festivities } from '@data/festivities';
+---
+
+<PageLayout
+  title="Fiestas y tradiciones"
+  description="Las fiestas más destacadas de Samaniego, Nariño: el Concurso Departamental de Bandas Musicales y el Carnaval de Negros y Blancos."
+  heading="Fiestas de Samaniego"
+  eyebrow="Tradiciones"
+  eyebrowIcon="party"
+  intro="Música de bandas, danzas y carnaval: las celebraciones que reúnen al pueblo y atraen visitantes de todo Nariño."
+  activeHref="/fiestas"
+>
+  <div class="space-y-8">
+    {festivities.map((festivity, index) => (
+      <GlassPanel
+        as="section"
+        variant="strong"
+        padding="lg"
+        id={festivity.slug}
+        aria-labelledby={`${festivity.slug}-titulo`}
+        class="grid scroll-mt-28 gap-8 lg:grid-cols-[minmax(0,1fr)_20rem]"
+        data-animate="fade-up"
+        data-animate-delay={String(index * 0.08)}
+      >
+        <div class="space-y-5">
+          <div class="flex items-center gap-3">
+            <span class="flex size-12 items-center justify-center rounded-card border border-line-subtle bg-glass-light text-gold">
+              <Icon name={festivity.icon} size={24} />
+            </span>
+            <h2
+              id={`${festivity.slug}-titulo`}
+              class="font-display text-[clamp(1.875rem,3vw,2.5rem)] leading-tight text-ink"
+            >
+              {festivity.name}
+            </h2>
+          </div>
+          <p class="text-body text-ink-soft">{festivity.summary}</p>
+          <div class="space-y-4 text-[1.0625rem] leading-relaxed text-ink-soft">
+            {festivity.description.map((paragraph) => (
+              <p>{paragraph}</p>
+            ))}
+          </div>
+        </div>
+
+        <aside class="space-y-5 lg:border-l lg:border-line-subtle lg:pl-8">
+          <dl class="space-y-3 text-meta">
+            <div class="flex gap-2">
+              <Icon name="calendar-days" size={16} class="mt-0.5 text-gold" />
+              <div>
+                <dt class="text-ink-muted">Cuándo</dt>
+                <dd class="font-medium text-ink">{festivity.period}</dd>
+              </div>
+            </div>
+            <div class="flex gap-2">
+              <Icon name="map-pin" size={16} class="mt-0.5 text-gold" />
+              <div>
+                <dt class="text-ink-muted">Dónde</dt>
+                <dd class="font-medium text-ink">{festivity.place}</dd>
+              </div>
+            </div>
+          </dl>
+
+          <div>
+            <h3 class="eyebrow mb-3 text-ink-muted">Lo más destacado</h3>
+            <ul class="space-y-2 text-meta text-ink-soft">
+              {festivity.highlights.map((item) => (
+                <li class="flex gap-2">
+                  <Icon name="sparkles" size={14} class="mt-0.5 text-gold" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="eyebrow mb-3 text-ink-muted">Fuentes</h3>
+            <ul class="space-y-1.5 text-meta">
+              {festivity.sources.map((source) => (
+                <li>
+                  <a
+                    href={source.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-nav-active-line underline-offset-4 hover:underline"
+                  >
+                    {source.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </aside>
+      </GlassPanel>
+    ))}
+
+    <p class="text-meta text-ink-muted">
+      Las fechas exactas cambian cada año: consulta la programación oficial de la Alcaldía de
+      Samaniego o de la Gobernación de Nariño.
+    </p>
+  </div>
+</PageLayout>

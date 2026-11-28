@@ -1,0 +1,68 @@
+---
+/**
+ * Sección del inicio "Fiestas y tradiciones": resumen de cada fiesta con enlace a /fiestas.
+ */
+import Button from '@components/ui/Button.astro';
+import Eyebrow from '@components/ui/Eyebrow.astro';
+import GlassPanel from '@components/ui/GlassPanel.astro';
+import Icon from '@components/ui/Icon.astro';
+import type { Festivity } from '@/types';
+
+interface Props {
+  items: Festivity[];
+  class?: string;
+}
+
+const { items, class: className } = Astro.props;
+---
+
+<section
+  id="fiestas"
+  aria-labelledby="fiestas-titulo"
+  class:list={['mx-auto max-w-[110rem] scroll-mt-28 px-gutter pt-16 lg:pt-20', className]}
+>
+  <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+    <div class="space-y-3">
+      <Eyebrow icon="party">Tradiciones</Eyebrow>
+      <h2 id="fiestas-titulo" class="font-display text-[clamp(2.25rem,4vw,3.25rem)] leading-none">
+        Fiestas y tradiciones
+      </h2>
+    </div>
+    <Button href="/fiestas" variant="glass">
+      Conoce las fiestas
+      <Icon slot="icon-end" name="arrow-right" size={18} />
+    </Button>
+  </div>
+
+  <ul class="grid gap-5 md:grid-cols-2" data-animate="fade-up" data-animate-stagger="0.08">
+    {items.map((festivity) => (
+      <li>
+        <GlassPanel
+          as="article"
+          interactive
+          padding="lg"
+          class="relative flex h-full flex-col gap-4"
+        >
+          <div class="flex items-center justify-between gap-3">
+            <span class="flex size-11 items-center justify-center rounded-card border border-line-subtle bg-glass-light text-gold">
+              <Icon name={festivity.icon} size={22} />
+            </span>
+            <p class="inline-flex items-center gap-1.5 text-meta text-ink-muted">
+              <Icon name="calendar-days" size={14} class="text-gold" />
+              {festivity.period}
+            </p>
+          </div>
+          <h3 class="font-display text-[1.75rem] leading-tight text-ink">
+            <a
+              href={`/fiestas#${festivity.slug}`}
+              class="after:absolute after:inset-0 after:rounded-[inherit]"
+            >
+              {festivity.name}
+            </a>
+          </h3>
+          <p class="text-body text-ink-soft">{festivity.summary}</p>
+        </GlassPanel>
+      </li>
+    ))}
+  </ul>
+</section>

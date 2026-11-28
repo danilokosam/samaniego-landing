@@ -20,11 +20,11 @@ export const site = {
 export const mainNav: NavItem[] = [
   { label: 'Inicio', href: '/', icon: 'home' },
   { label: 'Noticias', href: '/noticias', icon: 'newspaper' },
-  { label: 'Explorar', href: '/#experiencias', icon: 'compass' },
+  { label: 'Fiestas', href: '/fiestas', icon: 'party' },
   { label: 'Mapa', href: '/mapa', icon: 'map' },
 ];
 
-/** Enlaces secundarios del menú desplegable. */
+/** Enlaces del menú desplegable (solo móvil). */
 export const menuLinks: Link[] = [
   { label: 'Noticias', href: '/noticias' },
   { label: 'Cómo llegar', href: '/mapa' },
@@ -34,6 +34,7 @@ export const menuLinks: Link[] = [
 /** Enlaces del pie de página. */
 export const footerLinks: Link[] = [
   { label: 'Noticias', href: '/noticias' },
+  { label: 'Fiestas', href: '/fiestas' },
   { label: 'Experiencias', href: '/#experiencias' },
   { label: 'Mapa', href: '/mapa' },
 ];

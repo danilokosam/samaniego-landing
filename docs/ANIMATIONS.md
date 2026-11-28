@@ -78,3 +78,15 @@ Envuelve **siempre** el movimiento en `MOTION_QUERIES.ok` (o comprueba `prefersR
 - Las transiciones de hover son CSS (`glass-interactive`, 180–320ms), no GSAP.
 - Al terminar, cada tween limpia `transform`, `filter` y `opacity` inline (`clearProps`) para que los hovers
   CSS sigan funcionando. `visibility` se conserva.
+
+## View Transitions entre páginas
+
+Transiciones **nativas entre documentos** (`@view-transition { navigation: auto; }` en `src/styles/base.css`):
+sin JavaScript ni router; cada página carga sus scripts con normalidad.
+
+- `root`: fundido con un ligero desplazamiento vertical (200 ms salida / 360 ms entrada).
+- La cabecera tiene `view-transition-name: site-header`, así no "parpadea" al cambiar de página.
+- Los títulos de noticia usan `view-transition-name: news-<slug>` en la card y en el `<h1>` del artículo
+  (`PageLayout` → prop `headingTransition`), por lo que el título "viaja" de la lista al artículo.
+  Ese `<h1>` no lleva `data-animate` para no competir con la transición.
+- Con `prefers-reduced-motion` se desactivan. Navegadores sin soporte navegan sin animación.

@@ -24,9 +24,19 @@ type Props = SeoProps & {
   intro?: string;
   /** href del ítem de navegación activo. */
   activeHref?: string;
+  /** view-transition-name del título (para que "viaje" desde una card). */
+  headingTransition?: string;
 };
 
-const { heading, eyebrow, eyebrowIcon = 'sparkles', intro, activeHref, ...seo } = Astro.props;
+const {
+  heading,
+  eyebrow,
+  eyebrowIcon = 'sparkles',
+  intro,
+  activeHref,
+  headingTransition,
+  ...seo
+} = Astro.props;
 ---
 
 <BaseLayout {...seo}>
@@ -44,9 +54,10 @@ const { heading, eyebrow, eyebrowIcon = 'sparkles', intro, activeHref, ...seo } 
           )}
           <h1
             class="font-display text-display text-ink [text-shadow:0_2px_24px_rgb(0_0_0/0.35)]"
-            data-animate="blur-in"
-            data-animate-trigger="load"
-            data-animate-delay="0.2"
+            style={headingTransition ? `view-transition-name: ${headingTransition}` : undefined}
+            data-animate={headingTransition ? undefined : 'blur-in'}
+            data-animate-trigger={headingTransition ? undefined : 'load'}
+            data-animate-delay={headingTransition ? undefined : '0.2'}
           >
             {heading}
           </h1>

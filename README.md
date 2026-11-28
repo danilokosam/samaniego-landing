@@ -5,7 +5,7 @@ _glassmorphism_ premium, construido con
 [Astro](https://astro.build) 7, TypeScript (strict), Tailwind CSS v4 y GSAP.
 
 **Secciones:** inicio (clima en vivo, mapa, experiencias destacadas, últimas noticias), `/noticias` (paginado),
-`/noticias/<slug>` (artículo) y `/mapa` (cómo llegar con la ubicación del usuario).
+`/noticias/<slug>` (artículo), `/fiestas` (fiestas y tradiciones) y `/mapa` (cómo llegar con la ubicación del usuario).
 
 ![Vista previa](public/og-image.png)
 

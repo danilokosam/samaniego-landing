@@ -24,6 +24,7 @@ Estado: ✅ hecho · 🚧 en progreso · ⏳ pendiente
 | M16 | Experiencias sin API key      | ✅     | Reseñas de ejemplo (marcadas) ordenadas por ranking; Google queda opcional      |
 | M17 | Ilustración animada           | ✅     | Escena original de Samaniego (parroquia, parque, estadio…) con animación sutil  |
 | M18 | Documentación de desarrollo   | ✅     | `DEVELOPER.md`: fuentes de datos, mapas, reseñas, noticias en tiempo real       |
+| M19 | Fiestas + UX de navegación    | ✅     | `/fiestas`, menú solo en móvil, View Transitions entre páginas                  |
 
 ## Registro
 
@@ -181,6 +182,15 @@ Estado: ✅ hecho · 🚧 en progreso · ⏳ pendiente
 - `docs/DEVELOPER.md`: de dónde sale cada dato (real vs. ejemplo), cómo funcionan los mapas y la navegación,
   reseñas (ejemplo, Google Places y alternativas), opciones para noticias en tiempo real y checklist de publicación.
 - README, AGENTS, ARCHITECTURE, DESIGN_SYSTEM y COMPONENTS actualizados.
+
+### M19 — Fiestas y UX de navegación ✅
+
+- Tests primero: `tests/dom/festivities.test.ts`, `tests/dom/navigation-ux.test.ts`.
+- `/fiestas` y sección "Fiestas y tradiciones" en el inicio (`src/data/festivities.ts`, con fuentes):
+  Concurso Departamental de Bandas Musicales (agosto, desde 1983) y Carnaval de Negros y Blancos (enero).
+  Fiestas patronales pendientes de confirmar con una fuente fiable.
+- "Explorar" → "Fiestas" en la navegación. Menú hamburguesa solo en móvil.
+- View Transitions nativas entre páginas (cabecera estable, títulos de noticia que se transforman).
 
 ## Próximos pasos sugeridos
 

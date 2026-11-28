@@ -16,6 +16,8 @@ import DestinationSidebar from '@components/sections/DestinationSidebar.astro';
 import ExperiencesPanel from '@components/sections/ExperiencesPanel.astro';
 import HeroIntro from '@components/sections/HeroIntro.astro';
 import LatestNews from '@components/sections/LatestNews.astro';
+import FestivitiesTeaser from '@components/sections/FestivitiesTeaser.astro';
+import { festivities } from '@data/festivities';
 import { getSortedNews } from '@lib/news';
 import { actions, directions, hero, mapPreview } from '@data/home';
 import { fallbackPlaces } from '@data/places';
@@ -52,6 +54,7 @@ import { fallbackPlaces } from '@data/places';
     </div>
   </div>
   <LatestNews items={getSortedNews().slice(0, 3)} />
+  <FestivitiesTeaser items={festivities} />
   <SiteFooter />
   <MobileCta
     label={directions.label}

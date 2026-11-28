@@ -11,17 +11,18 @@ publicar noticias del pueblo en tiempo real.
 
 ## 1. Fuentes de datos actuales (por card / sección)
 
-| Sección / card                             | Fuente actual                                                                | ¿Real?        | Cuándo se obtiene  | Archivo                                                         |
-| ------------------------------------------ | ---------------------------------------------------------------------------- | ------------- | ------------------ | --------------------------------------------------------------- |
-| Hero (título, texto, botones)              | Texto fijo                                                                   | Sí (copy)     | Build              | `src/data/home.ts`                                              |
-| Fondo del hero                             | Ilustración original `SamaniegoScene` (o foto en `src/assets/images/hero.*`) | —             | Build              | `src/components/art/SamaniegoScene.astro`, `src/config/hero.ts` |
-| **Clima ahora**                            | [Open-Meteo](https://open-meteo.com/) (gratis, sin key, CC BY 4.0)           | ✅ Sí         | En vivo, navegador | `src/lib/weather/`                                              |
-| **Mapa de Samaniego** (card)               | Google Maps (iframe embebido, sin key)                                       | ✅ Sí         | En vivo, navegador | `src/components/blocks/MapEmbed.astro`, `src/lib/maps/urls.ts`  |
-| **Experiencias destacadas**                | Lugares reales (OpenStreetMap) + **valoraciones y reseñas de ejemplo**       | ⚠️ Reseñas no | Build              | `src/data/places.ts`                                            |
-| Acciones rápidas                           | Enlaces fijos; "Restaurantes" abre una búsqueda en Google Maps               | Sí            | —                  | `src/data/home.ts`                                              |
-| **Últimas noticias / Noticias / Artículo** | Array de 20 noticias de ejemplo                                              | ⚠️ No         | Build              | `src/data/news.ts`                                              |
-| /mapa — destinos                           | Coordenadas de OpenStreetMap                                                 | ✅ Sí         | Build              | `src/config/location.ts`                                        |
-| /mapa — ruta y navegación                  | Geolocalización del navegador + Google Maps                                  | ✅ Sí         | En vivo, navegador | `src/lib/geolocation.ts`, `src/lib/maps/directions.ts`          |
+| Sección / card                             | Fuente actual                                                                                | ¿Real?        | Cuándo se obtiene  | Archivo                                                         |
+| ------------------------------------------ | -------------------------------------------------------------------------------------------- | ------------- | ------------------ | --------------------------------------------------------------- |
+| Hero (título, texto, botones)              | Texto fijo                                                                                   | Sí (copy)     | Build              | `src/data/home.ts`                                              |
+| Fondo del hero                             | Ilustración original `SamaniegoScene` (o foto en `src/assets/images/hero.*`)                 | —             | Build              | `src/components/art/SamaniegoScene.astro`, `src/config/hero.ts` |
+| **Clima ahora**                            | [Open-Meteo](https://open-meteo.com/) (gratis, sin key, CC BY 4.0)                           | ✅ Sí         | En vivo, navegador | `src/lib/weather/`                                              |
+| **Mapa de Samaniego** (card)               | Google Maps (iframe embebido, sin key)                                                       | ✅ Sí         | En vivo, navegador | `src/components/blocks/MapEmbed.astro`, `src/lib/maps/urls.ts`  |
+| **Experiencias destacadas**                | Lugares reales (OpenStreetMap) + **valoraciones y reseñas de ejemplo**                       | ⚠️ Reseñas no | Build              | `src/data/places.ts`                                            |
+| Acciones rápidas                           | Enlaces fijos; "Restaurantes" abre una búsqueda en Google Maps                               | Sí            | —                  | `src/data/home.ts`                                              |
+| **Últimas noticias / Noticias / Artículo** | Array de 20 noticias de ejemplo                                                              | ⚠️ No         | Build              | `src/data/news.ts`                                              |
+| **Fiestas** (inicio y `/fiestas`)          | Información contrastada con fuentes (Radio Nacional, Diario del Sur, Cancillería, Wikipedia) | ✅ Sí         | Build              | `src/data/festivities.ts`                                       |
+| /mapa — destinos                           | Coordenadas de OpenStreetMap                                                                 | ✅ Sí         | Build              | `src/config/location.ts`                                        |
+| /mapa — ruta y navegación                  | Geolocalización del navegador + Google Maps                                                  | ✅ Sí         | En vivo, navegador | `src/lib/geolocation.ts`, `src/lib/maps/directions.ts`          |
 
 ### Flujo
 

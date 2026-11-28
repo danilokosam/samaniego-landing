@@ -40,6 +40,46 @@
 }
 
 /*
+ * View Transitions nativas entre páginas (MPA): fundido suave con un ligero desplazamiento.
+ * Navegadores sin soporte navegan con normalidad. La cabecera conserva su lugar y los títulos de
+ * noticia "viajan" de la card al artículo (view-transition-name: news-<slug>).
+ */
+@view-transition {
+  navigation: auto;
+}
+
+[data-sticky-header] {
+  view-transition-name: site-header;
+}
+
+::view-transition-old(root) {
+  animation: vt-fade-out 200ms var(--ease-out-soft) both;
+}
+
+::view-transition-new(root) {
+  animation: vt-fade-in 360ms var(--ease-out-soft) both;
+}
+
+::view-transition-group(*) {
+  animation-duration: 380ms;
+  animation-timing-function: var(--ease-out-soft);
+}
+
+@keyframes vt-fade-out {
+  to {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes vt-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/*
  * Elementos animados por GSAP: ocultos hasta que se inicializan (evita parpadeo).
  * `motion-pending` lo añade un script inline (src/components/layout/Animations.astro).
  * Respaldo: si el JS no llega a ejecutarse, se muestran a los 3s.
@@ -57,6 +97,12 @@ html.motion-pending [data-animate] {
 
 /* Respeta prefers-reduced-motion en transiciones CSS (GSAP lo gestiona en src/lib/animations). */
 @media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+
   *,
   *::before,
   *::after {
