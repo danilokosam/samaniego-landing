@@ -92,3 +92,45 @@
 @utility map-dark {
   filter: invert(0.9) hue-rotate(180deg) saturate(0.85) brightness(0.95) contrast(0.92);
 }
+
+/* ── Liquid Glass (estilo iOS) ──────────────────────────────────────────
+ * Superficie translúcida con refracción del fondo (blur 24px + saturación 150%),
+ * borde capilar especular, brillo interior superior y sombra ambiental suave.
+ * El degradado superior simula la luz direccional sobre el vidrio.
+ *   liquid-glass        → sobre fondos oscuros o imágenes (white/15)
+ *   liquid-glass-light  → sobre fondos claros (white/65)
+ *   liquid-glass-tint   → CTA primario: vidrio tintado con el azul de marca
+ * Combinar con: rounded-full transition-all duration-200 ease-out active:scale-[0.97]
+ */
+@utility liquid-glass {
+  background-color: rgb(255 255 255 / 0.15);
+  background-image: linear-gradient(180deg, rgb(255 255 255 / 0.16) 0%, rgb(255 255 255 / 0) 55%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  backdrop-filter: blur(24px) saturate(150%);
+  border: 1px solid rgb(255 255 255 / 0.25);
+  box-shadow:
+    inset 0 1px 0 0 rgb(255 255 255 / 0.45),
+    0 8px 24px -4px rgb(0 0 0 / 0.2);
+}
+
+@utility liquid-glass-light {
+  background-color: rgb(255 255 255 / 0.65);
+  background-image: linear-gradient(180deg, rgb(255 255 255 / 0.5) 0%, rgb(255 255 255 / 0) 60%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  backdrop-filter: blur(24px) saturate(150%);
+  border: 1px solid rgb(255 255 255 / 0.25);
+  box-shadow:
+    inset 0 1px 0 0 rgb(255 255 255 / 0.45),
+    0 8px 24px -4px rgb(0 0 0 / 0.2);
+}
+
+@utility liquid-glass-tint {
+  background-color: rgb(61 120 216 / 0.55);
+  background-image: linear-gradient(180deg, rgb(255 255 255 / 0.22) 0%, rgb(255 255 255 / 0) 55%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  backdrop-filter: blur(24px) saturate(150%);
+  border: 1px solid rgb(255 255 255 / 0.25);
+  box-shadow:
+    inset 0 1px 0 0 rgb(255 255 255 / 0.45),
+    0 8px 24px -4px rgb(0 0 0 / 0.2);
+}

@@ -2,12 +2,14 @@
 /**
  * Botón / enlace con estilo de botón. Renderiza <a> si recibe `href`, si no <button>.
  *
- *   <Button href="#plan" variant="primary">
- *     Planear viaje
+ *   <Button href="/noticias" variant="primary">
+ *     Ver noticias
  *     <Icon slot="icon-end" name="arrow-right" />
  *   </Button>
  *
- * Variantes: primary (gradiente azul, acción principal) · glass (secundaria) · ghost (terciaria).
+ * Estilo Liquid Glass (iOS): píldora translúcida con refracción del fondo, borde especular y
+ * feedback táctil (active:scale-[0.97]). Variantes: primary (vidrio tintado azul, acción principal) ·
+ * glass (vidrio claro, secundaria) · ghost (terciaria).
  */
 import type { HTMLAttributes } from 'astro/types';
 
@@ -33,16 +35,15 @@ const {
 } = Astro.props;
 
 const base =
-  'group inline-flex items-center justify-center gap-2 rounded-button font-medium whitespace-nowrap select-none ' +
-  'transition-[transform,box-shadow,border-color,background-color,filter] duration-(--motion-base) ease-out-soft ' +
+  'group inline-flex items-center justify-center gap-2 rounded-full font-medium tracking-tight whitespace-nowrap select-none ' +
+  'transition-all duration-200 ease-out active:scale-[0.97] ' +
   'disabled:pointer-events-none disabled:opacity-50';
 
+/** Liquid Glass (utilidades en src/styles/utilities.css). */
 const variantClass: Record<Variant, string> = {
-  primary:
-    'bg-primary-gradient border border-line text-white shadow-blue ' +
-    'hover:-translate-y-0.5 hover:shadow-blue-hover hover:brightness-110',
-  glass: 'glass-subtle text-ink hover:-translate-y-0.5 hover:border-line-bright hover:bg-glass',
-  ghost: 'text-ink-soft hover:bg-glass-light hover:text-ink',
+  primary: 'liquid-glass-tint text-white hover:bg-blue/70',
+  glass: 'liquid-glass text-ink hover:bg-white/25',
+  ghost: 'text-ink-soft hover:bg-white/10 hover:text-ink',
 };
 
 const sizeClass: Record<Size, string> = {
@@ -56,10 +57,14 @@ const Tag = href ? 'a' : 'button';
 ---
 
 <Tag class:list={classes} href={href} type={href ? undefined : type} {...rest}>
-  <slot name="icon-start" />
+  {Astro.slots.has('icon-start') && (
+    <span class="-ms-0.5 inline-flex shrink-0 items-center">
+      <slot name="icon-start" />
+    </span>
+  )}
   <slot />
   {Astro.slots.has('icon-end') && (
-    <span class="inline-flex transition-transform duration-(--motion-base) ease-out-soft group-hover:translate-x-0.5">
+    <span class="-me-0.5 inline-flex shrink-0 items-center transition-transform duration-200 ease-out group-hover:translate-x-0.5">
       <slot name="icon-end" />
     </span>
   )}

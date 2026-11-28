@@ -28,6 +28,7 @@ Estado: ✅ hecho · 🚧 en progreso · ⏳ pendiente
 | M20 | Navegación móvil + volver     | ✅     | Menú hamburguesa completo en móvil, imagen reencuadrada, flechas "Volver a…"    |
 | M21 | Carrusel de fiestas           | ✅     | Coverflow 3D con autoplay, pausa al clic, arrastre; fotos CC con créditos       |
 | M22 | Tipografía                    | ✅     | Titulares en Playfair Display (antes Cormorant), texto en Inter                 |
+| M23 | Botones Liquid Glass          | ✅     | CTAs estilo iOS Liquid Glass con utilidades Tailwind v4 `@utility`              |
 
 ## Registro
 
@@ -218,6 +219,14 @@ Estado: ✅ hecho · 🚧 en progreso · ⏳ pendiente
 - Test: `tests/unit/fonts.test.ts`.
 - Titulares: Cormorant Garamond → **Playfair Display** (serif editorial más legible y muy usada en noticias).
   Texto e interfaz: **Inter**. Tamaño `text-display` reajustado (`clamp(2.5rem, 5.2vw, 4.25rem)`, tracking −0.02em).
+
+### M23 — Botones Liquid Glass ✅
+
+- Test primero: `tests/dom/liquid-glass.test.ts`.
+- Utilidades `liquid-glass`, `liquid-glass-light`, `liquid-glass-tint` (`@utility`, sin tailwind.config).
+- `Button`: píldora translúcida con refracción (blur 24px + saturate 150%), borde especular, brillo interior,
+  sombra ambiental, `hover:bg-white/25` / `hover:bg-blue/70` y `active:scale-[0.97]`; iconos con ajuste óptico.
+  Props, `class` y atributos extra se mantienen; sigue sin JS. `bun run check` y `format:check` en verde.
 
 ## Próximos pasos sugeridos
 

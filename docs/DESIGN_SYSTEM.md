@@ -96,6 +96,17 @@ Sin soporte de `backdrop-filter` caen a un fondo opaco legible.
 - Bordes finos que "capturan luz"; nada de bordes gruesos u opacos.
 - Verificar el contraste del texto sobre glass.
 
+### Liquid Glass (botones)
+
+| Utilidad             | Fondo                        | Uso                                          |
+| -------------------- | ---------------------------- | -------------------------------------------- |
+| `liquid-glass`       | `white/15` + brillo superior | CTA secundario sobre fondos oscuros/imágenes |
+| `liquid-glass-light` | `white/65`                   | CTA sobre fondos claros                      |
+| `liquid-glass-tint`  | azul de marca al 55 %        | CTA primario                                 |
+
+Todas: `backdrop-filter: blur(24px) saturate(150%)`, borde `1px white/25`, sombra
+`inset 0 1px 0 0 white/45, 0 8px 24px -4px black/20`.
+
 ## 6. Forma y profundidad
 
 | Token           | Valor | JSON               | Clase            |
@@ -119,15 +130,15 @@ Sin soporte de `backdrop-filter` caen a un fondo opaco legible.
 
 ## 7. Componentes (receta visual)
 
-| Componente                | Receta                                                                                                                                                                                                                        |
-| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Navegación**            | Horizontal, minimalista, con iconos. Inactivo `text-ink-soft`. Activo: `bg-nav-active border border-nav-active-line shadow-glow rounded-nav`. Etiquetas pequeñas junto o bajo el icono.                                       |
-| **Lista de experiencias** | Panel `glass`. Cabecera: título + acción "Ver todo" secundaria. Ítem: thumbnail 72–96px `rounded-thumb` a la izquierda, título 14–16px medium y rating (estrella `star`, texto `ink-muted`) a la derecha. Separación 14–18px. |
-| **Tarjeta de clima**      | `glass` compacto. Título pequeño + flecha. Temperatura grande en peso ligero. Icono fino con acento. Texto secundario `ink-muted`.                                                                                            |
-| **Tarjeta de mapa**       | `glass` con imagen/preview del mapa recortada y redondeada, estilo oscuro con rutas/pins luminosos (`blue`/`gold`).                                                                                                           |
-| **Action cards**          | Fila horizontal de tarjetas `glass glass-interactive` cerca del borde inferior. Icono fino, título medium, descripción opcional `text-meta text-ink-muted`.                                                                   |
-| **Botón primario**        | `bg-primary-gradient text-white border border-line rounded-button shadow-blue`; hover: gradiente más claro, lift y `shadow-blue-hover`. Icono de flecha alineado al texto.                                                    |
-| **Perfil**                | No aplica en este sitio (no es una red social): a la derecha solo va el botón de menú. `Avatar` queda disponible en `ui/` por si se necesita.                                                                                 |
+| Componente                 | Receta                                                                                                                                                                                                                                                                                                           |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Navegación**             | Horizontal, minimalista, con iconos. Inactivo `text-ink-soft`. Activo: `bg-nav-active border border-nav-active-line shadow-glow rounded-nav`. Etiquetas pequeñas junto o bajo el icono.                                                                                                                          |
+| **Lista de experiencias**  | Panel `glass`. Cabecera: título + acción "Ver todo" secundaria. Ítem: thumbnail 72–96px `rounded-thumb` a la izquierda, título 14–16px medium y rating (estrella `star`, texto `ink-muted`) a la derecha. Separación 14–18px.                                                                                    |
+| **Tarjeta de clima**       | `glass` compacto. Título pequeño + flecha. Temperatura grande en peso ligero. Icono fino con acento. Texto secundario `ink-muted`.                                                                                                                                                                               |
+| **Tarjeta de mapa**        | `glass` con imagen/preview del mapa recortada y redondeada, estilo oscuro con rutas/pins luminosos (`blue`/`gold`).                                                                                                                                                                                              |
+| **Action cards**           | Fila horizontal de tarjetas `glass glass-interactive` cerca del borde inferior. Icono fino, título medium, descripción opcional `text-meta text-ink-muted`.                                                                                                                                                      |
+| **Botones (Liquid Glass)** | Píldora `rounded-full`, `font-medium tracking-tight`, `transition-all duration-200 ease-out active:scale-[0.97]`. Primario: `liquid-glass-tint` (vidrio tintado azul, `hover:bg-blue/70`). Secundario: `liquid-glass` (`white/15`, `hover:bg-white/25`). Sobre fondos claros: `liquid-glass-light` (`white/65`). |
+| **Perfil**                 | No aplica en este sitio (no es una red social): a la derecha solo va el botón de menú. `Avatar` queda disponible en `ui/` por si se necesita.                                                                                                                                                                    |
 
 ## 8. Iconografía
 
