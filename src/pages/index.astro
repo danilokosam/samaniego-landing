@@ -1,8 +1,18 @@
 ---
-// Página temporal (M1–M2): verifica tokens, fuentes, utilidades glass y animaciones.
+// Página temporal (M1–M3): verifica tokens, animaciones y componentes UI.
 // Se reemplaza por la landing real en M5.
 import '@styles/global.css';
 import Animations from '@components/layout/Animations.astro';
+import {
+  Avatar,
+  Button,
+  Eyebrow,
+  GlassPanel,
+  Icon,
+  IconButton,
+  PanelHeader,
+  Rating,
+} from '@components/ui';
 ---
 
 <html lang="es">
@@ -10,43 +20,44 @@ import Animations from '@components/layout/Animations.astro';
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>Samaniego — tokens</title>
+    <title>Samaniego — UI kit</title>
     <Animations />
   </head>
   <body class="bg-[radial-gradient(circle_at_30%_20%,var(--color-slate),var(--color-deep))] p-gutter">
-    <main
-      class="glass mx-auto max-w-3xl space-y-6 rounded-panel p-6"
+    <GlassPanel
+      as="main"
+      padding="lg"
+      class="mx-auto max-w-3xl space-y-6"
       data-animate="scale-in"
       data-animate-trigger="load"
     >
-      <p
-        class="eyebrow text-gold"
-        data-animate="fade-up"
-        data-animate-trigger="load"
-        data-animate-delay="0.2"
-      >
-        Design tokens
-      </p>
-      <h1
-        class="font-display text-display"
-        data-animate="blur-in"
-        data-animate-trigger="load"
-        data-animate-delay="0.3"
-      >
-        Samaniego
-      </h1>
-      <p class="text-body text-ink-soft">
-        Cormorant Garamond para títulos editoriales, Inter para la interfaz.
-      </p>
-      <div class="flex flex-wrap gap-3" data-animate="fade-up" data-animate-stagger="0.08">
-        <span class="glass-subtle rounded-card px-4 py-2 text-meta text-ink-muted">
-          glass-subtle
-        </span>
-        <span class="glass-strong rounded-card px-4 py-2 text-meta">glass-strong</span>
-        <span class="bg-primary-gradient rounded-button px-5 py-2 text-white shadow-blue">
-          primary
-        </span>
+      <Eyebrow icon="sparkles">Design tokens</Eyebrow>
+      <h1 class="font-display text-display">Samaniego</h1>
+      <PanelHeader title="Experiencias" actionHref="#" />
+      <Rating value={4.8} count="2.4k" />
+      <div class="flex flex-wrap items-center gap-3">
+        <Button href="#">
+          Planear viaje
+          <Icon slot="icon-end" name="arrow-right" size={18} />
+        </Button>
+        <Button variant="glass">Secundario</Button>
+        <Button variant="ghost" size="sm">
+          Ghost
+        </Button>
+        <IconButton icon="menu" label="Abrir menú" />
+        <Avatar name="Ana Samaniego" />
       </div>
-    </main>
+      <GlassPanel
+        as="a"
+        href="#"
+        variant="subtle"
+        radius="card"
+        interactive
+        class="flex items-center gap-3"
+      >
+        <Icon name="bed" class="text-ink-soft" />
+        <span class="font-medium">Hoteles</span>
+      </GlassPanel>
+    </GlassPanel>
   </body>
 </html>

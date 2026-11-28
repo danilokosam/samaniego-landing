@@ -1,0 +1,59 @@
+---
+/**
+ * Cabecera de panel: título + acción secundaria opcional ("Ver todo" o flecha).
+ *
+ *   <PanelHeader title="Experiencias" actionLabel="Ver todo" actionHref="#experiencias" />
+ *   <PanelHeader title="Clima" actionHref="#clima" actionIcon size="sm" />
+ */
+import Icon from './Icon.astro';
+
+type Level = 'h2' | 'h3' | 'h4';
+type Size = 'sm' | 'md';
+
+interface Props {
+  title: string;
+  as?: Level;
+  size?: Size;
+  actionLabel?: string;
+  actionHref?: string;
+  /** Muestra solo una flecha como acción (usa `actionLabel` como texto accesible). */
+  actionIcon?: boolean;
+  class?: string;
+}
+
+const {
+  title,
+  as: Heading = 'h2',
+  size = 'md',
+  actionLabel,
+  actionHref,
+  actionIcon = false,
+  class: className,
+} = Astro.props;
+
+const titleClass: Record<Size, string> = {
+  sm: 'text-[0.9375rem] font-medium text-ink',
+  md: 'text-section text-ink',
+};
+---
+
+<header class:list={['flex items-center justify-between gap-4', className]}>
+  <Heading class={titleClass[size]}>{title}</Heading>
+  {actionHref &&
+    (actionIcon ? (
+      <a
+        href={actionHref}
+        class="inline-flex size-8 items-center justify-center rounded-[0.625rem] text-ink-muted transition-colors hover:bg-glass-light hover:text-ink"
+        aria-label={actionLabel ?? `Ver ${title}`}
+      >
+        <Icon name="arrow-up-right" size={16} />
+      </a>
+    ) : (
+      <a
+        href={actionHref}
+        class="text-meta text-ink-muted underline-offset-4 transition-colors hover:text-ink hover:underline"
+      >
+        {actionLabel ?? 'Ver todo'}
+      </a>
+    ))}
+</header>

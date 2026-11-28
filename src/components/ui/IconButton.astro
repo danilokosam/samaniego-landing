@@ -1,0 +1,60 @@
+---
+/**
+ * Botón cuadrado solo con icono. `label` es obligatorio (accesibilidad).
+ *
+ *   <IconButton icon="menu" label="Abrir menú" />
+ *   <IconButton icon="arrow-up-right" label="Ver clima" href="#clima" variant="ghost" size="sm" />
+ */
+import type { HTMLAttributes } from 'astro/types';
+import type { IconName } from '@lib/icons';
+import Icon from './Icon.astro';
+
+type Variant = 'glass' | 'ghost';
+type Size = 'sm' | 'md';
+
+type Props = Omit<HTMLAttributes<'a'> & HTMLAttributes<'button'>, 'type'> & {
+  icon: IconName;
+  label: string;
+  href?: string;
+  variant?: Variant;
+  size?: Size;
+};
+
+const {
+  icon,
+  label,
+  href,
+  variant = 'glass',
+  size = 'md',
+  class: className,
+  ...rest
+} = Astro.props;
+
+const variantClass: Record<Variant, string> = {
+  glass: 'glass-subtle text-ink-soft hover:border-line-bright hover:text-ink',
+  ghost: 'text-ink-muted hover:bg-glass-light hover:text-ink',
+};
+
+const sizeClass: Record<Size, { box: string; icon: number }> = {
+  sm: { box: 'size-8 rounded-[0.625rem]', icon: 16 },
+  md: { box: 'size-11 rounded-nav', icon: 20 },
+};
+
+const Tag = href ? 'a' : 'button';
+---
+
+<Tag
+  class:list={[
+    'inline-flex shrink-0 items-center justify-center transition-[color,border-color,background-color] duration-(--motion-base) ease-out-soft',
+    variantClass[variant],
+    sizeClass[size].box,
+    className,
+  ]}
+  href={href}
+  type={href ? undefined : 'button'}
+  aria-label={label}
+  title={label}
+  {...rest}
+>
+  <Icon name={icon} size={sizeClass[size].icon} />
+</Tag>

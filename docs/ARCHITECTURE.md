@@ -22,6 +22,7 @@ Gestor de dependencias y runtime: **Bun** (los scripts ejecutan Astro con `bunx 
 ├── docs/                    # Documentación del proyecto (empieza aquí)
 │   ├── ARCHITECTURE.md      # Este archivo
 │   ├── DESIGN_SYSTEM.md     # Referencia del sistema de diseño (resumen del JSON)
+│   ├── COMPONENTS.md        # Catálogo de componentes y props
 │   ├── ANIMATIONS.md        # Guía de animaciones con GSAP
 │   ├── MILESTONES.md        # Plan de trabajo y estado
 │   └── design-system.json   # Fuente original del sistema de diseño
@@ -38,7 +39,8 @@ Gestor de dependencias y runtime: **Bun** (los scripts ejecutan Astro con `bunx 
     ├── layouts/             # Layouts de página (BaseLayout con <head>, fuentes, SEO)
     ├── lib/
     │   ├── animations/      # Setup de GSAP, presets y animaciones declarativas (data-animate)
-    │   └── utils/           # Helpers puros (cn, formatters…)
+    │   ├── utils/           # Helpers puros (formatters…)
+    │   └── icons.ts         # Registro de iconos Lucide (IconName)
     ├── pages/               # Rutas (file-based routing de Astro)
     ├── styles/
     │   ├── global.css       # Punto de entrada: Tailwind + tokens + base + utilidades

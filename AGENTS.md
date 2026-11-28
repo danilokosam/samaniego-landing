@@ -7,6 +7,7 @@ Landing page **samaniego-landing**: Astro 7 + TypeScript strict + Tailwind v4 + 
 - [`docs/DESIGN_SYSTEM.md`](docs/DESIGN_SYSTEM.md): colores, tipografía, glass, radios, sombras y motion.
   Consulta esto en lugar de recorrer los componentes.
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md): estructura de carpetas, capas, alias y cómo crecer.
+- [`docs/COMPONENTS.md`](docs/COMPONENTS.md): catálogo de componentes y sus props.
 - [`docs/ANIMATIONS.md`](docs/ANIMATIONS.md): cómo animar con GSAP (data-animate, presets, reduced motion).
 - [`docs/MILESTONES.md`](docs/MILESTONES.md): qué está hecho y qué sigue.
 

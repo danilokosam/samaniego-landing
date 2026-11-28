@@ -1,0 +1,66 @@
+---
+/**
+ * Superficie glassmorphism reutilizable. Base de paneles, tarjetas y barras flotantes.
+ *
+ *   <GlassPanel as="aside" variant="strong" padding="lg">…</GlassPanel>
+ *   <GlassPanel as="a" href="/hotel" interactive radius="card">…</GlassPanel>
+ *
+ * Variantes (ver docs/DESIGN_SYSTEM.md §5):
+ *   default → paneles estándar · subtle → secundarios/pequeños · strong → mucho texto
+ */
+import type { HTMLTag, Polymorphic } from 'astro/types';
+
+type Variant = 'default' | 'subtle' | 'strong';
+type Radius = 'frame' | 'panel' | 'card';
+type Padding = 'none' | 'sm' | 'md' | 'lg';
+
+type Props<Tag extends HTMLTag = 'div'> = Polymorphic<{ as: Tag }> & {
+  variant?: Variant;
+  radius?: Radius;
+  padding?: Padding;
+  /** Hover/focus con elevación, borde más brillante y glow azul. */
+  interactive?: boolean;
+};
+
+const {
+  as: Tag = 'div',
+  variant = 'default',
+  radius = 'panel',
+  padding = 'md',
+  interactive = false,
+  class: className,
+  ...rest
+} = Astro.props;
+
+const variantClass: Record<Variant, string> = {
+  default: 'glass',
+  subtle: 'glass-subtle',
+  strong: 'glass-strong',
+};
+
+const radiusClass: Record<Radius, string> = {
+  frame: 'rounded-frame',
+  panel: 'rounded-panel',
+  card: 'rounded-card',
+};
+
+const paddingClass: Record<Padding, string> = {
+  none: '',
+  sm: 'p-3',
+  md: 'p-4 md:p-5',
+  lg: 'p-5 md:p-6',
+};
+---
+
+<Tag
+  class:list={[
+    variantClass[variant],
+    radiusClass[radius],
+    paddingClass[padding],
+    interactive && 'glass-interactive',
+    className,
+  ]}
+  {...rest}
+>
+  <slot />
+</Tag>

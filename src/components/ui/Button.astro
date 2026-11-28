@@ -1,0 +1,66 @@
+---
+/**
+ * Botón / enlace con estilo de botón. Renderiza <a> si recibe `href`, si no <button>.
+ *
+ *   <Button href="#plan" variant="primary">
+ *     Planear viaje
+ *     <Icon slot="icon-end" name="arrow-right" />
+ *   </Button>
+ *
+ * Variantes: primary (gradiente azul, acción principal) · glass (secundaria) · ghost (terciaria).
+ */
+import type { HTMLAttributes } from 'astro/types';
+
+type Variant = 'primary' | 'glass' | 'ghost';
+type Size = 'sm' | 'md' | 'lg';
+
+type Props = Omit<HTMLAttributes<'a'> & HTMLAttributes<'button'>, 'type'> & {
+  variant?: Variant;
+  size?: Size;
+  href?: string;
+  type?: 'button' | 'submit' | 'reset';
+  fullWidth?: boolean;
+};
+
+const {
+  variant = 'primary',
+  size = 'md',
+  href,
+  type = 'button',
+  fullWidth = false,
+  class: className,
+  ...rest
+} = Astro.props;
+
+const base =
+  'group inline-flex items-center justify-center gap-2 rounded-button font-medium whitespace-nowrap select-none ' +
+  'transition-[transform,box-shadow,border-color,background-color,filter] duration-(--motion-base) ease-out-soft ' +
+  'disabled:pointer-events-none disabled:opacity-50';
+
+const variantClass: Record<Variant, string> = {
+  primary:
+    'bg-primary-gradient border border-line text-white shadow-blue ' +
+    'hover:-translate-y-0.5 hover:shadow-blue-hover hover:brightness-110',
+  glass: 'glass-subtle text-ink hover:-translate-y-0.5 hover:border-line-bright hover:bg-glass',
+  ghost: 'text-ink-soft hover:bg-glass-light hover:text-ink',
+};
+
+const sizeClass: Record<Size, string> = {
+  sm: 'h-9 px-3.5 text-meta',
+  md: 'h-11 px-5 text-[0.9375rem]',
+  lg: 'h-13 px-6 text-base',
+};
+
+const classes = [base, variantClass[variant], sizeClass[size], fullWidth && 'w-full', className];
+const Tag = href ? 'a' : 'button';
+---
+
+<Tag class:list={classes} href={href} type={href ? undefined : type} {...rest}>
+  <slot name="icon-start" />
+  <slot />
+  {Astro.slots.has('icon-end') && (
+    <span class="inline-flex transition-transform duration-(--motion-base) ease-out-soft group-hover:translate-x-0.5">
+      <slot name="icon-end" />
+    </span>
+  )}
+</Tag>

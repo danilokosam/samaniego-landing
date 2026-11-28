@@ -1,0 +1,44 @@
+---
+/**
+ * Avatar circular. Usa la imagen si existe; si no, muestra las iniciales.
+ *
+ *   <Avatar name="Ana Samaniego" src={avatarImg} />
+ */
+import { Image } from 'astro:assets';
+
+interface Props {
+  name: string;
+  src?: ImageMetadata | string;
+  size?: number;
+  class?: string;
+}
+
+const { name, src, size = 40, class: className } = Astro.props;
+
+const initials = name
+  .split(/\s+/)
+  .filter(Boolean)
+  .slice(0, 2)
+  .map((part) => part[0]?.toUpperCase())
+  .join('');
+---
+
+<span
+  class:list={[
+    'inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full border border-line bg-slate text-meta font-medium text-ink',
+    className,
+  ]}
+  style={{ width: `${size}px`, height: `${size}px` }}
+>
+  {src ? (
+    typeof src === 'string' ? (
+      <img src={src} alt={name} width={size} height={size} class="size-full object-cover" />
+    ) : (
+      <Image src={src} alt={name} width={size * 2} class="size-full object-cover" />
+    )
+  ) : (
+    <span aria-label={name} role="img">
+      {initials}
+    </span>
+  )}
+</span>

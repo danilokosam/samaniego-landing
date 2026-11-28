@@ -1,0 +1,28 @@
+---
+/**
+ * Valoración compacta: estrella dorada + nota + nº de reseñas (opcional).
+ *
+ *   <Rating value={4.8} count="2.4k" />
+ */
+import Icon from './Icon.astro';
+
+interface Props {
+  value: number;
+  /** Número de reseñas, ya formateado o numérico. */
+  count?: number | string;
+  max?: number;
+  class?: string;
+}
+
+const { value, count, max = 5, class: className } = Astro.props;
+const label = `Valoración ${value.toFixed(1)} de ${max}${count ? `, ${count} reseñas` : ''}`;
+---
+
+<p class:list={['inline-flex items-center gap-1.5 text-meta text-ink-muted', className]}>
+  <Icon name="star" size={14} class="text-star" fill="currentColor" strokeWidth={1.5} />
+  <span class="sr-only">{label}</span>
+  <span aria-hidden="true">
+    <span class="font-medium text-ink-soft">{value.toFixed(1)}</span>
+    {count !== undefined && <span>({count})</span>}
+  </span>
+</p>

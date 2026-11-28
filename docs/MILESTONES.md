@@ -8,7 +8,7 @@ Estado: ✅ hecho · 🚧 en progreso · ⏳ pendiente
 | M0  | Setup del proyecto            | ✅     | Astro + TS strict + Bun, alias, Prettier, editorconfig, docs de arquitectura    |
 | M1  | Design tokens + Tailwind      | ✅     | Tailwind v4, tokens del JSON, fuentes, estilos base, `DESIGN_SYSTEM.md`         |
 | M2  | Base de animaciones (GSAP)    | ✅     | GSAP + ScrollTrigger, presets, `data-animate`, soporte `prefers-reduced-motion` |
-| M3  | Componentes UI base           | ⏳     | GlassPanel, Button, IconButton, Icon (Lucide), Rating, Eyebrow, `cn()`          |
+| M3  | Componentes UI base           | ✅     | GlassPanel, Button, IconButton, Icon (Lucide), Rating, Eyebrow, PanelHeader     |
 | M4  | Layout y navegación           | ⏳     | BaseLayout (SEO/head), SiteHeader, NavItem, fondo inmersivo                     |
 | M5  | Secciones de la landing       | ⏳     | Hero, panel de experiencias, clima, mapa, barra de acciones, datos tipados      |
 | M6  | Responsive + a11y + animación | ⏳     | Ajustes mobile/tablet, foco, contraste, animaciones de entrada y hover          |
@@ -43,3 +43,10 @@ Estado: ✅ hecho · 🚧 en progreso · ⏳ pendiente
 - `Animations.astro`: inicialización + anti-parpadeo (`motion-pending`) con respaldo CSS.
 - `prefers-reduced-motion` respetado vía `gsap.matchMedia()`.
 - `docs/ANIMATIONS.md`.
+
+### M3 — Componentes UI base ✅
+
+- `src/components/ui/`: `GlassPanel` (polimórfico), `Button`, `IconButton`, `Icon`, `Rating`, `Eyebrow`,
+  `PanelHeader`, `Avatar` + barrel `index.ts`.
+- Registro de iconos Lucide tipado en `src/lib/icons.ts` (`@lucide/astro`).
+- `docs/COMPONENTS.md`.
