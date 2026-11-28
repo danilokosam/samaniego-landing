@@ -81,3 +81,9 @@ export function getRelatedNews(
 
 /** URL del artículo. */
 export const newsHref = (slug: string) => `/noticias/${slug}`;
+
+/** Minutos de lectura estimados (≈200 palabras por minuto, mínimo 1). */
+export function readingTime(paragraphs: readonly string[]): number {
+  const words = paragraphs.join(' ').trim().split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.ceil(words / 200));
+}

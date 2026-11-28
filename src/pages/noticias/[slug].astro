@@ -17,7 +17,9 @@ import {
   getAdjacentNews,
   getNewsBySlug,
   getRelatedNews,
+  getSortedNews,
   newsHref,
+  readingTime,
 } from '@lib/news';
 
 export function getStaticPaths() {
@@ -34,6 +36,10 @@ if (!item) throw new Error(`Noticia no encontrada: ${Astro.props.slug}`);
 const { newer, older } = getAdjacentNews(item.slug);
 const related = getRelatedNews(item.slug, 3);
 const image = newsImages[item.slug];
+const recent = getSortedNews()
+  .filter((other) => other.slug !== item.slug)
+  .slice(0, 4);
+const minutes = readingTime(item.body);
 const pager =
   'group flex flex-col gap-1 rounded-card border border-line-subtle bg-glass-light p-4 transition-colors hover:border-line-bright';
 ---
@@ -49,65 +55,141 @@ const pager =
   activeHref="/noticias"
   headingTransition={`news-${item.slug}`}
 >
-  {image && (
-    <figure class="mb-6 max-w-3xl">
-      <Image
-        src={image.src}
-        alt={image.alt}
-        widths={[640, 960, 1200]}
-        sizes="(min-width: 768px) 48rem, 92vw"
-        loading="eager"
-        class="aspect-[16/9] w-full rounded-panel border border-line object-cover shadow-glass"
-      />
-      <figcaption class="mt-2 text-[0.75rem] text-ink-muted">
-        Foto: {image.credit.author} · {image.credit.license} ·{' '}
-        <a
-          href={image.credit.sourceUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="underline-offset-2 hover:text-ink hover:underline"
-        >
-          Fuente
-        </a>{' '}
-        · Imagen ilustrativa
-      </figcaption>
-    </figure>
-  )}
+  <div
+    data-article-layout
+    class="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-12 xl:grid-cols-[minmax(0,1fr)_24rem]"
+  >
+    <div class="min-w-0">
+      {image && (
+        <figure class="mb-6">
+          <Image
+            src={image.src}
+            alt={image.alt}
+            widths={[640, 960, 1200]}
+            sizes="(min-width: 1024px) 60vw, 92vw"
+            loading="eager"
+            class="aspect-[16/9] w-full rounded-panel border border-line object-cover shadow-glass"
+          />
+          <figcaption class="mt-2 text-[0.75rem] text-ink-muted">
+            Foto: {image.credit.author} · {image.credit.license} ·{' '}
+            <a
+              href={image.credit.sourceUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="underline-offset-2 hover:text-ink hover:underline"
+            >
+              Fuente
+            </a>{' '}
+            · Imagen ilustrativa
+          </figcaption>
+        </figure>
+      )}
 
-  <GlassPanel as="article" variant="strong" padding="lg" aria-label={item.title} class="max-w-3xl">
-    <p class="mb-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-meta text-ink-muted">
-      <Icon name="calendar" size={15} class="text-accent" />
-      <time datetime={item.date}>{formatNewsDate(item.date)}</time>
-      <span aria-hidden="true">·</span>
-      <span>{item.category}</span>
-    </p>
-    <div class="space-y-5 text-[1.0625rem] leading-relaxed text-ink-soft">
-      {item.body.map((paragraph) => (
-        <p>{paragraph}</p>
-      ))}
+      <GlassPanel as="article" variant="strong" padding="lg" aria-label={item.title}>
+        <p class="mb-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-meta text-ink-muted">
+          <Icon name="calendar" size={15} class="text-accent" />
+          <time datetime={item.date}>{formatNewsDate(item.date)}</time>
+          <span aria-hidden="true">·</span>
+          <span>{item.category}</span>
+        </p>
+        <div class="space-y-5 text-[1.0625rem] leading-relaxed text-ink-soft">
+          {item.body.map((paragraph) => (
+            <p>{paragraph}</p>
+          ))}
+        </div>
+      </GlassPanel>
+
+      <nav aria-label="Otras noticias" class="mt-8 grid gap-3 sm:grid-cols-2">
+        {older && (
+          <a href={newsHref(older.slug)} class={pager}>
+            <span class="inline-flex items-center gap-1 text-meta text-ink-muted">
+              <Icon name="chevron-left" size={14} />
+              Noticia anterior:
+            </span>
+            <span class="font-medium text-ink">{older.title}</span>
+          </a>
+        )}
+        {newer && (
+          <a href={newsHref(newer.slug)} class:list={[pager, 'sm:col-start-2 sm:text-right']}>
+            <span class="inline-flex items-center gap-1 text-meta text-ink-muted sm:justify-end">
+              Noticia siguiente:
+              <Icon name="chevron-right" size={14} />
+            </span>
+            <span class="font-medium text-ink">{newer.title}</span>
+          </a>
+        )}
+      </nav>
     </div>
-  </GlassPanel>
 
-  <nav aria-label="Otras noticias" class="mt-8 grid max-w-3xl gap-3 sm:grid-cols-2">
-    {older && (
-      <a href={newsHref(older.slug)} class={pager}>
-        <span class="inline-flex items-center gap-1 text-meta text-ink-muted">
-          <Icon name="chevron-left" size={14} />
-          Noticia anterior:
-        </span>
-        <span class="font-medium text-ink">{older.title}</span>
+    <aside aria-label="Sobre esta noticia" class="space-y-6 lg:sticky lg:top-28 lg:self-start">
+      <GlassPanel padding="lg" class="space-y-5">
+        <h2 class="text-[0.6875rem] tracking-[0.3em] text-ink-muted uppercase">
+          Sobre esta noticia
+        </h2>
+        <dl class="space-y-4 text-meta">
+          <div class="flex items-start gap-3">
+            <Icon name="calendar" size={16} class="mt-0.5 text-accent" />
+            <div>
+              <dt class="text-[0.6875rem] text-ink-muted">Publicada</dt>
+              <dd class="font-medium text-ink">
+                <time datetime={item.date}>{formatNewsDate(item.date)}</time>
+              </dd>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <Icon name={NEWS_CATEGORY_ICONS[item.category]} size={16} class="mt-0.5 text-accent" />
+            <div>
+              <dt class="text-[0.6875rem] text-ink-muted">Categoría</dt>
+              <dd class="font-medium text-ink">{item.category}</dd>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <Icon name="newspaper" size={16} class="mt-0.5 text-accent" />
+            <div>
+              <dt class="text-[0.6875rem] text-ink-muted">Lectura</dt>
+              <dd class="font-medium text-ink">{minutes} min de lectura</dd>
+            </div>
+          </div>
+        </dl>
+      </GlassPanel>
+
+      <GlassPanel as="section" padding="lg" aria-labelledby="lo-mas-reciente" class="space-y-4">
+        <h2 id="lo-mas-reciente" class="text-[0.6875rem] tracking-[0.3em] text-ink-muted uppercase">
+          Lo más reciente
+        </h2>
+        <ul class="space-y-3">
+          {recent.map((other) => (
+            <li>
+              <a
+                href={newsHref(other.slug)}
+                class="group flex items-center gap-3 rounded-[0.75rem] p-1.5 transition-colors hover:bg-glass-light"
+              >
+                {newsImages[other.slug] && (
+                  <Image
+                    src={newsImages[other.slug]!.src}
+                    alt=""
+                    width={128}
+                    class="size-14 shrink-0 rounded-[0.625rem] object-cover"
+                  />
+                )}
+                <span class="line-clamp-2 text-meta font-medium text-ink-soft group-hover:text-ink">
+                  {other.title}
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </GlassPanel>
+
+      <a
+        href="/noticias"
+        class="inline-flex items-center gap-1.5 text-meta font-medium text-nav-active-line underline-offset-4 hover:underline"
+      >
+        Ver todas las noticias
+        <Icon name="arrow-right" size={15} />
       </a>
-    )}
-    {newer && (
-      <a href={newsHref(newer.slug)} class:list={[pager, 'sm:col-start-2 sm:text-right']}>
-        <span class="inline-flex items-center gap-1 text-meta text-ink-muted sm:justify-end">
-          Noticia siguiente:
-          <Icon name="chevron-right" size={14} />
-        </span>
-        <span class="font-medium text-ink">{newer.title}</span>
-      </a>
-    )}
-  </nav>
+    </aside>
+  </div>
 
   <section aria-labelledby="mas-noticias" class="mt-14">
     <h2 id="mas-noticias" class="mb-6 font-display text-[clamp(2rem,3.5vw,2.75rem)] leading-none">
