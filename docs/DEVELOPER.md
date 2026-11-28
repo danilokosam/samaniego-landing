@@ -192,3 +192,71 @@ Ver `.env.example`.
 - [ ] Definir `SITE_URL`; si se usa la key de Google, restringirla por dominio y poner cuotas.
 - [ ] Revisar textos legales: atribuciones (Open-Meteo, Google, OpenStreetMap) y aviso de privacidad si hay formularios.
 - [ ] `bun run build` en verde (check + 200+ tests + build).
+
+---
+
+## 7. Opciones para producción (decisiones pendientes)
+
+Resumen de todas las alternativas evaluadas, para decidir cuando la app salga a producción.
+Estado actual = lo que hay hoy en el código. ⭐ = recomendación inicial.
+
+### 7.1 Noticias
+
+| Opción                                      | Tiempo real         | Coste                                 | Esfuerzo | Notas                                                                   |
+| ------------------------------------------- | ------------------- | ------------------------------------- | -------- | ----------------------------------------------------------------------- |
+| **Estado actual:** array `src/data/news.ts` | No (requiere build) | Gratis                                | —        | 20 noticias de ejemplo                                                  |
+| ⭐ A. Sveltia CMS / Decap CMS (Git)         | Casi (1–2 min)      | Gratis                                | Bajo     | Panel `/admin`, Markdown en el repo, Content Collections                |
+| B. Strapi / Directus / Sanity / Contentful  | Casi (webhook)      | Gratis–pago según plan                | Medio    | Roles, programación de publicaciones, mejor editor                      |
+| C. Supabase / Turso / Astro DB + SSR        | Sí, instantáneo     | Plan gratuito + hosting con funciones | Alto     | Realtime para titulares en vivo; requiere adapter de Astro              |
+| D. RSS de medios / Alcaldía (complemento)   | Según la fuente     | Gratis                                | Bajo     | Solo titular + resumen + enlace (derechos de autor)                     |
+| E. Formulario ciudadano moderado            | Tras revisión       | Gratis (Netlify Forms / Formspree)    | Bajo     | Sin comentarios ni reacciones; Ley 1581 de 2012 si hay datos personales |
+
+Ruta sugerida: **A** ahora → **C** si se necesitan varios editores o publicación instantánea; **D** y **E** como complementos.
+
+### 7.2 Reseñas / Experiencias destacadas
+
+| Opción                                      | Valoraciones reales | Coste                                              | Notas                                                                       |
+| ------------------------------------------- | ------------------- | -------------------------------------------------- | --------------------------------------------------------------------------- |
+| **Estado actual:** reseñas de ejemplo       | No (marcadas)       | Gratis                                             | No publicar así en producción                                               |
+| ⭐ Google Places (ya implementado, dormido) | Sí                  | De pago tras cuota gratuita, 1 consulta por visita | Activar con `PUBLIC_GOOGLE_MAPS_API_KEY`; sin caché; atribución obligatoria |
+| Selección editorial sin estrellas           | — (no aplica)       | Gratis                                             | Quitar `rating`/`reviews`/`review` de `src/data/places.ts`                  |
+| Foursquare Places API                       | Sí (premium)        | Cuota gratuita + pago                              | Cobertura probablemente baja en Samaniego                                   |
+| Tripadvisor Content API                     | Sí                  | Requiere aprobación                                | Orientado a turismo                                                         |
+
+### 7.3 Mapas y navegación
+
+| Opción                                        | Coste                                  | Notas                                                                                            |
+| --------------------------------------------- | -------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| **Estado actual:** embed público sin key      | Gratis                                 | Funciona, pero no está documentado por Google y podría cambiar                                   |
+| ⭐ Maps Embed API con key                     | Gratis (cargas ilimitadas)             | Vía oficial; restringir la key por dominio                                                       |
+| Maps JavaScript API (mapa interactivo propio) | De pago tras cuota                     | Marcadores propios, estilos oscuros nativos, rutas personalizadas                                |
+| MapLibre + OpenStreetMap (sin Google)         | Gratis (tiles de terceros con límites) | Estilo totalmente propio; la navegación se seguiría abriendo en Google Maps / Waze con un enlace |
+
+La navegación paso a paso siempre se delega a la app (Google Maps; también se podría añadir un enlace a Waze).
+
+### 7.4 Imagen del hero
+
+| Opción                                                   | Derechos         | Notas                                        |
+| -------------------------------------------------------- | ---------------- | -------------------------------------------- |
+| **Estado actual:** ilustración original `SamaniegoScene` | Propios          | Animada, sin dependencias                    |
+| Foto propia o con permiso escrito                        | ✅               | `bun run hero:prepare foto.jpg`              |
+| Foto CC0 / CC BY / CC BY-SA                              | ✅ con crédito   | Ninguna disponible hoy de Samaniego (Nariño) |
+| Redibujar/animar fotos de terceros                       | ❌ obra derivada | Necesita permiso igualmente                  |
+
+### 7.5 Clima
+
+| Opción                           | Coste                 | Notas                                                                                     |
+| -------------------------------- | --------------------- | ----------------------------------------------------------------------------------------- |
+| ⭐ **Estado actual:** Open-Meteo | Gratis                | Sin key; uso no comercial gratuito — para uso comercial intenso revisar su plan comercial |
+| OpenWeatherMap / WeatherAPI      | Cuota gratuita + pago | Requieren key                                                                             |
+| IDEAM (Colombia)                 | Gratis                | Datos oficiales; integración menos directa                                                |
+
+### 7.6 Hosting y despliegue
+
+| Opción                        | Coste         | Encaja con                                          |
+| ----------------------------- | ------------- | --------------------------------------------------- |
+| ⭐ Netlify / Cloudflare Pages | Plan gratuito | Sitio estático + CMS Git (opción A) + Netlify Forms |
+| Vercel                        | Plan gratuito | Estático o SSR (opción C)                           |
+| VPS propio + Node             | Pago          | Strapi/Directus autohospedado + SSR                 |
+
+Build: `bun run build` · salida: `dist/` · variables: `SITE_URL`, `PUBLIC_GOOGLE_MAPS_API_KEY` (opcional).

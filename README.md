@@ -70,7 +70,7 @@ y **restríngela por referrer HTTP** a tu dominio. Sin clave, el mapa y la naveg
 
 ## Documentación
 
-- [Guía para desarrolladores](docs/DEVELOPER.md): **de dónde sale cada dato**, mapas, reseñas y opciones de noticias en tiempo real
+- [Guía para desarrolladores](docs/DEVELOPER.md): **de dónde sale cada dato**, mapas, reseñas, noticias en tiempo real y **opciones para producción** (§7)
 - [Arquitectura](docs/ARCHITECTURE.md): carpetas, capas, alias y cómo crecer
 - [Sistema de diseño](docs/DESIGN_SYSTEM.md): referencia rápida de tokens y reglas visuales
 - [Componentes](docs/COMPONENTS.md): catálogo y props

@@ -184,6 +184,7 @@ Estado: ✅ hecho · 🚧 en progreso · ⏳ pendiente
 
 ## Próximos pasos sugeridos
 
+- Revisar `docs/DEVELOPER.md` §7 (opciones para producción) y decidir fuentes.
 - Conectar las noticias a una fuente real (recomendado: Sveltia/Decap CMS → ver `docs/DEVELOPER.md` §4).
 - Reseñas reales (API key de Google) o quitar las valoraciones de ejemplo antes de publicar.
 - Definir `SITE_URL` y desplegar (Vercel, Netlify, Cloudflare Pages: build `bun run build`, salida `dist/`).
