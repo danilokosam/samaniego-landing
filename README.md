@@ -1,7 +1,11 @@
 # samaniego-landing
 
-Landing page inmersiva con estética _glassmorphism_ premium, construida con
+Portal de noticias y guía del municipio de **Samaniego (Nariño, Colombia)**, con estética
+_glassmorphism_ premium, construido con
 [Astro](https://astro.build) 7, TypeScript (strict), Tailwind CSS v4 y GSAP.
+
+**Secciones:** inicio (clima en vivo, mapa, experiencias destacadas, últimas noticias), `/noticias` (paginado),
+`/noticias/<slug>` (artículo) y `/mapa` (cómo llegar con la ubicación del usuario).
 
 ![Vista previa](public/og-image.png)
 
@@ -66,6 +70,7 @@ y **restríngela por referrer HTTP** a tu dominio. Sin clave, el mapa y la naveg
 
 ## Documentación
 
+- [Guía para desarrolladores](docs/DEVELOPER.md): **de dónde sale cada dato**, mapas, reseñas y opciones de noticias en tiempo real
 - [Arquitectura](docs/ARCHITECTURE.md): carpetas, capas, alias y cómo crecer
 - [Sistema de diseño](docs/DESIGN_SYSTEM.md): referencia rápida de tokens y reglas visuales
 - [Componentes](docs/COMPONENTS.md): catálogo y props

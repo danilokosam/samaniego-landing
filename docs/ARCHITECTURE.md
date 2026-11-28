@@ -21,6 +21,7 @@ Gestor de dependencias y runtime: **Bun** (los scripts ejecutan Astro con `bunx 
 .
 ├── docs/                    # Documentación del proyecto (empieza aquí)
 │   ├── ARCHITECTURE.md      # Este archivo
+│   ├── DEVELOPER.md         # Fuentes de datos, mapas, reseñas, noticias en tiempo real
 │   ├── DESIGN_SYSTEM.md     # Referencia del sistema de diseño (resumen del JSON)
 │   ├── COMPONENTS.md        # Catálogo de componentes y props
 │   ├── HERO_PHOTO.md        # Cómo añadir y preparar la foto del hero

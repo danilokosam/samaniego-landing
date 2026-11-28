@@ -122,7 +122,7 @@ Sin soporte de `backdrop-filter` caen a un fondo opaco legible.
 | **Tarjeta de mapa**       | `glass` con imagen/preview del mapa recortada y redondeada, estilo oscuro con rutas/pins luminosos (`blue`/`gold`).                                                                                                           |
 | **Action cards**          | Fila horizontal de tarjetas `glass glass-interactive` cerca del borde inferior. Icono fino, título medium, descripción opcional `text-meta text-ink-muted`.                                                                   |
 | **Botón primario**        | `bg-primary-gradient text-white border border-line rounded-button shadow-blue`; hover: gradiente más claro, lift y `shadow-blue-hover`. Icono de flecha alineado al texto.                                                    |
-| **Perfil**                | Avatar circular + icono de menú de tres líneas, discretos y equilibrados.                                                                                                                                                     |
+| **Perfil**                | No aplica en este sitio (no es una red social): a la derecha solo va el botón de menú. `Avatar` queda disponible en `ui/` por si se necesita.                                                                                 |
 
 ## 8. Iconografía
 

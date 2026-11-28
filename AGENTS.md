@@ -4,6 +4,7 @@ Landing page **samaniego-landing**: Astro 7 + TypeScript strict + Tailwind v4 + 
 
 ## Lee primero
 
+- [`docs/DEVELOPER.md`](docs/DEVELOPER.md): fuentes de datos de cada card, mapas, reseñas y opciones de noticias.
 - [`docs/DESIGN_SYSTEM.md`](docs/DESIGN_SYSTEM.md): colores, tipografía, glass, radios, sombras y motion.
   Consulta esto en lugar de recorrer los componentes.
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md): estructura de carpetas, capas, alias y cómo crecer.

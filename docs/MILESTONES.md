@@ -23,6 +23,7 @@ Estado: ✅ hecho · 🚧 en progreso · ⏳ pendiente
 | M15 | Menú fijo                     | ✅     | La navegación se queda fija arriba al hacer scroll (barra glass compacta)       |
 | M16 | Experiencias sin API key      | ✅     | Reseñas de ejemplo (marcadas) ordenadas por ranking; Google queda opcional      |
 | M17 | Ilustración animada           | ✅     | Escena original de Samaniego (parroquia, parque, estadio…) con animación sutil  |
+| M18 | Documentación de desarrollo   | ✅     | `DEVELOPER.md`: fuentes de datos, mapas, reseñas, noticias en tiempo real       |
 
 ## Registro
 
@@ -175,10 +176,16 @@ Estado: ✅ hecho · 🚧 en progreso · ⏳ pendiente
 - Animaciones CSS/SMIL sutiles (estrellas, nubes, niebla, ventanas, luna, carros); con
   `prefers-reduced-motion` se detienen y el tráfico se oculta. Imagen Open Graph regenerada.
 
+### M18 — Documentación de desarrollo ✅
+
+- `docs/DEVELOPER.md`: de dónde sale cada dato (real vs. ejemplo), cómo funcionan los mapas y la navegación,
+  reseñas (ejemplo, Google Places y alternativas), opciones para noticias en tiempo real y checklist de publicación.
+- README, AGENTS, ARCHITECTURE, DESIGN_SYSTEM y COMPONENTS actualizados.
+
 ## Próximos pasos sugeridos
 
-- Sustituir el contenido de ejemplo de `src/data/home.ts` por datos reales.
-- Imagen hero real (render 3D/fotografía) en `src/assets/images/` → `SceneBackground image={…}`.
-- Fotos de experiencias (`image` en cada `Experience`).
+- Conectar las noticias a una fuente real (recomendado: Sveltia/Decap CMS → ver `docs/DEVELOPER.md` §4).
+- Reseñas reales (API key de Google) o quitar las valoraciones de ejemplo antes de publicar.
 - Definir `SITE_URL` y desplegar (Vercel, Netlify, Cloudflare Pages: build `bun run build`, salida `dist/`).
+- Opcional: foto propia del pueblo con `bun run hero:prepare` (ver `docs/HERO_PHOTO.md`).
 - Más secciones o páginas siguiendo `docs/ARCHITECTURE.md` → "Cómo crecer".
