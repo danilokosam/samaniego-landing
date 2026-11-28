@@ -1,0 +1,73 @@
+---
+/**
+ * Layout de páginas internas (Noticias, Mapa…): marco con escena de fondo corta, cabecera,
+ * título editorial y contenido.
+ *
+ *   <PageLayout title="Noticias" heading="Noticias de Samaniego" eyebrow="Actualidad" activeHref="/noticias">
+ *     …contenido…
+ *   </PageLayout>
+ *
+ * Slots: default (contenido bajo el título) · after (tras el pie, p. ej. elementos fijos).
+ */
+import SceneBackground from '@components/layout/SceneBackground.astro';
+import SiteFooter from '@components/layout/SiteFooter.astro';
+import SiteHeader from '@components/layout/SiteHeader.astro';
+import Eyebrow from '@components/ui/Eyebrow.astro';
+import type { IconName } from '@lib/icons';
+import type { SeoProps } from '@/types';
+import BaseLayout from './BaseLayout.astro';
+
+type Props = SeoProps & {
+  heading: string;
+  eyebrow?: string;
+  eyebrowIcon?: IconName;
+  intro?: string;
+  /** href del ítem de navegación activo. */
+  activeHref?: string;
+};
+
+const { heading, eyebrow, eyebrowIcon = 'sparkles', intro, activeHref, ...seo } = Astro.props;
+---
+
+<BaseLayout {...seo}>
+  <div class="p-2.5 pb-0 sm:p-gutter sm:pb-0">
+    <div class="relative isolate mx-auto max-w-[110rem] overflow-hidden rounded-[1.75rem] border border-line-subtle bg-deep p-gutter shadow-glass sm:rounded-frame">
+      <SceneBackground class="bottom-auto h-[28rem] lg:h-[32rem]" parallax={0.05} />
+      <SiteHeader activeHref={activeHref} />
+
+      <main id="contenido" class="relative z-10 pt-14 pb-4 lg:pt-20">
+        <header class="max-w-2xl space-y-4">
+          {eyebrow && (
+            <div data-animate="fade-up" data-animate-trigger="load" data-animate-delay="0.1">
+              <Eyebrow icon={eyebrowIcon}>{eyebrow}</Eyebrow>
+            </div>
+          )}
+          <h1
+            class="font-display text-display text-ink [text-shadow:0_2px_24px_rgb(0_0_0/0.35)]"
+            data-animate="blur-in"
+            data-animate-trigger="load"
+            data-animate-delay="0.2"
+          >
+            {heading}
+          </h1>
+          {intro && (
+            <p
+              class="max-w-xl text-body text-ink-soft"
+              data-animate="fade-up"
+              data-animate-trigger="load"
+              data-animate-delay="0.35"
+            >
+              {intro}
+            </p>
+          )}
+        </header>
+
+        <div class="mt-10 lg:mt-14">
+          <slot />
+        </div>
+      </main>
+    </div>
+  </div>
+  <SiteFooter />
+  <slot name="after" />
+</BaseLayout>

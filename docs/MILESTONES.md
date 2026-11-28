@@ -15,7 +15,7 @@ Estado: ✅ hecho · 🚧 en progreso · ⏳ pendiente
 | M7  | Pulido y producción           | ✅     | SEO/OG, robots/sitemap, rendimiento de imágenes, README final                   |
 | M8  | Testing                       | ✅     | Vitest + Container API + happy-dom + Testing Library; TDD desde aquí            |
 | M9  | Portal del pueblo             | ✅     | Sin reservas: fuera Planear viaje, Hoteles, Guardados y perfil; nav y hero      |
-| M10 | Noticias                      | ⏳     | 20 noticias en array, NewsCard, `/noticias` paginado, últimas en el inicio      |
+| M10 | Noticias                      | ✅     | 20 noticias en array, NewsCard, `/noticias` paginado, últimas en el inicio      |
 | M11 | Google Maps                   | ⏳     | Mapa de Samaniego, página `/mapa`, navegación desde la ubicación del usuario    |
 | M12 | Experiencias (Google Places)  | ⏳     | Ranking por reseñas con Places API; respaldo con lugares de OpenStreetMap       |
 | M13 | Foto hero + clima real        | ⏳     | Pipeline de imagen (upscale + filtro oscuro), clima en vivo (Open-Meteo)        |
@@ -102,6 +102,14 @@ Estado: ✅ hecho · 🚧 en progreso · ⏳ pendiente
 - Fuera: Planear viaje, Hoteles, Guardados, avatar/perfil y búsqueda sin función.
 - Nav: Inicio `/`, Noticias `/noticias`, Explorar `/#experiencias`, Mapa `/mapa`. Menú: Noticias, Cómo llegar, Contacto.
 - Hero: "Ver noticias" + "Cómo llegar". Barra: Noticias, Restaurantes (Google Maps), Cómo llegar.
+
+### M10 — Noticias ✅
+
+- Tests primero: `tests/unit/pagination.test.ts`, `tests/unit/news.test.ts`, `tests/dom/news.test.ts`.
+- 20 noticias de ejemplo en `src/data/news.ts` (tipo `NewsItem`); utilidades en `src/lib/news.ts`.
+- Paginación genérica `src/lib/pagination.ts` + componente `Pagination`.
+- `/noticias`, `/noticias/2…4` (6 por página) con `PageLayout`; `NewsCard` sin reacciones ni comentarios.
+- Inicio: sección "Últimas noticias" (3 más recientes).
 
 ## Próximos pasos sugeridos
 

@@ -1,0 +1,35 @@
+---
+/**
+ * Card de noticia: categoría con icono, fecha, título y descripción.
+ * Solo lectura: sin reacciones ni comentarios (el sitio no es una red social).
+ */
+import GlassPanel from '@components/ui/GlassPanel.astro';
+import Icon from '@components/ui/Icon.astro';
+import { NEWS_CATEGORY_ICONS, formatNewsDate } from '@lib/news';
+import type { NewsItem } from '@/types';
+
+type Props = NewsItem & {
+  /** Nivel del título según el contexto (h2 en el listado, h3 dentro de una sección). */
+  headingLevel?: 'h2' | 'h3';
+  class?: string;
+};
+
+const { title, description, category, date, headingLevel = 'h2', class: className } = Astro.props;
+const Heading = headingLevel;
+---
+
+<GlassPanel as="article" class:list={['flex h-full flex-col gap-4', className]}>
+  <div class="flex items-center justify-between gap-3">
+    <p class="eyebrow inline-flex items-center gap-2 text-gold">
+      <span class="flex size-8 items-center justify-center rounded-[0.625rem] border border-line-subtle bg-glass-light">
+        <Icon name={NEWS_CATEGORY_ICONS[category]} size={16} />
+      </span>
+      {category}
+    </p>
+    <time datetime={date} class="text-meta text-ink-muted">
+      {formatNewsDate(date)}
+    </time>
+  </div>
+  <Heading class="text-[1.125rem] leading-snug font-medium text-balance text-ink">{title}</Heading>
+  <p class="text-body text-ink-soft">{description}</p>
+</GlassPanel>

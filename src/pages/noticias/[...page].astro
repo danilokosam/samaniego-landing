@@ -1,0 +1,60 @@
+---
+/**
+ * Listado paginado de noticias: /noticias, /noticias/2, /noticias/3…
+ * Las noticias salen de src/data/news.ts ordenadas por fecha (más recientes primero).
+ */
+import NewsCard from '@components/blocks/NewsCard.astro';
+import Pagination from '@components/ui/Pagination.astro';
+import PageLayout from '@layouts/PageLayout.astro';
+import { NEWS_PAGE_SIZE, getSortedNews } from '@lib/news';
+import { paginate } from '@lib/pagination';
+
+export function getStaticPaths() {
+  const lastPage = Math.max(1, Math.ceil(getSortedNews().length / NEWS_PAGE_SIZE));
+  return Array.from({ length: lastPage }, (_, index) => ({
+    params: { page: index === 0 ? undefined : String(index + 1) },
+    props: { pageNumber: index + 1 },
+  }));
+}
+
+interface Props {
+  pageNumber: number;
+}
+
+const { pageNumber } = Astro.props;
+const page = paginate(getSortedNews(), pageNumber, NEWS_PAGE_SIZE);
+const title = page.currentPage > 1 ? `Noticias · Página ${page.currentPage}` : 'Noticias';
+---
+
+<PageLayout
+  title={title}
+  description="Noticias y actualidad de Samaniego, Nariño: comunidad, cultura, obras, deportes y más."
+  heading="Noticias de Samaniego"
+  eyebrow="Actualidad"
+  eyebrowIcon="newspaper"
+  intro="Lo que pasa en el pueblo, contado de forma clara y cercana."
+  activeHref="/noticias"
+>
+  <p class="mb-5 text-meta text-ink-muted">
+    Página {page.currentPage} de {page.lastPage} · {page.total} noticias
+  </p>
+
+  <ul
+    class="grid gap-5 md:grid-cols-2 xl:grid-cols-3"
+    data-animate="fade-up"
+    data-animate-stagger="0.06"
+  >
+    {page.data.map((item) => (
+      <li>
+        <NewsCard {...item} />
+      </li>
+    ))}
+  </ul>
+
+  <Pagination
+    currentPage={page.currentPage}
+    lastPage={page.lastPage}
+    baseUrl="/noticias"
+    class="mt-10"
+  />
+</PageLayout>

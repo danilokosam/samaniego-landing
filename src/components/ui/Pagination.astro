@@ -1,0 +1,85 @@
+---
+/**
+ * Paginación accesible para listados estáticos (/ruta, /ruta/2, /ruta/3…).
+ * No se renderiza si solo hay una página.
+ *
+ *   <Pagination currentPage={2} lastPage={4} baseUrl="/noticias" />
+ */
+import { getPageNumbers, pageHref } from '@lib/pagination';
+import Icon from './Icon.astro';
+
+interface Props {
+  currentPage: number;
+  lastPage: number;
+  baseUrl: string;
+  class?: string;
+}
+
+const { currentPage, lastPage, baseUrl, class: className } = Astro.props;
+const pages = getPageNumbers(currentPage, lastPage);
+const hasPrev = currentPage > 1;
+const hasNext = currentPage < lastPage;
+
+const control =
+  'inline-flex size-11 items-center justify-center rounded-nav border text-meta font-medium transition-[color,background-color,border-color,box-shadow] duration-(--motion-base) ease-out-soft';
+const idle =
+  'border-line-subtle bg-glass-light text-ink-soft hover:border-line-bright hover:text-ink';
+---
+
+{lastPage > 1 && (
+  <nav aria-label="Paginación" class:list={['flex justify-center', className]}>
+    <ul class="flex flex-wrap items-center justify-center gap-2">
+      <li>
+        {hasPrev ? (
+          <a href={pageHref(baseUrl, currentPage - 1)} class:list={[control, idle]} rel="prev">
+            <Icon name="chevron-left" size={18} />
+            <span class="sr-only">Página anterior</span>
+          </a>
+        ) : (
+          <span aria-disabled="true" class:list={[control, idle, 'pointer-events-none opacity-40']}>
+            <Icon name="chevron-left" size={18} />
+            <span class="sr-only">Página anterior</span>
+          </span>
+        )}
+      </li>
+
+      {pages.map((item) =>
+        item === 'ellipsis' ? (
+          <li aria-hidden="true" class="px-1 text-ink-muted">
+            …
+          </li>
+        ) : (
+          <li>
+            <a
+              href={pageHref(baseUrl, item)}
+              aria-label={`Página ${item}`}
+              aria-current={item === currentPage ? 'page' : undefined}
+              class:list={[
+                control,
+                item === currentPage
+                  ? 'border-nav-active-line bg-nav-active text-ink shadow-glow'
+                  : idle,
+              ]}
+            >
+              {item}
+            </a>
+          </li>
+        ),
+      )}
+
+      <li>
+        {hasNext ? (
+          <a href={pageHref(baseUrl, currentPage + 1)} class:list={[control, idle]} rel="next">
+            <Icon name="chevron-right" size={18} />
+            <span class="sr-only">Página siguiente</span>
+          </a>
+        ) : (
+          <span aria-disabled="true" class:list={[control, idle, 'pointer-events-none opacity-40']}>
+            <Icon name="chevron-right" size={18} />
+            <span class="sr-only">Página siguiente</span>
+          </span>
+        )}
+      </li>
+    </ul>
+  </nav>
+)}

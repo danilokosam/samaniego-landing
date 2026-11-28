@@ -44,6 +44,7 @@ y la línea `Sitemap:` de `robots.txt`. Sin ella el sitio funciona igual.
 | Quiero cambiar…                       | Archivo                                                       |
 | ------------------------------------- | ------------------------------------------------------------- |
 | Textos, experiencias, clima, acciones | `src/data/home.ts`                                            |
+| Noticias                              | `src/data/news.ts`                                            |
 | Nombre del sitio, SEO, navegación     | `src/config/site.ts`                                          |
 | Colores, tipografía, radios, sombras  | `src/styles/tokens.css`                                       |
 | Imagen hero                           | `SceneBackground` → prop `image` (en `src/pages/index.astro`) |

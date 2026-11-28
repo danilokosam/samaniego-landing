@@ -64,6 +64,26 @@ export interface Hero {
   secondaryAction: Link;
 }
 
+export type NewsCategory =
+  | 'Comunidad'
+  | 'Cultura'
+  | 'Deportes'
+  | 'Obras'
+  | 'Educación'
+  | 'Salud'
+  | 'Agro'
+  | 'Medio ambiente';
+
+export interface NewsItem {
+  slug: string;
+  title: string;
+  description: string;
+  category: NewsCategory;
+  /** Fecha de publicación ISO (YYYY-MM-DD). */
+  date: string;
+  image?: ImageMetadata;
+}
+
 export interface SeoProps {
   title?: string;
   description?: string;

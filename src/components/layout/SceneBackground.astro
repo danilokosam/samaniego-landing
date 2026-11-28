@@ -26,7 +26,6 @@ const { image, alt = '', parallax = 0.08, class: className } = Astro.props;
   <div
     class="absolute -inset-x-0 -top-[4%] -bottom-[10%]"
     data-parallax={parallax > 0 ? parallax : undefined}
-    data-parallax-trigger={parallax > 0 ? '#inicio' : undefined}
   >
     {image ? (
       <Image

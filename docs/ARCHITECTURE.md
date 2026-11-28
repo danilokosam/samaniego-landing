@@ -42,9 +42,11 @@ Gestor de dependencias y runtime: **Bun** (los scripts ejecutan Astro con `bunx 
     ├── lib/
     │   ├── animations/      # Setup de GSAP, presets y animaciones declarativas (data-animate)
     │   ├── nav/             # Comportamiento de navegación en cliente (estado activo)
+    │   ├── news.ts          # Orden, categorías y formato de fecha de noticias
+    │   ├── pagination.ts    # Paginación genérica
     │   ├── utils/           # Helpers puros (formatters…)
     │   └── icons.ts         # Registro de iconos Lucide (IconName)
-    ├── pages/               # Rutas (file-based routing de Astro)
+    ├── pages/               # Rutas: index, noticias/[...page], mapa, 404, robots.txt
     ├── styles/
     │   ├── global.css       # Punto de entrada: Tailwind + tokens + base + utilidades
     │   ├── tokens.css       # Design tokens (@theme de Tailwind v4)

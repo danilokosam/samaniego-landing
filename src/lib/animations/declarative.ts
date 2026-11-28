@@ -63,7 +63,8 @@ function parallaxElement(el: HTMLElement): void {
     yPercent: intensity * 100,
     ease: 'none',
     scrollTrigger: {
-      trigger: el.dataset.parallaxTrigger ? document.querySelector(el.dataset.parallaxTrigger) : el,
+      trigger:
+        (el.dataset.parallaxTrigger && document.querySelector(el.dataset.parallaxTrigger)) || el,
       start: 'top top',
       end: 'bottom top',
       scrub: true,

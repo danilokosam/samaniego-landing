@@ -7,17 +7,18 @@ Para combinar clases usa `class:list` de Astro (no hace falta `clsx`/`cn`).
 
 Importables desde el barrel: `import { GlassPanel, Button, Icon } from '@components/ui';`
 
-| Componente    | Props principales                                                                                                                   | Notas                                                                       |
-| ------------- | ----------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
-| `GlassPanel`  | `as` (cualquier etiqueta), `variant` `default·subtle·strong`, `radius` `frame·panel·card`, `padding` `none·sm·md·lg`, `interactive` | Polimórfico; acepta los atributos de la etiqueta elegida.                   |
-| `Button`      | `variant` `primary·glass·ghost`, `size` `sm·md·lg`, `href`, `type`, `fullWidth`; slots `icon-start`, `icon-end`                     | `<a>` si hay `href`, si no `<button>`. El icono final se desplaza en hover. |
-| `IconButton`  | `icon`, `label` (obligatorio), `href`, `variant` `glass·ghost`, `size` `sm·md`                                                      | `label` se usa como `aria-label` y `title`.                                 |
-| `Icon`        | `name: IconName`, `size` (20), `strokeWidth` (1.75), `label`, `fill`, `class`                                                       | Decorativo salvo que reciba `label`.                                        |
-| `Rating`      | `value`, `count`, `max` (5)                                                                                                         | Estrella `star` + texto accesible.                                          |
-| `Eyebrow`     | `tone` `gold·muted·blue`, `icon`                                                                                                    | Mayúsculas, 12px, tracking 0.12em.                                          |
-| `PanelHeader` | `title`, `as` `h2·h3·h4`, `size` `sm·md`, `actionLabel`, `actionHref`, `actionIcon`                                                 | Título + "Ver todo" o flecha.                                               |
-| `Avatar`      | `name`, `src` (`ImageMetadata` o URL), `size` (40)                                                                                  | Sin `src` muestra iniciales.                                                |
-| `Thumbnail`   | `image?`, `alt`, `icon`, `tone` `gold·blue·dusk`, `size` (76)                                                                       | ~1:1, `rounded-thumb`, `object-cover`. Sin imagen: degradado + icono.       |
+| Componente    | Props principales                                                                                                                   | Notas                                                                                                                     |
+| ------------- | ----------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `GlassPanel`  | `as` (cualquier etiqueta), `variant` `default·subtle·strong`, `radius` `frame·panel·card`, `padding` `none·sm·md·lg`, `interactive` | Polimórfico; acepta los atributos de la etiqueta elegida.                                                                 |
+| `Button`      | `variant` `primary·glass·ghost`, `size` `sm·md·lg`, `href`, `type`, `fullWidth`; slots `icon-start`, `icon-end`                     | `<a>` si hay `href`, si no `<button>`. El icono final se desplaza en hover.                                               |
+| `IconButton`  | `icon`, `label` (obligatorio), `href`, `variant` `glass·ghost`, `size` `sm·md`                                                      | `label` se usa como `aria-label` y `title`.                                                                               |
+| `Icon`        | `name: IconName`, `size` (20), `strokeWidth` (1.75), `label`, `fill`, `class`                                                       | Decorativo salvo que reciba `label`.                                                                                      |
+| `Rating`      | `value`, `count`, `max` (5)                                                                                                         | Estrella `star` + texto accesible.                                                                                        |
+| `Eyebrow`     | `tone` `gold·muted·blue`, `icon`                                                                                                    | Mayúsculas, 12px, tracking 0.12em.                                                                                        |
+| `PanelHeader` | `title`, `as` `h2·h3·h4`, `size` `sm·md`, `actionLabel`, `actionHref`, `actionIcon`                                                 | Título + "Ver todo" o flecha.                                                                                             |
+| `Avatar`      | `name`, `src` (`ImageMetadata` o URL), `size` (40)                                                                                  | Sin `src` muestra iniciales.                                                                                              |
+| `Thumbnail`   | `image?`, `alt`, `icon`, `tone` `gold·blue·dusk`, `size` (76)                                                                       | ~1:1, `rounded-thumb`, `object-cover`. Sin imagen: degradado + icono.                                                     |
+| `Pagination`  | `currentPage`, `lastPage`, `baseUrl`                                                                                                | Anterior/siguiente + números con elipsis, `aria-current="page"`. No se muestra con 1 página. Usa `src/lib/pagination.ts`. |
 
 ### Iconos
 
@@ -44,12 +45,13 @@ Los iconos se registran en `src/lib/icons.ts` (Lucide). Para usar uno nuevo:
 
 Piezas compuestas que reciben un objeto de datos tipado (ver `src/types`).
 
-| Componente       | Props (tipo)                   | Descripción                                                       |
-| ---------------- | ------------------------------ | ----------------------------------------------------------------- |
-| `ExperienceItem` | `Experience`                   | Thumbnail + categoría · detalle + título + rating.                |
-| `WeatherCard`    | `Weather` + `data-*`           | Temperatura grande ligera, icono dorado, máx/mín, humedad/viento. |
-| `MapCard`        | `MapPreview` + `data-*`        | Vista previa de mapa oscura con ruta y pins (`MapIllustration`).  |
-| `ActionCard`     | `ActionItem` + `id`, `stacked` | Tarjeta glass interactiva. `stacked` apila icono/texto en mobile. |
+| Componente       | Props (tipo)                   | Descripción                                                                |
+| ---------------- | ------------------------------ | -------------------------------------------------------------------------- |
+| `ExperienceItem` | `Experience`                   | Thumbnail + categoría · detalle + título + rating.                         |
+| `WeatherCard`    | `Weather` + `data-*`           | Temperatura grande ligera, icono dorado, máx/mín, humedad/viento.          |
+| `MapCard`        | `MapPreview` + `data-*`        | Vista previa de mapa oscura con ruta y pins (`MapIllustration`).           |
+| `NewsCard`       | `NewsItem` + `headingLevel`    | Categoría con icono, fecha (`<time>`), título y descripción. Solo lectura. |
+| `ActionCard`     | `ActionItem` + `id`, `stacked` | Tarjeta glass interactiva. `stacked` apila icono/texto en mobile.          |
 
 ## Secciones — `src/components/sections/`
 
@@ -64,9 +66,10 @@ La página (`src/pages/index.astro`) solo compone secciones y les pasa datos de 
 
 ## Layouts — `src/layouts/`
 
-| Layout       | Props                                                            | Notas                                                        |
-| ------------ | ---------------------------------------------------------------- | ------------------------------------------------------------ |
-| `BaseLayout` | `title`, `description`, `image`, `noindex`, `class`; slot `head` | `<head>` completo, estilos globales, animaciones, skip link. |
+| Layout       | Props                                                                                     | Notas                                                        |
+| ------------ | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| `PageLayout` | SEO + `heading`, `eyebrow`, `eyebrowIcon`, `intro`, `activeHref`; slots default y `after` | Páginas internas: marco con escena corta, cabecera y título. |
+| `BaseLayout` | `title`, `description`, `image`, `noindex`, `class`; slot `head`                          | `<head>` completo, estilos globales, animaciones, skip link. |
 
 ## Arte — `src/components/art/`
 

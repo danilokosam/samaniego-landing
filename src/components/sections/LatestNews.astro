@@ -1,0 +1,44 @@
+---
+/**
+ * Sección del inicio con las noticias más recientes y enlace al listado completo.
+ */
+import NewsCard from '@components/blocks/NewsCard.astro';
+import Button from '@components/ui/Button.astro';
+import Eyebrow from '@components/ui/Eyebrow.astro';
+import Icon from '@components/ui/Icon.astro';
+import type { NewsItem } from '@/types';
+
+interface Props {
+  items: NewsItem[];
+  class?: string;
+}
+
+const { items, class: className } = Astro.props;
+---
+
+<section
+  id="noticias"
+  aria-labelledby="ultimas-noticias"
+  class:list={['mx-auto max-w-[110rem] scroll-mt-6 px-gutter pt-16 lg:pt-20', className]}
+>
+  <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+    <div class="space-y-3">
+      <Eyebrow icon="newspaper">Actualidad</Eyebrow>
+      <h2 id="ultimas-noticias" class="font-display text-[clamp(2.25rem,4vw,3.25rem)] leading-none">
+        Últimas noticias
+      </h2>
+    </div>
+    <Button href="/noticias" variant="glass">
+      Ver todas las noticias
+      <Icon slot="icon-end" name="arrow-right" size={18} />
+    </Button>
+  </div>
+
+  <ul class="grid gap-5 md:grid-cols-3" data-animate="fade-up" data-animate-stagger="0.08">
+    {items.map((item) => (
+      <li>
+        <NewsCard {...item} headingLevel="h3" />
+      </li>
+    ))}
+  </ul>
+</section>
