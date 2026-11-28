@@ -1,7 +1,7 @@
 ---
 /**
  * Paginación accesible para listados estáticos (/ruta, /ruta/2, /ruta/3…).
- * No se renderiza si solo hay una página.
+ * No se renderiza si solo hay una página. En móvil: ‹ Página X de Y › (los números, desde sm).
  *
  *   <Pagination currentPage={2} lastPage={4} baseUrl="/noticias" />
  */
@@ -28,7 +28,7 @@ const idle =
 
 {lastPage > 1 && (
   <nav aria-label="Paginación" class:list={['flex justify-center', className]}>
-    <ul class="flex flex-wrap items-center justify-center gap-2">
+    <ul class="flex flex-nowrap items-center justify-center gap-2">
       <li>
         {hasPrev ? (
           <a href={pageHref(baseUrl, currentPage - 1)} class:list={[control, idle]} rel="prev">
@@ -45,11 +45,11 @@ const idle =
 
       {pages.map((item) =>
         item === 'ellipsis' ? (
-          <li aria-hidden="true" class="px-1 text-ink-muted">
+          <li aria-hidden="true" class="hidden px-1 text-ink-muted sm:block">
             …
           </li>
         ) : (
-          <li>
+          <li class="hidden sm:block">
             <a
               href={pageHref(baseUrl, item)}
               aria-label={`Página ${item}`}
@@ -66,6 +66,10 @@ const idle =
           </li>
         ),
       )}
+
+      <li class="px-3 text-meta font-medium whitespace-nowrap text-ink-soft sm:hidden">
+        Página {currentPage} de {lastPage}
+      </li>
 
       <li>
         {hasNext ? (
