@@ -29,6 +29,7 @@ Estado: ✅ hecho · 🚧 en progreso · ⏳ pendiente
 | M21 | Carrusel de fiestas           | ✅     | Coverflow 3D con autoplay, pausa al clic, arrastre; fotos CC con créditos       |
 | M22 | Tipografía                    | ✅     | Titulares en Playfair Display (antes Cormorant), texto en Inter                 |
 | M23 | Botones Liquid Glass          | ✅     | CTAs estilo iOS Liquid Glass con utilidades Tailwind v4 `@utility`              |
+| M24 | Cards de vidrio esmerilado    | ✅     | Frosted glass + fondo de degradado fluido animado detrás de las cards           |
 
 ## Registro
 
@@ -227,6 +228,12 @@ Estado: ✅ hecho · 🚧 en progreso · ⏳ pendiente
 - `Button`: píldora translúcida con refracción (blur 24px + saturate 150%), borde especular, brillo interior,
   sombra ambiental, `hover:bg-white/25` / `hover:bg-blue/70` y `active:scale-[0.97]`; iconos con ajuste óptico.
   Props, `class` y atributos extra se mantienen; sigue sin JS. `bun run check` y `format:check` en verde.
+
+### M24 — Cards de vidrio esmerilado ✅
+
+- Test primero: `tests/dom/frosted-glass.test.ts`.
+- `glass` / `glass-strong` rediseñadas como vidrio esmerilado (token `--blur-frost: 28px`): todas las cards lo heredan.
+- `FluidBackdrop` detrás de "Últimas noticias", "Fiestas y tradiciones" y del contenido de las páginas internas.
 
 ## Próximos pasos sugeridos
 

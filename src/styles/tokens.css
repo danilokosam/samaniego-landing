@@ -100,6 +100,7 @@
   --blur-glass-subtle: 14px;
   --blur-glass: 18px;
   --blur-glass-strong: 24px;
+  --blur-frost: 28px; /* cards de vidrio esmerilado */
 
   /* ── Motion ───────────────────────────────────────────────────────── */
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);

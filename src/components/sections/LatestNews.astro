@@ -6,6 +6,7 @@ import NewsCard from '@components/blocks/NewsCard.astro';
 import Button from '@components/ui/Button.astro';
 import Eyebrow from '@components/ui/Eyebrow.astro';
 import Icon from '@components/ui/Icon.astro';
+import FluidBackdrop from '@components/art/FluidBackdrop.astro';
 import type { NewsItem } from '@/types';
 
 interface Props {
@@ -19,8 +20,12 @@ const { items, class: className } = Astro.props;
 <section
   id="noticias"
   aria-labelledby="ultimas-noticias"
-  class:list={['mx-auto max-w-[110rem] scroll-mt-6 px-gutter pt-16 lg:pt-20', className]}
+  class:list={[
+    'relative isolate mx-auto max-w-[110rem] scroll-mt-6 px-gutter pt-16 pb-10 lg:pt-20',
+    className,
+  ]}
 >
+  <FluidBackdrop class="top-24" />
   <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
     <div class="space-y-3">
       <Eyebrow icon="newspaper">Actualidad</Eyebrow>

@@ -1,0 +1,159 @@
+---
+/**
+ * Fondo de degradado fluido para colocar detrás de cards de vidrio esmerilado:
+ * manchas de color muy difuminadas (azul, cian, violeta y un toque dorado) que se desplazan despacio.
+ * El contenedor padre debe tener `relative isolate` (el fondo usa -z-10).
+ * Decorativo; con prefers-reduced-motion queda estático.
+ *
+ *   <section class="relative isolate"><FluidBackdrop />…cards…</section>
+ */
+interface Props {
+  /** Variante de composición para no repetir el mismo dibujo en todas las secciones. */
+  variant?: 'a' | 'b';
+  class?: string;
+}
+
+const { variant = 'a', class: className } = Astro.props;
+
+const blobs = {
+  a: [
+    {
+      x: '-8%',
+      y: '-10%',
+      size: '38rem',
+      color: 'rgb(61 120 216 / 0.55)',
+      duration: '26s',
+      delay: '0s',
+    },
+    {
+      x: '38%',
+      y: '18%',
+      size: '30rem',
+      color: 'rgb(64 196 220 / 0.38)',
+      duration: '32s',
+      delay: '-8s',
+    },
+    {
+      x: '68%',
+      y: '-14%',
+      size: '34rem',
+      color: 'rgb(140 110 225 / 0.42)',
+      duration: '29s',
+      delay: '-4s',
+    },
+    {
+      x: '18%',
+      y: '52%',
+      size: '24rem',
+      color: 'rgb(214 167 94 / 0.2)',
+      duration: '36s',
+      delay: '-12s',
+    },
+    {
+      x: '78%',
+      y: '48%',
+      size: '28rem',
+      color: 'rgb(36 89 180 / 0.5)',
+      duration: '24s',
+      delay: '-6s',
+    },
+  ],
+  b: [
+    {
+      x: '62%',
+      y: '-12%',
+      size: '36rem',
+      color: 'rgb(61 120 216 / 0.5)',
+      duration: '28s',
+      delay: '-3s',
+    },
+    {
+      x: '8%',
+      y: '10%',
+      size: '32rem',
+      color: 'rgb(140 110 225 / 0.4)',
+      duration: '31s',
+      delay: '-9s',
+    },
+    {
+      x: '34%',
+      y: '46%',
+      size: '28rem',
+      color: 'rgb(64 196 220 / 0.34)',
+      duration: '27s',
+      delay: '-14s',
+    },
+    {
+      x: '82%',
+      y: '40%',
+      size: '22rem',
+      color: 'rgb(214 167 94 / 0.18)',
+      duration: '34s',
+      delay: '-5s',
+    },
+    {
+      x: '-6%',
+      y: '56%',
+      size: '30rem',
+      color: 'rgb(36 89 180 / 0.48)',
+      duration: '25s',
+      delay: '-1s',
+    },
+  ],
+}[variant];
+---
+
+<div
+  data-fluid-backdrop
+  aria-hidden="true"
+  class:list={[
+    'fluid-backdrop pointer-events-none absolute inset-0 -z-10 overflow-hidden',
+    className,
+  ]}
+>
+  {blobs.map((blob) => (
+    <span
+      class="fluid-blob"
+      style={`--x:${blob.x};--y:${blob.y};--size:${blob.size};--c:${blob.color};--d:${blob.duration};animation-delay:${blob.delay}`}
+    />
+  ))}
+</div>
+
+<style>
+  /* Desvanece los bordes para que el color no termine en un corte recto. */
+  .fluid-backdrop {
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 82%, transparent 100%);
+  }
+
+  .fluid-blob {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: var(--size);
+    max-width: 90vw;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, var(--c), transparent 68%);
+    filter: blur(56px);
+    animation: fluid-drift var(--d) ease-in-out infinite alternate;
+    will-change: transform;
+  }
+
+  @keyframes fluid-drift {
+    0% {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    50% {
+      transform: translate3d(6%, 8%, 0) scale(1.12);
+    }
+    100% {
+      transform: translate3d(-5%, 3%, 0) scale(0.94);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fluid-blob {
+      animation: none;
+    }
+  }
+</style>

@@ -13,6 +13,7 @@ import SceneBackground from '@components/layout/SceneBackground.astro';
 import SiteFooter from '@components/layout/SiteFooter.astro';
 import SiteHeader from '@components/layout/SiteHeader.astro';
 import Eyebrow from '@components/ui/Eyebrow.astro';
+import FluidBackdrop from '@components/art/FluidBackdrop.astro';
 import BackLink from '@components/layout/BackLink.astro';
 import type { IconName } from '@lib/icons';
 import type { Link, SeoProps } from '@/types';
@@ -78,7 +79,8 @@ const {
           )}
         </header>
 
-        <div class="mt-10 lg:mt-14">
+        <div class="relative isolate mt-10 lg:mt-14">
+          <FluidBackdrop class="-inset-x-[var(--spacing-gutter)] -bottom-[var(--spacing-gutter)]" />
           <slot />
         </div>
       </main>

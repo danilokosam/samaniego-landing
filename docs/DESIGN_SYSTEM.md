@@ -79,12 +79,12 @@ Escala del JSON: **4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 px** → Tailwind 
 
 ## 5. Glassmorphism
 
-| Utilidad            | Fondo          | Blur | Borde           | Cuándo                                                        |
-| ------------------- | -------------- | ---- | --------------- | ------------------------------------------------------------- |
-| `glass`             | `glass` (.48)  | 18px | `line`          | Paneles estándar                                              |
-| `glass-subtle`      | `glass-light`  | 14px | `line-subtle`   | Elementos pequeños/secundarios                                |
-| `glass-strong`      | `glass-strong` | 24px | `line`          | Paneles con mucho texto                                       |
-| `glass-interactive` | —              | —    | → `line-bright` | Añadir a cualquier glass clicable: lift + glow en hover/focus |
+| Utilidad            | Fondo                         | Blur | Borde           | Cuándo                                                        |
+| ------------------- | ----------------------------- | ---- | --------------- | ------------------------------------------------------------- |
+| `glass`             | blanco 6 % + degradado de luz | 28px | blanco 28 %     | Cards (vidrio esmerilado)                                     |
+| `glass-subtle`      | `glass-light`                 | 14px | `line-subtle`   | Elementos pequeños/secundarios                                |
+| `glass-strong`      | `deep/42` + degradado de luz  | 28px | blanco 28 %     | Paneles con mucho texto, barra fija                           |
+| `glass-interactive` | —                             | —    | → `line-bright` | Añadir a cualquier glass clicable: lift + glow en hover/focus |
 
 Todas añaden `saturate(130%)` y `shadow-glass` (sombra difusa + brillo interior).
 Sin soporte de `backdrop-filter` caen a un fondo opaco legible.
@@ -95,6 +95,13 @@ Sin soporte de `backdrop-filter` caen a un fondo opaco legible.
 - No convertir cada elemento en una tarjeta glass: mantener jerarquía y espacio negativo.
 - Bordes finos que "capturan luz"; nada de bordes gruesos u opacos.
 - Verificar el contraste del texto sobre glass.
+
+### Vidrio esmerilado + degradado fluido (cards)
+
+Las cards (`glass`, `glass-strong`) son **vidrio esmerilado**: blanco translúcido con degradado de luz,
+`blur(28px) saturate(160%)`, borde blanco 28 %, brillo interior y sombra profunda. Para que el efecto se vea,
+las secciones con cards llevan detrás `FluidBackdrop` (manchas azul/cian/violeta/dorado difuminadas que se
+mueven despacio, bordes desvanecidos; estático con reduced motion). El padre necesita `relative isolate`.
 
 ### Liquid Glass (botones)
 
