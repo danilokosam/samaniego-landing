@@ -46,3 +46,38 @@ const dateFormatter = new Intl.DateTimeFormat('es-CO', {
 export function formatNewsDate(isoDate: string): string {
   return dateFormatter.format(new Date(`${isoDate}T00:00:00Z`));
 }
+
+/** Noticia por slug. */
+export function getNewsBySlug(
+  slug: string,
+  items: readonly NewsItem[] = news,
+): NewsItem | undefined {
+  return items.find((item) => item.slug === slug);
+}
+
+/** Noticias vecinas en orden cronológico: la siguiente más reciente y la anterior más antigua. */
+export function getAdjacentNews(
+  slug: string,
+  items: readonly NewsItem[] = news,
+): { newer: NewsItem | undefined; older: NewsItem | undefined } {
+  const sorted = getSortedNews(items);
+  const index = sorted.findIndex((item) => item.slug === slug);
+  if (index === -1) return { newer: undefined, older: undefined };
+  return { newer: sorted[index - 1], older: sorted[index + 1] };
+}
+
+/** Otras noticias: primero de la misma categoría, luego las más recientes. */
+export function getRelatedNews(
+  slug: string,
+  limit = 3,
+  items: readonly NewsItem[] = news,
+): NewsItem[] {
+  const current = getNewsBySlug(slug, items);
+  const others = getSortedNews(items).filter((item) => item.slug !== slug);
+  const same = others.filter((item) => item.category === current?.category);
+  const rest = others.filter((item) => item.category !== current?.category);
+  return [...same, ...rest].slice(0, limit);
+}
+
+/** URL del artículo. */
+export const newsHref = (slug: string) => `/noticias/${slug}`;

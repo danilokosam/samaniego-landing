@@ -19,6 +19,7 @@ Estado: ✅ hecho · 🚧 en progreso · ⏳ pendiente
 | M11 | Google Maps                   | ✅     | Mapa de Samaniego, página `/mapa`, navegación desde la ubicación del usuario    |
 | M12 | Experiencias (Google Places)  | ✅     | Ranking por reseñas con Places API; respaldo con lugares de OpenStreetMap       |
 | M13 | Foto hero + clima real        | ✅     | Pipeline de imagen (upscale + filtro oscuro), clima en vivo (Open-Meteo)        |
+| M14 | Artículos de noticias         | ✅     | `/noticias/<slug>`, cards enlazadas, anterior/siguiente, test de enlaces rotos  |
 
 ## Registro
 
@@ -139,6 +140,13 @@ Estado: ✅ hecho · 🚧 en progreso · ⏳ pendiente
 - No se incluyó foto: no existe ninguna de Samaniego (Nariño) con licencia libre para uso comercial.
   Pipeline verificado con una foto CC0 de prueba (no commiteada).
 - Imagen Open Graph regenerada con el contenido nuevo.
+
+### M14 — Artículos de noticias ✅
+
+- Tests primero: `tests/dom/news-detail.test.ts` y `tests/dom/links.test.ts` (ningún enlace interno da 404).
+- Cada noticia tiene cuerpo (`body`) y página propia `/noticias/<slug>` con fecha, categoría,
+  "Volver a noticias", noticia anterior/siguiente y "Más noticias" (misma categoría primero).
+- `NewsCard` es clicable completa (enlace estirado) con "Leer noticia".
 
 ## Próximos pasos sugeridos
 

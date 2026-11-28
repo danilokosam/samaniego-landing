@@ -1,0 +1,101 @@
+---
+/**
+ * Artículo completo: /noticias/<slug>
+ * Contenido de src/data/news.ts. Navegación a la noticia anterior/siguiente y "Más noticias".
+ */
+import NewsCard from '@components/blocks/NewsCard.astro';
+import GlassPanel from '@components/ui/GlassPanel.astro';
+import Icon from '@components/ui/Icon.astro';
+import PageLayout from '@layouts/PageLayout.astro';
+import { news } from '@data/news';
+import {
+  NEWS_CATEGORY_ICONS,
+  formatNewsDate,
+  getAdjacentNews,
+  getNewsBySlug,
+  getRelatedNews,
+  newsHref,
+} from '@lib/news';
+
+export function getStaticPaths() {
+  return news.map((item) => ({ params: { slug: item.slug }, props: { slug: item.slug } }));
+}
+
+interface Props {
+  slug: string;
+}
+
+const item = getNewsBySlug(Astro.props.slug);
+if (!item) throw new Error(`Noticia no encontrada: ${Astro.props.slug}`);
+
+const { newer, older } = getAdjacentNews(item.slug);
+const related = getRelatedNews(item.slug, 3);
+const pager =
+  'group flex flex-col gap-1 rounded-card border border-line-subtle bg-glass-light p-4 transition-colors hover:border-line-bright';
+---
+
+<PageLayout
+  title={item.title}
+  description={item.description}
+  heading={item.title}
+  eyebrow={item.category}
+  eyebrowIcon={NEWS_CATEGORY_ICONS[item.category]}
+  intro={item.description}
+  activeHref="/noticias"
+>
+  <a
+    href="/noticias"
+    class="mb-6 inline-flex items-center gap-1.5 text-meta text-ink-muted transition-colors hover:text-ink"
+  >
+    <Icon name="chevron-left" size={16} />
+    Volver a noticias
+  </a>
+
+  <GlassPanel as="article" variant="strong" padding="lg" aria-label={item.title} class="max-w-3xl">
+    <p class="mb-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-meta text-ink-muted">
+      <Icon name="calendar" size={15} class="text-gold" />
+      <time datetime={item.date}>{formatNewsDate(item.date)}</time>
+      <span aria-hidden="true">·</span>
+      <span>{item.category}</span>
+    </p>
+    <div class="space-y-5 text-[1.0625rem] leading-relaxed text-ink-soft">
+      {item.body.map((paragraph) => (
+        <p>{paragraph}</p>
+      ))}
+    </div>
+  </GlassPanel>
+
+  <nav aria-label="Otras noticias" class="mt-8 grid max-w-3xl gap-3 sm:grid-cols-2">
+    {older && (
+      <a href={newsHref(older.slug)} class={pager}>
+        <span class="inline-flex items-center gap-1 text-meta text-ink-muted">
+          <Icon name="chevron-left" size={14} />
+          Noticia anterior:
+        </span>
+        <span class="font-medium text-ink">{older.title}</span>
+      </a>
+    )}
+    {newer && (
+      <a href={newsHref(newer.slug)} class:list={[pager, 'sm:col-start-2 sm:text-right']}>
+        <span class="inline-flex items-center gap-1 text-meta text-ink-muted sm:justify-end">
+          Noticia siguiente:
+          <Icon name="chevron-right" size={14} />
+        </span>
+        <span class="font-medium text-ink">{newer.title}</span>
+      </a>
+    )}
+  </nav>
+
+  <section aria-labelledby="mas-noticias" class="mt-14">
+    <h2 id="mas-noticias" class="mb-6 font-display text-[clamp(2rem,3.5vw,2.75rem)] leading-none">
+      Más noticias
+    </h2>
+    <ul class="grid gap-5 md:grid-cols-3">
+      {related.map((other) => (
+        <li>
+          <NewsCard {...other} headingLevel="h3" />
+        </li>
+      ))}
+    </ul>
+  </section>
+</PageLayout>

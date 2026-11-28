@@ -68,6 +68,8 @@ export interface NewsItem {
   slug: string;
   title: string;
   description: string;
+  /** Párrafos del artículo completo. */
+  body: string[];
   category: NewsCategory;
   /** Fecha de publicación ISO (YYYY-MM-DD). */
   date: string;

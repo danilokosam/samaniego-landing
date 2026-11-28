@@ -1,11 +1,11 @@
 ---
 /**
- * Card de noticia: categoría con icono, fecha, título y descripción.
- * Solo lectura: sin reacciones ni comentarios (el sitio no es una red social).
+ * Card de noticia: categoría con icono, fecha, título (enlace al artículo) y descripción.
+ * Toda la card es clicable (enlace "estirado" sobre el título). Sin reacciones ni comentarios.
  */
 import GlassPanel from '@components/ui/GlassPanel.astro';
 import Icon from '@components/ui/Icon.astro';
-import { NEWS_CATEGORY_ICONS, formatNewsDate } from '@lib/news';
+import { NEWS_CATEGORY_ICONS, formatNewsDate, newsHref } from '@lib/news';
 import type { NewsItem } from '@/types';
 
 type Props = NewsItem & {
@@ -14,11 +14,23 @@ type Props = NewsItem & {
   class?: string;
 };
 
-const { title, description, category, date, headingLevel = 'h2', class: className } = Astro.props;
+const {
+  slug,
+  title,
+  description,
+  category,
+  date,
+  headingLevel = 'h2',
+  class: className,
+} = Astro.props;
 const Heading = headingLevel;
 ---
 
-<GlassPanel as="article" class:list={['flex h-full flex-col gap-4', className]}>
+<GlassPanel
+  as="article"
+  interactive
+  class:list={['group relative flex h-full flex-col gap-4', className]}
+>
   <div class="flex items-center justify-between gap-3">
     <p class="eyebrow inline-flex items-center gap-2 text-gold">
       <span class="flex size-8 items-center justify-center rounded-[0.625rem] border border-line-subtle bg-glass-light">
@@ -30,6 +42,24 @@ const Heading = headingLevel;
       {formatNewsDate(date)}
     </time>
   </div>
-  <Heading class="text-[1.125rem] leading-snug font-medium text-balance text-ink">{title}</Heading>
+  <Heading class="text-[1.125rem] leading-snug font-medium text-balance text-ink">
+    <a
+      href={newsHref(slug)}
+      class="after:absolute after:inset-0 after:rounded-[inherit] focus-visible:outline-none"
+    >
+      {title}
+    </a>
+  </Heading>
   <p class="text-body text-ink-soft">{description}</p>
+  <p
+    aria-hidden="true"
+    class="mt-auto inline-flex items-center gap-1.5 text-meta font-medium text-nav-active-line"
+  >
+    Leer noticia
+    <Icon
+      name="arrow-right"
+      size={15}
+      class="transition-transform duration-(--motion-base) group-hover:translate-x-0.5"
+    />
+  </p>
 </GlassPanel>
