@@ -48,7 +48,18 @@ export function isPresetName(value: string | undefined): value is PresetName {
   return value !== undefined && value in presets;
 }
 
-/** Construye el estado final neutro para un preset. */
+/**
+ * Construye el estado final neutro para un preset.
+ * `clearProps` elimina los estilos inline al terminar para que las transiciones CSS de hover
+ * (p. ej. glass-interactive) vuelvan a funcionar. `visibility` se conserva a propósito.
+ */
 export function toVars(preset: AnimationPreset): Vars {
-  return { autoAlpha: 1, x: 0, y: 0, scale: 1, ...preset.to };
+  return {
+    autoAlpha: 1,
+    x: 0,
+    y: 0,
+    scale: 1,
+    clearProps: 'transform,filter,opacity',
+    ...preset.to,
+  };
 }

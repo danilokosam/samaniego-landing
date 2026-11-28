@@ -1,0 +1,74 @@
+---
+/**
+ * Contenido principal del hero: eyebrow, gran título serif, ubicación, descripción y acciones.
+ * Se sitúa en una zona abierta de la escena; sin panel glass para no tapar la imagen.
+ */
+import Button from '@components/ui/Button.astro';
+import Eyebrow from '@components/ui/Eyebrow.astro';
+import Icon from '@components/ui/Icon.astro';
+import type { Hero } from '@/types';
+
+type Props = Hero & {
+  class?: string;
+};
+
+const {
+  eyebrow,
+  title,
+  location,
+  description,
+  primaryAction,
+  secondaryAction,
+  class: className,
+} = Astro.props;
+---
+
+<div class:list={['max-w-xl space-y-4', className]}>
+  <div data-animate="fade-up" data-animate-trigger="load" data-animate-delay="0.15">
+    <Eyebrow icon="sparkles">{eyebrow}</Eyebrow>
+  </div>
+
+  <h1
+    class="font-display text-display text-ink [text-shadow:0_2px_24px_rgb(0_0_0/0.35)]"
+    data-animate="blur-in"
+    data-animate-trigger="load"
+    data-animate-delay="0.25"
+  >
+    {title}
+  </h1>
+
+  <p
+    class="inline-flex items-center gap-2 text-body text-ink-soft"
+    data-animate="fade-up"
+    data-animate-trigger="load"
+    data-animate-delay="0.4"
+  >
+    <Icon name="map-pin" size={18} class="text-gold" />
+    {location}
+  </p>
+
+  <p
+    class="max-w-md text-body text-ink-soft"
+    data-animate="fade-up"
+    data-animate-trigger="load"
+    data-animate-delay="0.5"
+  >
+    {description}
+  </p>
+
+  <div
+    class="flex flex-wrap gap-3 pt-2"
+    data-animate="fade-up"
+    data-animate-trigger="load"
+    data-animate-delay="0.6"
+    data-animate-stagger="0.08"
+  >
+    <Button href={primaryAction.href}>
+      {primaryAction.label}
+      <Icon slot="icon-end" name="arrow-right" size={18} />
+    </Button>
+    <Button href={secondaryAction.href} variant="glass">
+      {secondaryAction.label}
+    </Button>
+  </div>
+</div>

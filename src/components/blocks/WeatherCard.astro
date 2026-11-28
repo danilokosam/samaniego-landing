@@ -1,0 +1,51 @@
+---
+/**
+ * Tarjeta de clima compacta: temperatura grande en peso ligero, icono fino con acento y datos secundarios.
+ */
+import GlassPanel from '@components/ui/GlassPanel.astro';
+import Icon from '@components/ui/Icon.astro';
+import PanelHeader from '@components/ui/PanelHeader.astro';
+import type { Weather } from '@/types';
+
+type Props = Weather & {
+  class?: string;
+  [key: `data-${string}`]: unknown;
+};
+
+const {
+  title,
+  temperature,
+  condition,
+  icon,
+  high,
+  low,
+  stats,
+  href,
+  class: className,
+  ...rest
+} = Astro.props;
+---
+
+<GlassPanel as="article" id="clima" class:list={['space-y-4', className]} {...rest}>
+  <PanelHeader title={title} as="h2" size="sm" actionHref={href} actionIcon />
+  <div class="flex items-center justify-between gap-4">
+    <!-- prettier-ignore -->
+    <p class="text-[3.25rem] leading-none font-light tracking-tight text-ink">{temperature}<span class="align-top text-[1.75rem] text-ink-soft">°C</span></p>
+    <Icon name={icon} size={44} strokeWidth={1.25} class="text-gold" />
+  </div>
+  <div class="flex items-center justify-between text-meta text-ink-muted">
+    <span>{condition}</span>
+    <span aria-label={`Máxima ${high} grados, mínima ${low} grados`}>
+      <span class="text-ink-soft">{high}°</span> / {low}°
+    </span>
+  </div>
+  <dl class="grid grid-cols-2 gap-2 border-t border-line-subtle pt-4">
+    {stats.map((stat) => (
+      <div class="flex items-center gap-2 text-meta">
+        <Icon name={stat.icon} size={16} class="text-nav-active-line" />
+        <dt class="sr-only">{stat.label}</dt>
+        <dd class="text-ink-soft">{stat.value}</dd>
+      </div>
+    ))}
+  </dl>
+</GlassPanel>

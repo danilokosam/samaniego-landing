@@ -1,0 +1,62 @@
+---
+/**
+ * Miniatura cuadrada (~1:1, rounded-thumb, object-cover).
+ * Sin imagen, muestra un degradado del sistema con un icono (respaldo elegante, nunca un hueco gris).
+ *
+ *   <Thumbnail image={photo} alt="Mirador" />
+ *   <Thumbnail icon="mountain" tone="blue" />
+ */
+import { Image } from 'astro:assets';
+import type { IconName } from '@lib/icons';
+import type { ThumbnailTone } from '@/types';
+import Icon from './Icon.astro';
+
+interface Props {
+  image?: ImageMetadata;
+  alt?: string;
+  icon?: IconName;
+  tone?: ThumbnailTone;
+  /** Lado en px (72–96 según el sistema). */
+  size?: number;
+  class?: string;
+}
+
+const {
+  image,
+  alt = '',
+  icon = 'map-pin',
+  tone = 'dusk',
+  size = 76,
+  class: className,
+} = Astro.props;
+
+const toneClass: Record<ThumbnailTone, string> = {
+  gold: 'from-gold/70 via-gold/25 to-slate text-ink',
+  blue: 'from-blue/70 via-blue-deep/40 to-deep text-ink',
+  dusk: 'from-gold/45 via-blue-deep/45 to-deep text-ink',
+};
+---
+
+<div
+  class:list={[
+    'relative shrink-0 overflow-hidden rounded-thumb border border-line-subtle',
+    className,
+  ]}
+  style={{ width: `${size}px`, height: `${size}px` }}
+>
+  {image ? (
+    <Image
+      src={image}
+      alt={alt}
+      width={size * 2}
+      height={size * 2}
+      class="size-full object-cover"
+    />
+  ) : (
+    <div
+      class:list={['flex size-full items-center justify-center bg-linear-to-br', toneClass[tone]]}
+    >
+      <Icon name={icon} size={Math.round(size * 0.34)} strokeWidth={1.5} class="opacity-90" />
+    </div>
+  )}
+</div>

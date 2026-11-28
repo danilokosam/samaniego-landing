@@ -1,0 +1,40 @@
+---
+/**
+ * Tarjeta de acción compacta y flotante (hoteles, restaurantes, guardados…).
+ * Hover: elevación, borde más brillante y sombra suave (glass-interactive).
+ */
+import GlassPanel from '@components/ui/GlassPanel.astro';
+import Icon from '@components/ui/Icon.astro';
+import type { ActionItem } from '@/types';
+
+type Props = ActionItem & {
+  id?: string;
+  /** En mobile apila icono y texto (para tarjetas estrechas en rejilla de 2 columnas). */
+  stacked?: boolean;
+  class?: string;
+};
+
+const { label, description, icon, href, id, stacked = false, class: className } = Astro.props;
+---
+
+<GlassPanel
+  as="a"
+  href={href}
+  id={id}
+  radius="card"
+  padding="none"
+  interactive
+  class:list={[
+    'flex min-h-16 gap-3 px-4 py-3',
+    stacked ? 'flex-col items-start sm:flex-row sm:items-center' : 'items-center',
+    className,
+  ]}
+>
+  <span class="flex size-10 shrink-0 items-center justify-center rounded-[0.75rem] border border-line-subtle bg-glass-light text-ink-soft">
+    <Icon name={icon} size={20} />
+  </span>
+  <span class="w-full min-w-0">
+    <span class="block font-medium text-ink">{label}</span>
+    <span class="block truncate text-meta text-ink-muted">{description}</span>
+  </span>
+</GlassPanel>

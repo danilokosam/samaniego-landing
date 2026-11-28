@@ -21,7 +21,7 @@ const label = `Valoración ${value.toFixed(1)} de ${max}${count ? `, ${count} re
 <p class:list={['inline-flex items-center gap-1.5 text-meta text-ink-muted', className]}>
   <Icon name="star" size={14} class="text-star" fill="currentColor" strokeWidth={1.5} />
   <span class="sr-only">{label}</span>
-  <span aria-hidden="true">
+  <span aria-hidden="true" class="inline-flex gap-1">
     <span class="font-medium text-ink-soft">{value.toFixed(1)}</span>
     {count !== undefined && <span>({count})</span>}
   </span>

@@ -17,6 +17,7 @@ Importables desde el barrel: `import { GlassPanel, Button, Icon } from '@compone
 | `Eyebrow`     | `tone` `gold·muted·blue`, `icon`                                                                                                    | Mayúsculas, 12px, tracking 0.12em.                                          |
 | `PanelHeader` | `title`, `as` `h2·h3·h4`, `size` `sm·md`, `actionLabel`, `actionHref`, `actionIcon`                                                 | Título + "Ver todo" o flecha.                                               |
 | `Avatar`      | `name`, `src` (`ImageMetadata` o URL), `size` (40)                                                                                  | Sin `src` muestra iniciales.                                                |
+| `Thumbnail`   | `image?`, `alt`, `icon`, `tone` `gold·blue·dusk`, `size` (76)                                                                       | ~1:1, `rounded-thumb`, `object-cover`. Sin imagen: degradado + icono.       |
 
 ### Iconos
 
@@ -37,6 +38,28 @@ Los iconos se registran en `src/lib/icons.ts` (Lucide). Para usar uno nuevo:
 | `NavItem`         | `label`, `href`, `icon`, `active`. Estado activo vía `data-active` (fondo azul, borde, glow).                                              |
 | `SceneBackground` | `image?`, `alt`, `parallax` (0.08). Imagen hero optimizada o, sin imagen, `DuskScene`. Incluye scrims de legibilidad.                      |
 | `SiteFooter`      | Marca, `footerLinks`, copyright.                                                                                                           |
+
+## Bloques — `src/components/blocks/`
+
+Piezas compuestas que reciben un objeto de datos tipado (ver `src/types`).
+
+| Componente       | Props (tipo)                   | Descripción                                                       |
+| ---------------- | ------------------------------ | ----------------------------------------------------------------- |
+| `ExperienceItem` | `Experience`                   | Thumbnail + categoría · detalle + título + rating.                |
+| `WeatherCard`    | `Weather` + `data-*`           | Temperatura grande ligera, icono dorado, máx/mín, humedad/viento. |
+| `MapCard`        | `MapPreview` + `data-*`        | Vista previa de mapa oscura con ruta y pins (`MapIllustration`).  |
+| `ActionCard`     | `ActionItem` + `id`, `stacked` | Tarjeta glass interactiva. `stacked` apila icono/texto en mobile. |
+
+## Secciones — `src/components/sections/`
+
+| Sección              | Props                                    | Descripción                                                  |
+| -------------------- | ---------------------------------------- | ------------------------------------------------------------ |
+| `HeroIntro`          | `Hero`                                   | Eyebrow, título display, ubicación, descripción y 2 botones. |
+| `ExperiencesPanel`   | `items`, `limit`, `title`, `viewAllHref` | Panel glass con la lista de experiencias (`#experiencias`).  |
+| `DestinationSidebar` | `weather`, `map`                         | Clima + mapa apilados (2 columnas en tablet).                |
+| `ActionBar`          | `actions`, `primary`, `saved`            | Atajos + acción principal destacada + guardados.             |
+
+La página (`src/pages/index.astro`) solo compone secciones y les pasa datos de `src/data/home.ts`.
 
 ## Layouts — `src/layouts/`
 

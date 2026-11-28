@@ -1,0 +1,49 @@
+---
+/**
+ * Panel flotante con la lista de experiencias destacadas.
+ */
+import ExperienceItem from '@components/blocks/ExperienceItem.astro';
+import GlassPanel from '@components/ui/GlassPanel.astro';
+import PanelHeader from '@components/ui/PanelHeader.astro';
+import type { Experience } from '@/types';
+
+interface Props {
+  title?: string;
+  items: Experience[];
+  /** Máximo de ítems visibles (el resto, en "Ver todo"). */
+  limit?: number;
+  viewAllHref?: string;
+  class?: string;
+}
+
+const {
+  title = 'Experiencias destacadas',
+  items,
+  limit,
+  viewAllHref = '#experiencias',
+  class: className,
+} = Astro.props;
+---
+
+<GlassPanel
+  as="section"
+  id="experiencias"
+  aria-labelledby="experiencias-titulo"
+  class:list={['scroll-mt-6 space-y-3', className]}
+  data-animate="slide-right"
+  data-animate-trigger="load"
+  data-animate-delay="0.55"
+>
+  <PanelHeader
+    id="experiencias-titulo"
+    title={title}
+    size="sm"
+    actionLabel="Ver todo"
+    actionHref={viewAllHref}
+  />
+  <ul class="space-y-1.5">
+    {items.slice(0, limit).map((item) => (
+      <ExperienceItem {...item} />
+    ))}
+  </ul>
+</GlassPanel>

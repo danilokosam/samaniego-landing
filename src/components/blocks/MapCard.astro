@@ -1,0 +1,28 @@
+---
+/**
+ * Tarjeta de mapa: cabecera + vista previa oscura recortada con ruta y pins luminosos.
+ */
+import MapIllustration from '@components/art/MapIllustration.astro';
+import GlassPanel from '@components/ui/GlassPanel.astro';
+import Icon from '@components/ui/Icon.astro';
+import PanelHeader from '@components/ui/PanelHeader.astro';
+import type { MapPreview } from '@/types';
+
+type Props = MapPreview & {
+  class?: string;
+  [key: `data-${string}`]: unknown;
+};
+
+const { title, caption, href, class: className, ...rest } = Astro.props;
+---
+
+<GlassPanel as="article" id="mapa" class:list={['space-y-4', className]} {...rest}>
+  <PanelHeader title={title} as="h2" size="sm" actionHref={href} actionIcon />
+  <div class="relative aspect-[16/10] overflow-hidden rounded-card border border-line-subtle">
+    <MapIllustration />
+    <p class="glass-strong absolute bottom-2.5 left-2.5 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-meta text-ink-soft">
+      <Icon name="map-pin" size={14} class="text-gold" />
+      {caption}
+    </p>
+  </div>
+</GlassPanel>

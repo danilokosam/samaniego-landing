@@ -10,7 +10,7 @@ Estado: ✅ hecho · 🚧 en progreso · ⏳ pendiente
 | M2  | Base de animaciones (GSAP)    | ✅     | GSAP + ScrollTrigger, presets, `data-animate`, soporte `prefers-reduced-motion` |
 | M3  | Componentes UI base           | ✅     | GlassPanel, Button, IconButton, Icon (Lucide), Rating, Eyebrow, PanelHeader     |
 | M4  | Layout y navegación           | ✅     | BaseLayout (SEO/head), SiteHeader, NavItem, fondo inmersivo                     |
-| M5  | Secciones de la landing       | ⏳     | Hero, panel de experiencias, clima, mapa, barra de acciones, datos tipados      |
+| M5  | Secciones de la landing       | ✅     | Hero, panel de experiencias, clima, mapa, barra de acciones, datos tipados      |
 | M6  | Responsive + a11y + animación | ⏳     | Ajustes mobile/tablet, foco, contraste, animaciones de entrada y hover          |
 | M7  | Pulido y producción           | ⏳     | SEO/OG, robots/sitemap, rendimiento de imágenes, README final                   |
 
@@ -57,3 +57,12 @@ Estado: ✅ hecho · 🚧 en progreso · ⏳ pendiente
 - `src/config/site.ts` (identidad + navegación) y `src/types` (tipos compartidos; alias `@/types`).
 - `SiteHeader` (nav por iconos con estado activo, menú con `popover` nativo), `NavItem`, `BrandMark`, `SiteFooter`.
 - `SceneBackground` + `DuskScene`: ilustración SVG procedural de respaldo mientras no haya imagen hero.
+
+### M5 — Secciones de la landing ✅
+
+- Contenido tipado en `src/data/home.ts` (**contenido de ejemplo**: reemplazar por datos reales).
+- Tipos de dominio en `src/types` (`Hero`, `Experience`, `Weather`, `MapPreview`, `ActionItem`).
+- Bloques: `ExperienceItem`, `WeatherCard`, `MapCard`, `ActionCard`; UI: `Thumbnail`; arte: `MapIllustration`.
+- Secciones: `HeroIntro`, `ExperiencesPanel`, `DestinationSidebar`, `ActionBar`.
+- Composición responsive: rejilla de 12 columnas en desktop (cabe en 1920×1080), apilado en mobile/tablet.
+- Animaciones de entrada con `data-animate`; `clearProps` para no bloquear los hovers CSS.

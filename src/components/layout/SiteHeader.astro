@@ -1,7 +1,7 @@
 ---
 /**
  * Cabecera: marca a la izquierda, navegación por iconos al centro, búsqueda + menú/perfil a la derecha.
- * En mobile la navegación pasa a una segunda fila con scroll horizontal.
+ * Por debajo de lg la navegación pasa a una segunda fila con scroll horizontal.
  * El menú usa la API nativa `popover` (sin JS, cierre con Esc o clic fuera).
  */
 import Avatar from '@components/ui/Avatar.astro';
@@ -22,7 +22,7 @@ const { activeHref = mainNav[0]?.href, class: className } = Astro.props;
 
 <header
   class:list={[
-    'relative z-20 grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-4 md:grid-cols-[auto_1fr_auto]',
+    'relative z-20 grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-4 lg:grid-cols-[auto_1fr_auto]',
     className,
   ]}
 >
@@ -30,7 +30,7 @@ const { activeHref = mainNav[0]?.href, class: className } = Astro.props;
 
   <nav
     aria-label="Principal"
-    class="col-span-2 row-start-2 -mx-gutter min-w-0 overflow-x-auto px-gutter [scrollbar-width:none] md:col-span-1 md:col-start-2 md:row-start-1 md:mx-0 md:justify-self-center md:overflow-visible md:px-0"
+    class="col-span-2 row-start-2 -mx-gutter min-w-0 overflow-x-auto px-gutter [scrollbar-width:none] lg:col-span-1 lg:col-start-2 lg:row-start-1 lg:mx-0 lg:justify-self-center lg:overflow-visible lg:px-0"
   >
     <ul class="glass-subtle flex w-max gap-1 rounded-[1.25rem] p-1.5">
       {mainNav.map((item) => (

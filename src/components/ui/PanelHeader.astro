@@ -12,6 +12,8 @@ type Size = 'sm' | 'md';
 
 interface Props {
   title: string;
+  /** id del encabezado (para aria-labelledby en la sección contenedora). */
+  id?: string;
   as?: Level;
   size?: Size;
   actionLabel?: string;
@@ -23,6 +25,7 @@ interface Props {
 
 const {
   title,
+  id,
   as: Heading = 'h2',
   size = 'md',
   actionLabel,
@@ -38,7 +41,9 @@ const titleClass: Record<Size, string> = {
 ---
 
 <header class:list={['flex items-center justify-between gap-4', className]}>
-  <Heading class={titleClass[size]}>{title}</Heading>
+  <Heading id={id} class={titleClass[size]}>
+    {title}
+  </Heading>
   {actionHref &&
     (actionIcon ? (
       <a

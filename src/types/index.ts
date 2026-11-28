@@ -16,6 +16,54 @@ export interface NavItem extends Link {
   icon: IconName;
 }
 
+/** Tonos de los thumbnails de respaldo (cuando no hay imagen). */
+export type ThumbnailTone = 'gold' | 'blue' | 'dusk';
+
+export interface Experience {
+  title: string;
+  category: string;
+  /** Dato corto: duración, distancia, zona… */
+  detail: string;
+  rating: number;
+  reviews: number;
+  href: string;
+  image?: ImageMetadata;
+  /** Icono y tono del thumbnail de respaldo. */
+  icon: IconName;
+  tone: ThumbnailTone;
+}
+
+export interface Weather {
+  title: string;
+  temperature: number;
+  condition: string;
+  icon: IconName;
+  high: number;
+  low: number;
+  stats: { icon: IconName; label: string; value: string }[];
+  href: string;
+}
+
+export interface MapPreview {
+  title: string;
+  caption: string;
+  href: string;
+}
+
+export interface ActionItem extends Link {
+  description: string;
+  icon: IconName;
+}
+
+export interface Hero {
+  eyebrow: string;
+  title: string;
+  location: string;
+  description: string;
+  primaryAction: Link;
+  secondaryAction: Link;
+}
+
 export interface SeoProps {
   title?: string;
   description?: string;
